@@ -1,24 +1,42 @@
 
 {
-  "name": "DramaWave",
+  "id": "./",
+  "name": "DramaWave - Short Dramas",
   "short_name": "DramaWave",
-  "description": "Watch Short Dramas",
+  "description": "Discover and watch amazing short dramas on DramaWave.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#09090d",
   "theme_color": "#e50914",
+  "categories": [
+    "entertainment",
+    "video",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

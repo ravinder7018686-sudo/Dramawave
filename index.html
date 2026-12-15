@@ -1,229 +1,136 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#09090d">
-<title>DramaWave | Watch Stories</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090d">
+<title>DramaWave</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#09090d;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
-header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#101016;position:sticky;top:0;z-index:5}
-.logo{font-size:24px;font-weight:900;color:#ff3155;letter-spacing:-1px}
-.logo span{color:white}
-.header-btn{background:none;border:0;color:white;font-size:21px}
-.search{margin:15px;width:calc(100% - 30px);padding:14px;border-radius:12px;background:#1b1b24;border:1px solid #292934;color:white;font-size:15px;outline:none}
-.hero{margin:0 15px;height:260px;border-radius:17px;padding:20px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#120810 5%,#42152c 60%,#21172c)}
-.tag{font-size:11px;color:#ff6680;font-weight:bold;letter-spacing:2px}
-.hero h1{font-size:30px;margin:10px 0}
-.hero p{font-size:13px;color:#ddd;line-height:1.5}
-.primary{border:0;background:#ff3155;color:white;padding:12px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
-section h2{font-size:19px;margin:25px 16px 13px}
-.categories{display:flex;gap:9px;overflow:auto;padding:0 15px}
-.chip{white-space:nowrap;background:#1b1b24;border:1px solid #333340;color:#ddd;padding:10px 16px;border-radius:20px}
-.chip.active{background:#ff3155;border-color:#ff3155;color:white}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 15px}
-.card{background:#17171e;border-radius:12px;overflow:hidden;cursor:pointer}
-.poster{height:175px;display:flex;align-items:center;justify-content:center;font-size:60px;background:linear-gradient(145deg,#55213d,#161629)}
-.card h3{font-size:14px;margin:10px 9px 5px}
-.card p{font-size:11px;color:#aaa;margin:0 9px 12px}
-.page{display:none;padding-top:10px}
-.page.active{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#14141c;border-top:1px solid #292934;display:flex;justify-content:space-around;align-items:center;z-index:10}
-nav button{border:0;background:none;color:#aaa;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
-nav button b{font-size:20px}
-nav button.active{color:#ff3155}
-.detail{padding:20px}
-.detail-poster{height:220px;border-radius:15px;background:linear-gradient(140deg,#65203f,#191929);display:grid;place-items:center;font-size:75px}
-.muted{color:#aaa;font-size:13px;line-height:1.6}
-.episode{padding:14px;background:#191922;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
-input{outline:none}
-#video{width:100%;background:#000;aspect-ratio:16/9}
-#empty{text-align:center;padding:40px 15px;color:#aaa}
-.setting{padding:17px;border-bottom:1px solid #292934}
+:root{--bg:#08090d;--panel:#141720;--panel2:#1b202b;--red:#ff1744;--muted:#9aa3b2;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;color:white;background:var(--panel2);border-radius:12px;padding:11px 14px}
+.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #242936;position:sticky;top:0;background:#08090df2;z-index:5}
+.logo{font-weight:900;font-size:22px}.logo span{color:var(--red)}
+main{max-width:760px;margin:auto;padding:16px 14px 40px}.muted{color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(120deg,#29101b,#171b28);border:1px solid #333846;border-radius:18px;padding:20px;margin-bottom:18px}
+.primary{background:var(--red);font-weight:700}.outline{border:1px solid #454c5b;background:transparent}
+.section{margin:22px 0 10px;font-size:18px;font-weight:800}
+.playerWrap{background:#000;border-radius:16px;overflow:hidden;border:1px solid #343b49}
+video{width:100%;display:block;max-height:65vh;background:#000;aspect-ratio:16/9;object-fit:contain}
+.playerBar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#10131a}
+.playerBar button{font-size:13px;padding:9px 11px}
+.playerBar button.active{background:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.episodeNav{display:flex;gap:8px;margin-top:12px}.episodeNav button{flex:1}
+.episodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ep{padding:12px 6px;text-align:center;border:1px solid #303746;background:#141923;border-radius:12px;font-size:13px}
+.ep.current{border:1px solid var(--red);background:#35111d}.ep.locked{color:#ff9bad}
+textarea{width:100%;min-height:76px;background:#10141d;border:1px solid #333b4a;border-radius:12px;color:white;padding:12px;resize:vertical}
+.comment{padding:12px;background:#121722;border-radius:12px;margin:8px 0;font-size:14px}
+.comment small{color:var(--muted);display:block;margin-top:5px}
+.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.show{display:flex}.modalCard{width:min(420px,100%);background:#171c27;border:1px solid #444b5a;border-radius:18px;padding:22px;text-align:center}
+.modalCard h2{margin-top:0}.modalCard p{color:#c1c7d1;line-height:1.5}
+#adProgress{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:16px 0}#adProgress span{display:block;width:0;height:100%;background:var(--red)}
+.notice{background:#2b1b10;color:#ffd7a5;border:1px solid #70451f;padding:11px;border-radius:12px;font-size:12px;margin-top:12px}
+@media(max-width:430px){.episodes{grid-template-columns:repeat(3,minmax(0,1fr))}.playerBar{gap:6px}.playerBar button{padding:9px;font-size:12px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">Drama<span>Wave</span></div>
-<button class="header-btn" onclick="showPage('profile')">◉</button>
-</header>
-
+<header class="top"><div class="logo">Drama<span>Wave</span></div><div class="muted">PREMIUM • DEMO</div></header>
 <main>
-<div id="home" class="page active">
-<input class="search" id="search" placeholder="⌕  Search dramas..." oninput="searchDramas()">
-<div class="hero">
-<div class="tag">DRAMAWAVE ORIGINALS</div>
-<h1>Stories That Never End.</h1>
-<p>Discover exciting stories, unforgettable characters and endless entertainment.</p>
-<button class="primary" onclick="showPage('discover')">Explore Now →</button>
-</div>
-<section>
-<h2>Browse Categories</h2>
-<div class="categories" id="categories">
-<button class="chip active" onclick="filterCategory('All',this)">All</button>
-<button class="chip" onclick="filterCategory('Romance',this)">Romance</button>
-<button class="chip" onclick="filterCategory('Thriller',this)">Thriller</button>
-<button class="chip" onclick="filterCategory('Action',this)">Action</button>
-<button class="chip" onclick="filterCategory('Comedy',this)">Comedy</button>
-</div>
-</section>
-<section>
-<h2>🔥 Trending Dramas</h2>
-<div class="grid" id="dramaGrid"></div>
-</section>
-<section>
-<h2>✨ Recommended For You</h2>
-<div class="grid" id="recommended"></div>
-</section>
-</div>
+  <section class="hero">
+    <div class="muted">NOW PLAYING</div>
+    <h1 style="margin:8px 0">Love Beyond Time</h1>
+    <div class="muted" id="episodeLabel">Episode 1 · The First Meeting</div>
+  </section>
 
-<div id="discover" class="page">
-<h2>Discover Stories</h2>
-<input class="search" placeholder="Search by title..." oninput="searchDiscover(this.value)">
-<div class="categories">
-<button class="chip active" onclick="filterCategory('All',this)">All</button>
-<button class="chip" onclick="filterCategory('Romance',this)">Romance</button>
-<button class="chip" onclick="filterCategory('Thriller',this)">Thriller</button>
-<button class="chip" onclick="filterCategory('Action',this)">Action</button>
-<button class="chip" onclick="filterCategory('Comedy',this)">Comedy</button>
-</div>
-<div class="grid" id="discoverGrid"></div>
-</div>
+  <div class="playerWrap" id="playerWrap">
+    <!-- Replace the sample source with a video URL you own or are licensed to stream. -->
+    <video id="video" controls playsinline preload="metadata" poster="">
+      <source src="" type="video/mp4">
+      Your browser does not support HTML video.
+    </video>
+    <div class="playerBar">
+      <button onclick="toggleFullscreen()">⛶ Full Screen</button>
+      <button onclick="saveDrama()" id="saveBtn">♡ Save</button>
+      <button onclick="shareDrama()">↗ Share</button>
+      <button onclick="changeSpeed()" id="speedBtn">Speed 1x</button>
+      <button onclick="toggleComments()">Comments</button>
+    </div>
+  </div>
 
-<div id="watch" class="page">
-<div class="detail">
-<h2>Watch Drama</h2>
-<div id="videoArea">
-<div class="detail-poster">▶</div>
-<p class="muted">Select a drama to explore its episodes.</p>
-</div>
-</div>
-</div>
+  <div class="episodeNav">
+    <button class="outline" onclick="previousEpisode()">‹ Previous</button>
+    <button class="primary" onclick="nextEpisode()">Next Episode ›</button>
+  </div>
 
-<div id="list" class="page">
-<h2>My Watchlist ❤️</h2>
-<div class="grid" id="favorites"></div>
-<div id="empty">Your watchlist is empty.<br>Save your favourite dramas here.</div>
-</div>
+  <div class="section">Episodes</div>
+  <div class="episodes" id="episodeGrid"></div>
 
-<div id="profile" class="page">
-<div class="detail">
-<h2>My Profile</h2>
-<div style="text-align:center;padding:30px;background:#191922;border-radius:15px">
-<div style="font-size:55px">👤</div>
-<h2>Welcome to DramaWave</h2>
-<p class="muted">Your entertainment journey starts here.</p>
-<button class="primary" onclick="alert('Login system will be added with a secure backend.')">Sign In / Register</button>
-</div>
-<h2>Settings</h2>
-<div class="setting">🌐 Language: <select id="language" onchange="changeLanguage(this.value)" style="background:#222;color:white;padding:8px;border:0"><option value="English">English</option><option value="Hindi">Hindi</option></select></div>
-<div class="setting">❤️ My Watchlist</div>
-<div class="setting">ℹ️ About DramaWave</div>
-<div class="setting">Privacy Policy</div>
-</div>
-</div>
+  <section id="commentsSection" style="display:none">
+    <div class="section">Comments</div>
+    <textarea id="commentInput" placeholder="Write a comment..."></textarea>
+    <button class="primary" style="margin-top:8px" onclick="addComment()">Post Comment</button>
+    <div id="commentList" style="margin-top:12px"></div>
+    <p class="muted">Comments are saved only on this device in this demo.</p>
+  </section>
 
-<div id="details" class="page">
-<div class="detail" id="detailContent"></div>
-</div>
+  <div class="notice">Demo notice: This page has no real video attached and no real advertisement is served. Connect licensed video files and a rewarded-ad provider with server-side verification before publishing.</div>
 </main>
 
-<nav>
-<button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
-<button onclick="showPage('discover',this)"><b>⌕</b>Discover</button>
-<button onclick="showPage('watch',this)"><b>▶</b>Watch</button>
-<button onclick="showPage('list',this)"><b>♡</b>My List</button>
-<button onclick="showPage('profile',this)"><b>◉</b>Profile</button>
-</nav>
+<div class="modal" id="adModal">
+  <div class="modalCard">
+    <div style="font-size:34px">▶</div>
+    <h2>Unlock Episode <span id="unlockNumber">7</span></h2>
+    <p>Watch a rewarded ad to unlock this episode. In this demo, the button simulates an ad; it does not play a real advertisement or generate revenue.</p>
+    <div id="adProgress"><span id="adFill"></span></div>
+    <div class="muted" id="adStatus">Ready to start demo ad</div>
+    <button class="primary" id="adButton" style="width:100%;margin-top:14px" onclick="simulateAd()">Simulate Ad Completion</button>
+    <button class="outline" style="width:100%;margin-top:8px" onclick="closeAd()">Cancel</button>
+  </div>
+</div>
 
 <script>
-const dramas=[
-{id:1,title:"Love Beyond Time",genre:"Romance",emoji:"❤️",desc:"A beautiful love story that crosses the boundaries of time.",episodes:5},
-{id:2,title:"The Last Secret",genre:"Thriller",emoji:"🕵️",desc:"Every secret has a price. Discover the truth.",episodes:6},
-{id:3,title:"Dark Kingdom",genre:"Action",emoji:"👑",desc:"Power, loyalty and a kingdom full of mysteries.",episodes:5},
-{id:4,title:"Broken Dreams",genre:"Romance",emoji:"🌙",desc:"Two hearts. One unexpected journey.",episodes:4},
-{id:5,title:"Funny Neighbours",genre:"Comedy",emoji:"😂",desc:"A hilarious story about life next door.",episodes:5},
-{id:6,title:"Hidden Truth",genre:"Thriller",emoji:"🎭",desc:"Nothing is what it seems.",episodes:6}
-];
-let favorites=JSON.parse(localStorage.getItem('dw_favorites')||'[]');
-let selected=null;
-
-function card(d){
-return `<div class="card" onclick="openDrama(${d.id})">
-<div class="poster">${d.emoji}</div>
-<h3>${d.title}</h3><p>${d.genre} · ${d.episodes} Episodes</p>
-</div>`;
+const TOTAL_EPISODES=12, FREE_EPISODES=6;
+let currentEpisode=1, speedIndex=1, pendingEpisode=null;
+const speeds=[0.5,0.75,1,1.25,1.5,2];
+const titles=["The First Meeting","A Mysterious Letter","A Secret Promise","The Unexpected Truth","One Last Chance","A New Beginning","The Hidden Past","Forever Yours","The Reunion","A Difficult Choice","The Final Secret","Our Story"];
+const video=document.getElementById('video');
+const unlocked=new Set(JSON.parse(localStorage.getItem('dw_unlocked')||'[1,2,3,4,5,6]'));
+function renderEpisodes(){
+ const grid=document.getElementById('episodeGrid');grid.innerHTML='';
+ for(let n=1;n<=TOTAL_EPISODES;n++){
+  const b=document.createElement('button');b.className='ep'+(n===currentEpisode?' current':'')+(!unlocked.has(n)?' locked':'');
+  b.innerHTML=`Episode ${n}<br><small>${unlocked.has(n)?(n===currentEpisode?'Playing':'Free / Unlocked'):'🔒 Ad to unlock'}</small>`;
+  b.onclick=()=>requestEpisode(n);grid.appendChild(b);
+ }
+ document.getElementById('episodeLabel').textContent=`Episode ${currentEpisode} · ${titles[currentEpisode-1]}`;
 }
-function render(){
-document.getElementById('dramaGrid').innerHTML=dramas.map(card).join('');
-document.getElementById('recommended').innerHTML=dramas.slice(2,6).map(card).join('');
-document.getElementById('discoverGrid').innerHTML=dramas.map(card).join('');
-renderFavorites();
+function requestEpisode(n){
+ if(n<1||n>TOTAL_EPISODES)return;
+ if(!unlocked.has(n)){pendingEpisode=n;document.getElementById('unlockNumber').textContent=n;document.getElementById('adFill').style.width='0';document.getElementById('adStatus').textContent='Ready to start demo ad';document.getElementById('adButton').disabled=false;document.getElementById('adModal').classList.add('show');return;}
+ currentEpisode=n;renderEpisodes();video.pause();video.currentTime=0;
+ // Add the licensed episode URL here, for example: video.src = episodeSources[n];
 }
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else{
-let names=['home','discover','watch','list','profile'];
-document.querySelectorAll('nav button')[names.indexOf(id)]?.classList.add('active');
+function nextEpisode(){requestEpisode(currentEpisode+1)}
+function previousEpisode(){requestEpisode(currentEpisode-1)}
+function closeAd(){document.getElementById('adModal').classList.remove('show');pendingEpisode=null}
+function simulateAd(){
+ const btn=document.getElementById('adButton'),fill=document.getElementById('adFill'),status=document.getElementById('adStatus');
+ btn.disabled=true;status.textContent='Demo ad completed';fill.style.width='100%';
+ // Demo-only unlock. Production must unlock only after trusted server-side ad verification.
+ if(pendingEpisode){unlocked.add(pendingEpisode);localStorage.setItem('dw_unlocked',JSON.stringify([...unlocked]));const n=pendingEpisode;closeAd();requestEpisode(n);}
 }
-window.scrollTo(0,0);
-}
-function openDrama(id){
-selected=dramas.find(d=>d.id===id);
-showPage('details');
-document.getElementById('detailContent').innerHTML=`
-<div class="detail-poster">${selected.emoji}</div>
-<h1>${selected.title}</h1>
-<p class="muted">${selected.genre} · ${selected.episodes} Episodes</p>
-<p class="muted">${selected.desc}</p>
-<button class="primary" onclick="watchDrama()">▶ Watch Now</button>
-<button class="primary" style="background:#292934;margin-left:5px" onclick="toggleFavorite()">♡ My List</button>
-<h2>Episodes</h2>
-${Array.from({length:selected.episodes},(_,i)=>`<div class="episode"><span>▶ Episode ${i+1}</span><span>Coming soon</span></div>`).join('')}
-`;
-}
-function watchDrama(){
-showPage('watch');
-document.getElementById('videoArea').innerHTML=`
-<h2>${selected.title}</h2>
-<div id="video"></div>
-<p class="muted">Video content will appear here when a licensed video source is connected.</p>
-`;
-}
-function toggleFavorite(){
-if(favorites.includes(selected.id))favorites=favorites.filter(x=>x!==selected.id);
-else favorites.push(selected.id);
-localStorage.setItem('dw_favorites',JSON.stringify(favorites));
-renderFavorites();
-alert('Watchlist updated!');
-}
-function renderFavorites(){
-let items=dramas.filter(d=>favorites.includes(d.id));
-document.getElementById('favorites').innerHTML=items.map(card).join('');
-document.getElementById('empty').style.display=items.length?'none':'block';
-}
-function filterCategory(cat,btn){
-document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-let items=cat==='All'?dramas:dramas.filter(d=>d.genre===cat);
-document.getElementById('discoverGrid').innerHTML=items.map(card).join('');
-}
-function searchDramas(){
-let q=document.getElementById('search').value.toLowerCase();
-document.getElementById('dramaGrid').innerHTML=dramas.filter(d=>d.title.toLowerCase().includes(q)||d.genre.toLowerCase().includes(q)).map(card).join('');
-}
-function searchDiscover(q){
-document.getElementById('discoverGrid').innerHTML=dramas.filter(d=>d.title.toLowerCase().includes(q.toLowerCase())||d.genre.toLowerCase().includes(q.toLowerCase())).map(card).join('');
-}
-function changeLanguage(v){
-alert('Language preference selected: '+v+'. Full translations will be added in a future update.');
-}
-render();
+function toggleFullscreen(){const el=document.getElementById('playerWrap');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.();}
+function changeSpeed(){speedIndex=(speedIndex+1)%speeds.length;video.playbackRate=speeds[speedIndex];document.getElementById('speedBtn').textContent=`Speed ${speeds[speedIndex]}x`;}
+function saveDrama(){let saved=JSON.parse(localStorage.getItem('dw_saved')||'[]');if(saved.includes('Love Beyond Time'))saved=saved.filter(x=>x!=='Love Beyond Time');else saved.push('Love Beyond Time');localStorage.setItem('dw_saved',JSON.stringify(saved));document.getElementById('saveBtn').textContent=saved.includes('Love Beyond Time')?'♥ Saved':'♡ Save';}
+function shareDrama(){const data={title:'Love Beyond Time - DramaWave',text:`Watch Love Beyond Time, Episode ${currentEpisode} on DramaWave`,url:location.href};if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(data.url).then(()=>alert('Link copied'));else alert('Share is not supported on this browser.');}
+function toggleComments(){const s=document.getElementById('commentsSection');s.style.display=s.style.display==='none'?'block':'none';}
+function addComment(){const input=document.getElementById('commentInput'),value=input.value.trim();if(!value)return;let all=JSON.parse(localStorage.getItem('dw_comments')||'[]');all.unshift({episode:currentEpisode,text:value,date:new Date().toLocaleString()});localStorage.setItem('dw_comments',JSON.stringify(all));input.value='';renderComments();}
+function renderComments(){const all=JSON.parse(localStorage.getItem('dw_comments')||'[]').filter(c=>c.episode===currentEpisode);document.getElementById('commentList').innerHTML=all.map(c=>`<div class="comment"></div>`).join('');const nodes=document.querySelectorAll('#commentList .comment');all.forEach((c,i)=>{nodes[i].textContent=c.text;const small=document.createElement('small');small.textContent=c.date;nodes[i].appendChild(small);});}
+renderEpisodes();renderComments();
+if(JSON.parse(localStorage.getItem('dw_saved')||'[]').includes('Love Beyond Time'))document.getElementById('saveBtn').textContent='♥ Saved';
 </script>
 </body>
 </html>

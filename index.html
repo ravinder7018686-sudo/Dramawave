@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>DramaWave | Watch Stories</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:#fff;font-family:Arial,sans-serif;padding-bottom:75px}
+header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#101016;position:sticky;top:0;z-index:5}
+.logo{font-size:24px;font-weight:900;color:#ff3155;letter-spacing:-1px}
+.logo span{color:white}
+.header-btn{background:none;border:0;color:white;font-size:21px}
+.search{margin:15px;width:calc(100% - 30px);padding:14px;border-radius:12px;background:#1b1b24;border:1px solid #292934;color:white;font-size:15px;outline:none}
+.hero{margin:0 15px;height:260px;border-radius:17px;padding:20px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(0deg,#120810 5%,#42152c 60%,#21172c)}
+.tag{font-size:11px;color:#ff6680;font-weight:bold;letter-spacing:2px}
+.hero h1{font-size:30px;margin:10px 0}
+.hero p{font-size:13px;color:#ddd;line-height:1.5}
+.primary{border:0;background:#ff3155;color:white;padding:12px 22px;border-radius:9px;font-weight:bold;cursor:pointer}
+section h2{font-size:19px;margin:25px 16px 13px}
+.categories{display:flex;gap:9px;overflow:auto;padding:0 15px}
+.chip{white-space:nowrap;background:#1b1b24;border:1px solid #333340;color:#ddd;padding:10px 16px;border-radius:20px}
+.chip.active{background:#ff3155;border-color:#ff3155;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 15px}
+.card{background:#17171e;border-radius:12px;overflow:hidden;cursor:pointer}
+.poster{height:175px;display:flex;align-items:center;justify-content:center;font-size:60px;background:linear-gradient(145deg,#55213d,#161629)}
+.card h3{font-size:14px;margin:10px 9px 5px}
+.card p{font-size:11px;color:#aaa;margin:0 9px 12px}
+.page{display:none;padding-top:10px}
+.page.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#14141c;border-top:1px solid #292934;display:flex;justify-content:space-around;align-items:center;z-index:10}
+nav button{border:0;background:none;color:#aaa;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px}
+nav button b{font-size:20px}
+nav button.active{color:#ff3155}
+.detail{padding:20px}
+.detail-poster{height:220px;border-radius:15px;background:linear-gradient(140deg,#65203f,#191929);display:grid;place-items:center;font-size:75px}
+.muted{color:#aaa;font-size:13px;line-height:1.6}
+.episode{padding:14px;background:#191922;border-radius:10px;margin:10px 0;display:flex;justify-content:space-between;align-items:center}
+input{outline:none}
+#video{width:100%;background:#000;aspect-ratio:16/9}
+#empty{text-align:center;padding:40px 15px;color:#aaa}
+.setting{padding:17px;border-bottom:1px solid #292934}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">Drama<span>Wave</span></div>
+<button class="header-btn" onclick="showPage('profile')">◉</button>
+</header>
+
+<main>
+<div id="home" class="page active">
+<input class="search" id="search" placeholder="⌕  Search dramas..." oninput="searchDramas()">
+<div class="hero">
+<div class="tag">DRAMAWAVE ORIGINALS</div>
+<h1>Stories That Never End.</h1>
+<p>Discover exciting stories, unforgettable characters and endless entertainment.</p>
+<button class="primary" onclick="showPage('discover')">Explore Now →</button>
+</div>
+<section>
+<h2>Browse Categories</h2>
+<div class="categories" id="categories">
+<button class="chip active" onclick="filterCategory('All',this)">All</button>
+<button class="chip" onclick="filterCategory('Romance',this)">Romance</button>
+<button class="chip" onclick="filterCategory('Thriller',this)">Thriller</button>
+<button class="chip" onclick="filterCategory('Action',this)">Action</button>
+<button class="chip" onclick="filterCategory('Comedy',this)">Comedy</button>
+</div>
+</section>
+<section>
+<h2>🔥 Trending Dramas</h2>
+<div class="grid" id="dramaGrid"></div>
+</section>
+<section>
+<h2>✨ Recommended For You</h2>
+<div class="grid" id="recommended"></div>
+</section>
+</div>
+
+<div id="discover" class="page">
+<h2>Discover Stories</h2>
+<input class="search" placeholder="Search by title..." oninput="searchDiscover(this.value)">
+<div class="categories">
+<button class="chip active" onclick="filterCategory('All',this)">All</button>
+<button class="chip" onclick="filterCategory('Romance',this)">Romance</button>
+<button class="chip" onclick="filterCategory('Thriller',this)">Thriller</button>
+<button class="chip" onclick="filterCategory('Action',this)">Action</button>
+<button class="chip" onclick="filterCategory('Comedy',this)">Comedy</button>
+</div>
+<div class="grid" id="discoverGrid"></div>
+</div>
+
+<div id="watch" class="page">
+<div class="detail">
+<h2>Watch Drama</h2>
+<div id="videoArea">
+<div class="detail-poster">▶</div>
+<p class="muted">Select a drama to explore its episodes.</p>
+</div>
+</div>
+</div>
+
+<div id="list" class="page">
+<h2>My Watchlist ❤️</h2>
+<div class="grid" id="favorites"></div>
+<div id="empty">Your watchlist is empty.<br>Save your favourite dramas here.</div>
+</div>
+
+<div id="profile" class="page">
+<div class="detail">
+<h2>My Profile</h2>
+<div style="text-align:center;padding:30px;background:#191922;border-radius:15px">
+<div style="font-size:55px">👤</div>
+<h2>Welcome to DramaWave</h2>
+<p class="muted">Your entertainment journey starts here.</p>
+<button class="primary" onclick="alert('Login system will be added with a secure backend.')">Sign In / Register</button>
+</div>
+<h2>Settings</h2>
+<div class="setting">🌐 Language: <select id="language" onchange="changeLanguage(this.value)" style="background:#222;color:white;padding:8px;border:0"><option value="English">English</option><option value="Hindi">Hindi</option></select></div>
+<div class="setting">❤️ My Watchlist</div>
+<div class="setting">ℹ️ About DramaWave</div>
+<div class="setting">Privacy Policy</div>
+</div>
+</div>
+
+<div id="details" class="page">
+<div class="detail" id="detailContent"></div>
+</div>
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)"><b>⌂</b>Home</button>
+<button onclick="showPage('discover',this)"><b>⌕</b>Discover</button>
+<button onclick="showPage('watch',this)"><b>▶</b>Watch</button>
+<button onclick="showPage('list',this)"><b>♡</b>My List</button>
+<button onclick="showPage('profile',this)"><b>◉</b>Profile</button>
+</nav>
+
+<script>
+const dramas=[
+{id:1,title:"Love Beyond Time",genre:"Romance",emoji:"❤️",desc:"A beautiful love story that crosses the boundaries of time.",episodes:5},
+{id:2,title:"The Last Secret",genre:"Thriller",emoji:"🕵️",desc:"Every secret has a price. Discover the truth.",episodes:6},
+{id:3,title:"Dark Kingdom",genre:"Action",emoji:"👑",desc:"Power, loyalty and a kingdom full of mysteries.",episodes:5},
+{id:4,title:"Broken Dreams",genre:"Romance",emoji:"🌙",desc:"Two hearts. One unexpected journey.",episodes:4},
+{id:5,title:"Funny Neighbours",genre:"Comedy",emoji:"😂",desc:"A hilarious story about life next door.",episodes:5},
+{id:6,title:"Hidden Truth",genre:"Thriller",emoji:"🎭",desc:"Nothing is what it seems.",episodes:6}
+];
+let favorites=JSON.parse(localStorage.getItem('dw_favorites')||'[]');
+let selected=null;
+
+function card(d){
+return `<div class="card" onclick="openDrama(${d.id})">
+<div class="poster">${d.emoji}</div>
+<h3>${d.title}</h3><p>${d.genre} · ${d.episodes} Episodes</p>
+</div>`;
+}
+function render(){
+document.getElementById('dramaGrid').innerHTML=dramas.map(card).join('');
+document.getElementById('recommended').innerHTML=dramas.slice(2,6).map(card).join('');
+document.getElementById('discoverGrid').innerHTML=dramas.map(card).join('');
+renderFavorites();
+}
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else{
+let names=['home','discover','watch','list','profile'];
+document.querySelectorAll('nav button')[names.indexOf(id)]?.classList.add('active');
+}
+window.scrollTo(0,0);
+}
+function openDrama(id){
+selected=dramas.find(d=>d.id===id);
+showPage('details');
+document.getElementById('detailContent').innerHTML=`
+<div class="detail-poster">${selected.emoji}</div>
+<h1>${selected.title}</h1>
+<p class="muted">${selected.genre} · ${selected.episodes} Episodes</p>
+<p class="muted">${selected.desc}</p>
+<button class="primary" onclick="watchDrama()">▶ Watch Now</button>
+<button class="primary" style="background:#292934;margin-left:5px" onclick="toggleFavorite()">♡ My List</button>
+<h2>Episodes</h2>
+${Array.from({length:selected.episodes},(_,i)=>`<div class="episode"><span>▶ Episode ${i+1}</span><span>Coming soon</span></div>`).join('')}
+`;
+}
+function watchDrama(){
+showPage('watch');
+document.getElementById('videoArea').innerHTML=`
+<h2>${selected.title}</h2>
+<div id="video"></div>
+<p class="muted">Video content will appear here when a licensed video source is connected.</p>
+`;
+}
+function toggleFavorite(){
+if(favorites.includes(selected.id))favorites=favorites.filter(x=>x!==selected.id);
+else favorites.push(selected.id);
+localStorage.setItem('dw_favorites',JSON.stringify(favorites));
+renderFavorites();
+alert('Watchlist updated!');
+}
+function renderFavorites(){
+let items=dramas.filter(d=>favorites.includes(d.id));
+document.getElementById('favorites').innerHTML=items.map(card).join('');
+document.getElementById('empty').style.display=items.length?'none':'block';
+}
+function filterCategory(cat,btn){
+document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+let items=cat==='All'?dramas:dramas.filter(d=>d.genre===cat);
+document.getElementById('discoverGrid').innerHTML=items.map(card).join('');
+}
+function searchDramas(){
+let q=document.getElementById('search').value.toLowerCase();
+document.getElementById('dramaGrid').innerHTML=dramas.filter(d=>d.title.toLowerCase().includes(q)||d.genre.toLowerCase().includes(q)).map(card).join('');
+}
+function searchDiscover(q){
+document.getElementById('discoverGrid').innerHTML=dramas.filter(d=>d.title.toLowerCase().includes(q.toLowerCase())||d.genre.toLowerCase().includes(q.toLowerCase())).map(card).join('');
+}
+function changeLanguage(v){
+alert('Language preference selected: '+v+'. Full translations will be added in a future update.');
+}
+render();
+</script>
+</body>
+</html>

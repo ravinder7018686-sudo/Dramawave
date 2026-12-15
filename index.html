@@ -10,668 +10,1007 @@
 <title>DramaWave</title>
 
 <style>
-:root{--bg:#09090d;--panel:#15151d;--red:#e50914;--muted:#9999a6}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,Helvetica,sans-serif}
-button,input,select{font:inherit}
-button{color:white;cursor:pointer}
-.app-header{position:sticky;top:0;z-index:20;background:#09090df5;padding:10px 12px;border-bottom:1px solid #292933}
-.topbar{display:flex;align-items:center;gap:7px}
-.logo{font-size:17px;font-weight:900;white-space:nowrap}
-.logo span,.reel-brand span{color:var(--red)}
-.search{flex:1;min-width:0;height:35px;background:#1b1b24;border:1px solid #30303b;border-radius:20px;padding:0 12px;color:white;outline:none;font-size:12px}
-.search:focus{border-color:var(--red)}
-.top-btn{width:33px;height:33px;flex-shrink:0;border:0;border-radius:50%;background:#22222c}
-main{min-height:75vh;padding:2px 12px 95px}
-.section-title{font-size:17px;margin:22px 0 12px}
-.section-sub{color:var(--muted);font-size:11px}
-.horizontal{display:flex;gap:11px;overflow-x:auto;scrollbar-width:none;padding-bottom:5px}
-.horizontal::-webkit-scrollbar{display:none}
-.drama-card{flex:0 0 132px;min-width:0;cursor:pointer}
-.poster{width:100%;aspect-ratio:2/3;border-radius:9px;overflow:hidden;position:relative;background:linear-gradient(145deg,#51202d,#15151e)}
-.poster img{width:100%;height:100%;object-fit:cover;display:block}
-.poster-placeholder{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px}
-.poster-placeholder strong{font-size:16px}
-.poster-placeholder small{display:block;font-size:9px;color:#ddd;margin-top:5px;font-weight:normal}
-.poster-label{position:absolute;top:7px;left:7px;background:var(--red);padding:4px 6px;border-radius:4px;font-size:8px}
-.drama-card h3{font-size:12px;margin:8px 0 4px}
-.drama-card p{font-size:10px;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}
-.grid .drama-card{width:100%}
-.empty{text-align:center;padding:40px;color:var(--muted)}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;background:#111118f7;border-top:1px solid #292933;padding:9px 4px calc(9px + env(safe-area-inset-bottom))}
-.nav-btn{border:0;background:none;color:#92929e;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:54px}
-.nav-icon{font-size:19px}
+:root{
+  --bg:#09090d;
+  --panel:#15151d;
+  --panel2:#20202a;
+  --red:#e50914;
+  --text:#fff;
+  --muted:#aaa;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial, sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{
+  height:62px;
+  padding:0 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#09090df5;
+}
+.logo{
+  font-size:21px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.logo span{color:var(--red)}
+.search-box{
+  flex:1;
+  display:flex;
+  align-items:center;
+  background:#20202a;
+  border-radius:20px;
+  padding:0 12px;
+  height:36px;
+}
+.search-box input{
+  width:100%;
+  background:none;
+  border:0;
+  outline:0;
+  color:white;
+  min-width:0;
+}
+.top-icon{
+  border:0;
+  background:none;
+  color:white;
+  font-size:20px;
+  padding:4px;
+}
+.page{
+  padding:12px 14px 90px;
+  min-height:80vh;
+}
+.section-title{
+  font-size:19px;
+  font-weight:800;
+  margin:18px 0 12px;
+}
+.section-sub{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:-7px;
+  margin-bottom:13px;
+}
+.drama-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 11px;
+}
+.drama-card{min-width:0;cursor:pointer}
+.poster{
+  width:100%;
+  aspect-ratio:3/4;
+  border-radius:11px;
+  overflow:hidden;
+  position:relative;
+  background:linear-gradient(145deg,#50121b,#171722 60%,#09090d);
+}
+.poster img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.poster-placeholder{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:12px;
+  font-size:21px;
+  font-weight:900;
+  line-height:1.2;
+  background:linear-gradient(145deg,#65121b,#21111d 60%,#09090d);
+}
+.poster-tag{
+  position:absolute;
+  top:8px;
+  left:8px;
+  background:var(--red);
+  font-size:10px;
+  font-weight:bold;
+  padding:5px 7px;
+  border-radius:5px;
+}
+.drama-name{
+  font-size:14px;
+  font-weight:700;
+  margin-top:8px;
+  line-height:1.3;
+}
+.drama-meta{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+.wide-card{
+  display:flex;
+  gap:12px;
+  background:var(--panel);
+  padding:9px;
+  border-radius:10px;
+  margin-bottom:10px;
+  cursor:pointer;
+}
+.wide-card .poster{
+  width:78px;
+  flex-shrink:0;
+  aspect-ratio:3/4;
+}
+.wide-info{align-self:center;min-width:0}
+.wide-info strong{font-size:14px}
+.wide-info p{font-size:12px;color:var(--muted);margin:6px 0}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:45px 15px;
+}
+.bottom-nav{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  height:66px;
+  background:#111117;
+  border-top:1px solid #292933;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  z-index:20;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.nav-btn{
+  border:0;
+  background:none;
+  color:#888;
+  font-size:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  min-width:55px;
+}
+.nav-btn .nav-icon{font-size:20px}
 .nav-btn.active{color:white}
 .nav-btn.active .nav-icon{color:var(--red)}
-.modal{position:fixed;inset:0;z-index:50;background:#000c;display:none;align-items:flex-end;justify-content:center}
+.primary-btn{
+  border:0;
+  background:var(--red);
+  color:white;
+  border-radius:7px;
+  padding:11px 17px;
+  font-weight:bold;
+}
+.secondary-btn{
+  border:1px solid #444;
+  background:#22222b;
+  color:white;
+  border-radius:7px;
+  padding:10px 14px;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:40;
+  background:#000b;
+  align-items:flex-end;
+}
 .modal.show{display:flex}
-.modal-box{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;background:#14141c;border-radius:19px 19px 0 0;padding:16px;border:1px solid #292933}
-.close-row{display:flex;justify-content:flex-end}
-.close{border:0;background:#292933;border-radius:50%;width:30px;height:30px}
-.detail-poster{width:100%;max-height:350px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;background:#222}
-.muted{color:var(--muted);font-size:12px}
-.action-row{display:flex;gap:8px;margin:13px 0}
-.action-row button{flex:1}
-.primary-btn{background:var(--red);color:white;border:0;padding:10px 16px;border-radius:7px;font-size:12px;font-weight:bold}
-.episode-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.episode{background:#24242e;border:1px solid #353541;border-radius:7px;padding:12px 4px;font-size:12px}
-.episode.locked{color:#aaa}
-.reward-card{background:linear-gradient(130deg,#54202b,#211525);padding:22px;border-radius:14px;text-align:center;margin:12px 0}
-.reward-card h1{font-size:30px}
-.list-item{background:#1b1b24;border-radius:9px;padding:13px;margin:9px 0;display:flex;justify-content:space-between;font-size:13px}
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#292933;padding:10px 15px;border-radius:8px;font-size:12px;z-index:200;display:none}
+.modal-content{
+  background:#15151d;
+  width:100%;
+  max-height:88vh;
+  overflow:auto;
+  border-radius:18px 18px 0 0;
+  padding:18px;
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.close-btn{
+  background:#292933;
+  border:0;
+  color:white;
+  border-radius:50%;
+  width:34px;
+  height:34px;
+}
+.episode-list{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:14px 0;
+}
+.episode-btn{
+  border:1px solid #383842;
+  background:#22222b;
+  color:white;
+  border-radius:7px;
+  padding:12px 5px;
+  font-size:12px;
+}
+.episode-btn.locked{color:#aaa}
+.reward-box{
+  background:linear-gradient(135deg,#421018,#19151e);
+  padding:22px;
+  border-radius:12px;
+  text-align:center;
+}
+.reward-coins{font-size:35px;font-weight:900;color:#ffc94a}
 
-/* VIDEO PLAYER */
-.reel-overlay{position:fixed;inset:0;z-index:100;display:none;background:#000;color:white}
-.reel-overlay.show{display:block}
-.reel-video-wrap{position:absolute;inset:0;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y}
-.reel-video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
-.reel-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0009,transparent 20%,transparent 58%,#000d 100%)}
-.reel-top{position:absolute;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;justify-content:space-between;z-index:3}
-.reel-top button,.reel-side button{border:0;background:#171717a8;color:white;border-radius:50%;width:42px;height:42px;font-size:19px}
-.reel-brand{font-size:16px;font-weight:900}
-.reel-side{position:absolute;right:12px;bottom:190px;display:flex;flex-direction:column;gap:12px;align-items:center;z-index:4}
-.reel-side button{background:#252525b5}
-.reel-side button.liked{color:#ff3155}
-.reel-side small{font-size:10px;text-shadow:0 1px 4px #000}
-.reel-action{display:flex;flex-direction:column;align-items:center;gap:4px}
-.reel-bottom{position:absolute;bottom:0;left:0;right:0;z-index:4;padding:12px 76px 22px 14px;background:linear-gradient(transparent,#000e)}
-.reel-bottom h2{font-size:17px;margin:0 0 6px}
-.reel-bottom p{font-size:12px;color:#eee;margin:4px 0}
-.reel-bottom .reel-meta{font-size:10px;color:#ccc}
-.reel-controls{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}
-.reel-controls button{border:0;background:#ffffff24;border-radius:20px;padding:9px 10px;color:white;font-size:10px}
-.reel-controls .play-control{background:var(--red)}
-.speed-select{background:#252525;color:white;border:1px solid #555;border-radius:18px;padding:8px 5px;font-size:10px}
-.progress-area{display:flex;align-items:center;gap:7px;margin-top:10px}
-.progress-area input{flex:1;min-width:0;accent-color:var(--red);height:4px}
-.progress-area span{font-size:9px;color:#ddd;white-space:nowrap}
-.reel-episode{position:absolute;top:75px;left:14px;background:#0008;padding:6px 10px;border-radius:20px;font-size:11px;z-index:3}
-.reel-lock{position:absolute;inset:0;background:#08080af2;display:none;z-index:5;align-items:center;justify-content:center;text-align:center;padding:25px}
-.reel-lock.show{display:flex}
-.reel-lock h2{font-size:23px}
-.reel-lock p{color:#bbb;font-size:13px;line-height:1.5}
-.reel-lock button{background:var(--red);border:0;border-radius:8px;padding:12px 18px;margin:6px}
-.reel-lock button:disabled{opacity:.6;cursor:wait}
-.comment-input{width:100%;padding:12px;background:#22222c;border:1px solid #444;border-radius:8px;color:white;margin:8px 0}
-.comment-item{background:#22222c;padding:10px;border-radius:8px;margin:8px 0;font-size:12px;overflow-wrap:anywhere}
-.comment-item small{color:#aaa;display:block;margin-top:5px}
-@media(min-width:650px){
- main{max-width:850px;margin:auto}
- .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
- .reel-video{max-width:480px}
- .reel-side{right:calc(50% - 220px)}
+/* FULL SCREEN PLAYER */
+.player{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  background:#000;
+  overflow:hidden;
+}
+.player.show{display:block}
+.reel-video{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#000;
+}
+.player-shade{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(to bottom,#0008,transparent 20%,transparent 55%,#000b 100%);
+}
+.player-top{
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  padding:calc(env(safe-area-inset-top) + 12px) 15px 10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:3;
+}
+.player-top button{
+  width:36px;
+  height:36px;
+  border:0;
+  border-radius:50%;
+  background:#0008;
+  color:white;
+  font-size:19px;
+}
+.episode-label{
+  font-size:13px;
+  font-weight:bold;
+  background:#0008;
+  padding:8px 12px;
+  border-radius:20px;
+}
+.player-bottom{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:3;
+  padding:15px 15px calc(env(safe-area-inset-bottom) + 20px);
+  pointer-events:none;
+}
+.player-bottom>*{pointer-events:auto}
+.player-title{
+  font-size:19px;
+  font-weight:900;
+  margin-bottom:6px;
+  text-shadow:0 2px 5px #000;
+}
+.player-description{
+  font-size:12px;
+  color:#eee;
+  max-width:85%;
+  line-height:1.4;
+  text-shadow:0 2px 5px #000;
+}
+.player-actions{
+  display:flex;
+  gap:8px;
+  margin-top:13px;
+}
+.player-action{
+  border:1px solid #ffffff55;
+  background:#0008;
+  color:white;
+  border-radius:20px;
+  padding:7px 12px;
+  font-size:11px;
+}
+.player-action.liked{color:#ff5260;border-color:#ff5260}
+.lock-screen{
+  display:none;
+  position:absolute;
+  inset:0;
+  z-index:5;
+  background:#000d;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+}
+.lock-screen.show{display:flex}
+.lock-card{
+  background:#191921;
+  border:1px solid #444;
+  border-radius:14px;
+  padding:25px 20px;
+  width:100%;
+  max-width:310px;
+}
+.lock-card h2{margin-top:0}
+.lock-card p{color:#bbb;font-size:13px;line-height:1.5}
+.progress-line{
+  height:3px;
+  background:#ffffff55;
+  margin-top:12px;
+  border-radius:5px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  width:0;
+  background:var(--red);
+}
+.toast{
+  position:fixed;
+  z-index:200;
+  bottom:85px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#292933;
+  color:white;
+  border-radius:20px;
+  padding:10px 16px;
+  font-size:12px;
+  display:none;
+  white-space:nowrap;
+}
+.toast.show{display:block}
+@media(min-width:700px){
+  .page{max-width:850px;margin:auto}
+  .drama-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
 
 <body>
-<header class="app-header" id="appHeader">
- <div class="topbar">
+
+<header class="topbar">
   <div class="logo">Drama<span>Wave</span></div>
-  <input id="search" class="search" type="search" placeholder="⌕ Search dramas..." oninput="searchDramas(this.value)">
-  <button class="top-btn" onclick="openPage('rewards')">🎁</button>
-  <button class="top-btn" onclick="openPage('rewards')">🪙</button>
- </div>
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" type="search" placeholder="Search dramas..." oninput="searchDramas(this.value)">
+  </div>
+  <button class="top-icon" onclick="showPage('rewards')" title="Rewards">🎁</button>
+  <button class="top-icon" onclick="showPage('profile')" title="Coins">🪙</button>
 </header>
 
-<main id="app"></main>
+<main id="app" class="page"></main>
 
-<nav class="bottom-nav" id="bottomNav">
- <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="nav-icon">⌂</span>Home</button>
- <button class="nav-btn" data-page="foryou" onclick="openPage('foryou')"><span class="nav-icon">♡</span>For You</button>
- <button class="nav-btn" data-page="rewards" onclick="openPage('rewards')"><span class="nav-icon">🎁</span>Rewards</button>
- <button class="nav-btn" data-page="list" onclick="openPage('list')"><span class="nav-icon">▤</span>My List</button>
- <button class="nav-btn" data-page="profile" onclick="openPage('profile')"><span class="nav-icon">◉</span>Profile</button>
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-page="home" onclick="showPage('home')">
+    <span class="nav-icon">⌂</span>Home
+  </button>
+  <button class="nav-btn" data-page="foryou" onclick="showPage('foryou')">
+    <span class="nav-icon">▶</span>For You
+  </button>
+  <button class="nav-btn" data-page="rewards" onclick="showPage('rewards')">
+    <span class="nav-icon">🎁</span>Rewards
+  </button>
+  <button class="nav-btn" data-page="list" onclick="showPage('list')">
+    <span class="nav-icon">♡</span>My List
+  </button>
+  <button class="nav-btn" data-page="profile" onclick="showPage('profile')">
+    <span class="nav-icon">●</span>Profile
+  </button>
 </nav>
 
-<div class="modal" id="modal" onclick="outsideClose(event)">
- <div class="modal-box" id="modalContent"></div>
+<!-- DRAMA DETAILS -->
+<div class="modal" id="detailModal" onclick="if(event.target===this)closeDetails()">
+  <div class="modal-content">
+    <div class="modal-head">
+      <h2 id="detailTitle">Drama</h2>
+      <button class="close-btn" onclick="closeDetails()">✕</button>
+    </div>
+    <p id="detailDescription" style="color:#bbb;font-size:13px;line-height:1.5"></p>
+    <button class="primary-btn" id="detailPlay">▶ Watch Now</button>
+    <button class="secondary-btn" id="detailList">＋ My List</button>
+    <h3>Episodes</h3>
+    <div class="episode-list" id="episodeList"></div>
+    <p style="font-size:11px;color:#999">Episodes 1–6 are free demo episodes. Later episodes are locked in this sample app.</p>
+  </div>
 </div>
 
-<div class="reel-overlay" id="reelOverlay">
- <div class="reel-video-wrap" id="reelTouchArea">
-  <video id="reelVideo" class="reel-video" playsinline webkit-playsinline preload="metadata"></video>
-  <div class="reel-shade"></div>
-  <div class="reel-episode" id="reelEpisode">Episode 1</div>
+<!-- VIDEO PLAYER -->
+<div class="player" id="player">
+  <video
+    id="reelVideo"
+    class="reel-video"
+    playsinline
+    webkit-playsinline
+    preload="metadata"
+  ></video>
 
-  <div class="reel-top">
-   <button onclick="closeReel()">✕</button>
-   <div class="reel-brand">Drama<span>Wave</span></div>
-   <button onclick="toggleReelMute()" id="muteButton">🔊</button>
+  <div class="player-shade"></div>
+
+  <div class="player-top">
+    <button onclick="closePlayer()" aria-label="Close">‹</button>
+    <div class="episode-label" id="episodeLabel">Episode 1</div>
+    <button onclick="toggleMute()" id="muteButton" aria-label="Mute">🔊</button>
   </div>
 
-  <div class="reel-side">
-   <div class="reel-action"><button id="likeButton" onclick="toggleLike()">♡</button><small id="likeCount">Like</small></div>
-   <div class="reel-action"><button onclick="toggleCurrentList()" id="reelListButton">＋</button><small>My List</small></div>
-   <div class="reel-action"><button onclick="shareDrama()">↗</button><small>Share</small></div>
-   <div class="reel-action"><button onclick="openComments()">💬</button><small>Comments</small></div>
-   <div class="reel-action"><button onclick="toggleReelFullscreen()">⛶</button><small>Full screen</small></div>
+  <div class="player-bottom">
+    <div class="player-title" id="reelTitle">Drama Title</div>
+    <div class="player-description" id="reelDescription"></div>
+    <div class="player-actions">
+      <button class="player-action" id="likeButton" onclick="toggleLike()">♡ Like</button>
+      <button class="player-action" onclick="shareDrama()">↗ Share</button>
+    </div>
+    <div class="progress-line">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
   </div>
 
-  <div class="reel-bottom">
-   <h2 id="reelTitle">Drama title</h2>
-   <p id="reelDescription"></p>
-   <div class="reel-meta" id="reelMeta"></div>
-
-   <div class="progress-area">
-    <span id="currentTime">0:00</span>
-    <input id="videoProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Video progress">
-    <span id="duration">0:00</span>
-   </div>
-
-   <div class="reel-controls">
-    <button onclick="changeEpisode(-1)">↑ Previous</button>
-    <button class="play-control" id="playButton" onclick="toggleReelPlay()">▶ Play</button>
-    <button onclick="changeEpisode(1)">↓ Next</button>
-    <select class="speed-select" id="speedSelect" onchange="changeSpeed(this.value)" aria-label="Playback speed">
-     <option value="0.5">0.5x</option>
-     <option value="1" selected>1x</option>
-     <option value="1.5">1.5x</option>
-     <option value="2">2x</option>
-    </select>
-   </div>
+  <div class="lock-screen" id="reelLock">
+    <div class="lock-card">
+      <div style="font-size:35px">🔒</div>
+      <h2>Episode Locked</h2>
+      <p id="adMessage">Watch a demo ad to unlock this episode.</p>
+      <button class="primary-btn" id="watchAdButton" onclick="watchDemoAd()">Watch Ad to Unlock</button>
+      <br><br>
+      <button class="secondary-btn" onclick="closePlayer()">Go Back</button>
+    </div>
   </div>
-
-  <div class="reel-lock" id="reelLock">
-   <div>
-    <div style="font-size:40px">🔒</div>
-    <h2>Episode Locked</h2>
-    <p id="adMessage">Watch a short demo ad to unlock this episode.</p>
-    <button id="watchAdButton" onclick="watchDemoAd()">▶ Watch Ad to Unlock</button>
-    <button onclick="closeReel()">Back to Drama</button>
-   </div>
-  </div>
- </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-"use strict";
+const SAMPLE_VIDEO =
+"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
 
-const SAMPLE_VIDEO="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
-
-const dramas=[
- {id:1,title:"Love Beyond Time",genre:"Romance",episodes:30,desc:"A love story that crosses time and changes two lives.",trend:true,image:"./love-beyond-time.jpg",colors:["#78253b","#171526"]},
- {id:2,title:"The Secret Billionaire",genre:"Drama",episodes:25,desc:"An ordinary man hides an extraordinary secret.",trend:true,image:"./secret-billionaire.jpg",colors:["#243d68","#10121d"]},
- {id:3,title:"My Hidden Marriage",genre:"Romance",episodes:40,desc:"A secret marriage brings unexpected surprises.",trend:true,image:"./hidden-marriage.jpg",colors:["#7c3b52","#211222"]},
- {id:4,title:"Revenge of the Queen",genre:"Revenge",episodes:32,desc:"She returns stronger to reclaim her life.",trend:true,colors:["#67311e","#171018"]},
- {id:5,title:"The Last Promise",genre:"Family",episodes:20,desc:"One promise. Two hearts. A lifetime of secrets.",trend:false,colors:["#27514c","#101b20"]},
- {id:6,title:"Dangerous Love",genre:"Thriller",episodes:28,desc:"A dangerous secret changes everything.",trend:true,colors:["#612020","#171018"]},
- {id:7,title:"The Hidden Heir",genre:"Mystery",episodes:22,desc:"A forgotten heir discovers the truth.",trend:false,colors:["#37356d","#11111c"]},
- {id:8,title:"Broken Hearts",genre:"Romance",episodes:18,desc:"Two strangers find hope after heartbreak.",trend:false,colors:["#6d304d","#17121d"]}
+const dramas = [
+  {
+    id:1,
+    title:"Love Beyond Time",
+    image:"./love-beyond-time.jpg",
+    genre:"Romance",
+    description:"A beautiful love story where destiny brings two hearts together."
+  },
+  {
+    id:2,
+    title:"The Secret Billionaire",
+    image:"./secret-billionaire.jpg",
+    genre:"Romance • Drama",
+    description:"A mysterious billionaire hides his real identity."
+  },
+  {
+    id:3,
+    title:"My Hidden Marriage",
+    image:"./hidden-marriage.jpg",
+    genre:"Romance",
+    description:"A secret marriage changes two lives forever."
+  },
+  {
+    id:4,
+    title:"Revenge of the Queen",
+    image:"",
+    genre:"Revenge • Drama",
+    description:"A woman returns stronger to reclaim her life."
+  },
+  {
+    id:5,
+    title:"The Last Promise",
+    image:"",
+    genre:"Romance • Family",
+    description:"A promise that changes everything."
+  },
+  {
+    id:6,
+    title:"Dangerous Love",
+    image:"",
+    genre:"Romance • Thriller",
+    description:"A dangerous secret stands between two lovers."
+  },
+  {
+    id:7,
+    title:"The Hidden Heir",
+    image:"",
+    genre:"Family • Mystery",
+    description:"An unknown heir discovers the truth about his past."
+  },
+  {
+    id:8,
+    title:"Broken Hearts",
+    image:"",
+    genre:"Romance",
+    description:"Can love heal a broken heart?"
+  }
 ];
 
-let currentPage="home";
-let selectedDrama=null;
-let currentEpisode=1;
-let coins=Number(localStorage.getItem("dw_coins")||0);
-let demoAdRunning=false;
-let demoAdTimer=null;
+let currentPage = "home";
+let selectedDrama = null;
+let currentEpisode = 1;
+let isSwiping = false;
+let startX = 0;
+let startY = 0;
+let unlocked = JSON.parse(localStorage.getItem("dw_unlocked") || "[]");
+let watchlist = JSON.parse(localStorage.getItem("dw_list") || "[]");
+let liked = JSON.parse(localStorage.getItem("dw_liked") || "[]");
+let history = JSON.parse(localStorage.getItem("dw_history") || "[]");
+let coins = Number(localStorage.getItem("dw_coins") || 0);
 
-function loadArray(key){
- try{
-  const data=JSON.parse(localStorage.getItem(key)||"[]");
-  return Array.isArray(data)?data:[];
- }catch(e){return []}
-}
-
-let watchlist=loadArray("dw_list");
-let history=loadArray("dw_history");
-let liked=loadArray("dw_liked");
-let unlockedEpisodes=loadArray("dw_unlocked");
+const video = document.getElementById("reelVideo");
 
 function saveData(){
- localStorage.setItem("dw_coins",String(coins));
- localStorage.setItem("dw_list",JSON.stringify(watchlist));
- localStorage.setItem("dw_history",JSON.stringify(history));
- localStorage.setItem("dw_liked",JSON.stringify(liked));
- localStorage.setItem("dw_unlocked",JSON.stringify(unlockedEpisodes));
+  localStorage.setItem("dw_unlocked",JSON.stringify(unlocked));
+  localStorage.setItem("dw_list",JSON.stringify(watchlist));
+  localStorage.setItem("dw_liked",JSON.stringify(liked));
+  localStorage.setItem("dw_history",JSON.stringify(history));
+  localStorage.setItem("dw_coins",String(coins));
 }
 
-function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+function toast(message){
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"),2200);
+}
+
+function getDrama(id){
+  return dramas.find(d=>d.id===Number(id));
 }
 
 function poster(d){
- if(d.image){
-  return `<div class="poster"><img src="${d.image}" alt="${escapeHTML(d.title)}" onerror="this.style.display='none'"><span class="poster-label">${d.genre}</span></div>`;
- }
- return `<div class="poster"><div class="poster-placeholder" style="background:linear-gradient(145deg,${d.colors[0]},${d.colors[1]})"><strong>${escapeHTML(d.title)}<small>${d.genre} · Short Drama</small></strong></div><span class="poster-label">${d.genre}</span></div>`;
+  const fallback = `<div class="poster-placeholder">${d.title}</div>`;
+  const image = d.image
+    ? `<img src="${d.image}" alt="${d.title}" onerror="this.style.display='none'">`
+    : "";
+  return `<div class="poster">${fallback}${image}<span class="poster-tag">DRAMA</span></div>`;
 }
 
 function card(d){
- return `<div class="drama-card" onclick="showDetails(${d.id})">${poster(d)}<h3>${escapeHTML(d.title)}</h3><p>${d.genre} · ${d.episodes} Episodes</p></div>`;
-}
-
-function section(title,items){
- if(!items.length)return "";
- return `<h2 class="section-title">${title}</h2><div class="horizontal">${items.map(card).join("")}</div>`;
+  return `
+    <div class="drama-card" onclick="openPlayer(${d.id},1)">
+      ${poster(d)}
+      <div class="drama-name">${d.title}</div>
+      <div class="drama-meta">${d.genre}</div>
+    </div>`;
 }
 
 function grid(items){
- if(!items.length)return '<div class="empty">No dramas found.</div>';
- return `<div class="grid">${items.map(card).join("")}</div>`;
+  if(!items.length) return `<div class="empty">No dramas found.</div>`;
+  return `<div class="drama-grid">${items.map(card).join("")}</div>`;
 }
 
-function homePage(){
- return `${section("🔥 Trending Now",dramas.filter(d=>d.trend))}
- ${section("▶ Continue Watching",history.map(id=>dramas.find(d=>d.id===id)).filter(Boolean))}
- <h2 class="section-title">✨ Popular Dramas</h2>${grid(dramas)}`;
-}
-
-function openPage(page){
- closeModal();
- closeReel();
- currentPage=page;
- document.getElementById("search").value="";
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
- render();
- window.scrollTo({top:0,behavior:"smooth"});
+function wideCard(d){
+  return `
+    <div class="wide-card" onclick="openPlayer(${d.id},1)">
+      ${poster(d)}
+      <div class="wide-info">
+        <strong>${d.title}</strong>
+        <p>${d.genre}</p>
+        <p>${d.description}</p>
+        <span style="color:#e50914;font-size:12px">▶ Continue Watching</span>
+      </div>
+    </div>`;
 }
 
 function render(){
- const app=document.getElementById("app");
+  const app=document.getElementById("app");
 
- if(currentPage==="home")app.innerHTML=homePage();
- else if(currentPage==="foryou")app.innerHTML=`<h2 class="section-title">For You ❤️</h2><p class="section-sub">Stories selected for you</p>${grid(dramas)}`;
- else if(currentPage==="list"){
-  const items=watchlist.map(id=>dramas.find(d=>d.id===id)).filter(Boolean);
-  app.innerHTML=`<h2 class="section-title">My Watchlist</h2>${grid(items)}`;
- }
- else if(currentPage==="rewards"){
-  app.innerHTML=`<h2 class="section-title">🎁 Rewards Centre</h2>
-  <div class="reward-card"><div>YOUR DEMO BALANCE</div><h1>🪙 ${coins} Coins</h1>
-  <p class="muted">Demo coins have no cash value.</p>
-  <button class="primary-btn" onclick="claimReward()">Claim Daily Reward</button></div>
-  <p class="muted">Real rewards and cash withdrawals are not available.</p>`;
- }
- else if(currentPage==="profile"){
-  app.innerHTML=`<h2 class="section-title">My Profile</h2>
-  <div class="reward-card"><h2>DramaWave Viewer</h2><p class="muted">Guest Account</p></div>
-  <div class="list-item"><span>🪙 My Coins</span><b>${coins}</b></div>
-  <div class="list-item"><span>♡ My Watchlist</span><b>${watchlist.length}</b></div>
-  <div class="list-item"><span>▶ Watch History</span><b>${history.length}</b></div>`;
- }
+  if(currentPage==="home"){
+    app.innerHTML=`
+      <h2 class="section-title">Trending Now</h2>
+      ${grid(dramas.slice(0,4))}
+      <h2 class="section-title">Continue Watching</h2>
+      ${
+        history.length
+        ? history.slice(0,3).map(h=>{
+            const d=getDrama(h.id);
+            return d ? wideCard(d) : "";
+          }).join("")
+        : `<div class="empty">Your watch history will appear here.</div>`
+      }
+      <h2 class="section-title">Popular Dramas</h2>
+      ${grid(dramas.slice(4))}
+    `;
+  }
+
+  if(currentPage==="foryou"){
+    app.innerHTML=`
+      <h2 class="section-title">For You</h2>
+      <p class="section-sub">Stories selected for you</p>
+      ${grid([...dramas].reverse())}
+    `;
+  }
+
+  if(currentPage==="list"){
+    const items=watchlist.map(getDrama).filter(Boolean);
+    app.innerHTML=`
+      <h2 class="section-title">My List</h2>
+      ${items.length ? grid(items) : `<div class="empty">Your saved dramas will appear here.</div>`}
+    `;
+  }
+
+  if(currentPage==="rewards"){
+    app.innerHTML=`
+      <h2 class="section-title">Rewards</h2>
+      <div class="reward-box">
+        <div style="font-size:13px">Your Demo Coins</div>
+        <div class="reward-coins">🪙 ${coins}</div>
+        <p style="font-size:12px;color:#ddd">These are sample coins for app testing.</p>
+      </div>
+      <h3 class="section-title">Daily Check-in</h3>
+      <div class="wide-card" onclick="dailyReward()">
+        <div style="font-size:32px">🎁</div>
+        <div class="wide-info">
+          <strong>Daily Reward</strong>
+          <p>Tap to collect 10 demo coins.</p>
+        </div>
+      </div>
+      <p style="font-size:11px;color:#999">Demo coins have no cash value and cannot be withdrawn.</p>
+    `;
+  }
+
+  if(currentPage==="profile"){
+    app.innerHTML=`
+      <h2 class="section-title">My Profile</h2>
+      <div class="reward-box">
+        <div style="font-size:45px">👤</div>
+        <h2>DramaWave User</h2>
+        <p style="color:#ccc">Welcome to DramaWave</p>
+        <div class="reward-coins">🪙 ${coins}</div>
+        <p style="font-size:12px">Demo Coins</p>
+      </div>
+      <h3 class="section-title">Your Activity</h3>
+      <div class="wide-card">
+        <div class="wide-info">
+          <strong>Saved Dramas</strong>
+          <p>${watchlist.length} dramas</p>
+        </div>
+      </div>
+      <div class="wide-card">
+        <div class="wide-info">
+          <strong>Liked Dramas</strong>
+          <p>${liked.length} dramas</p>
+        </div>
+      </div>
+    `;
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.page===currentPage);
+  });
 }
 
-function searchDramas(value){
- const q=value.trim().toLowerCase();
- if(!q){currentPage="home";render();return}
- currentPage="search";
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));
- const results=dramas.filter(d=>(d.title+" "+d.genre).toLowerCase().includes(q));
- document.getElementById("app").innerHTML=`<h2 class="section-title">Search Results</h2>${grid(results)}`;
+function showPage(page){
+  currentPage=page;
+  document.getElementById("searchInput").value="";
+  render();
+  window.scrollTo(0,0);
 }
 
-function isEpisodeUnlocked(id,number){
- return number<=6 || unlockedEpisodes.includes(id+"-"+number);
+function searchDramas(query){
+  const q=query.trim().toLowerCase();
+  if(!q){
+    currentPage="home";
+    render();
+    return;
+  }
+  currentPage="search";
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.getElementById("app").innerHTML=`
+    <h2 class="section-title">Search Results</h2>
+    ${grid(dramas.filter(d=>
+      d.title.toLowerCase().includes(q) ||
+      d.genre.toLowerCase().includes(q)
+    ))}
+  `;
 }
 
-function showDetails(id){
- selectedDrama=dramas.find(d=>d.id===id);
- if(!selectedDrama)return;
- const d=selectedDrama;
+function openDetails(id){
+  selectedDrama=getDrama(id);
+  if(!selectedDrama)return;
 
- const image=d.image
- ? `<img class="detail-poster" src="${d.image}" alt="${escapeHTML(d.title)}" onerror="this.style.display='none'">`
- : `<div class="detail-poster" style="background:linear-gradient(145deg,${d.colors[0]},${d.colors[1]})"></div>`;
+  document.getElementById("detailTitle").textContent=selectedDrama.title;
+  document.getElementById("detailDescription").textContent=
+    selectedDrama.description;
 
- document.getElementById("modalContent").innerHTML=`
-  <div class="close-row"><button class="close" onclick="closeModal()">✕</button></div>
-  ${image}
-  <h2>${escapeHTML(d.title)}</h2>
-  <p class="muted">${d.genre} · ${d.episodes} Episodes</p>
-  <p>${escapeHTML(d.desc)}</p>
-  <div class="action-row">
-   <button class="primary-btn" onclick="startReel(${d.id},1)">▶ Watch</button>
-   <button class="episode" onclick="toggleList(${d.id})">${watchlist.includes(d.id)?"✓ Saved":"＋ My List"}</button>
-  </div>
-  <h3>Episodes</h3>
-  <p class="muted">Episodes 1–6 are free demo episodes. Later episodes need a demo ad unlock.</p>
-  <div class="episode-list">
-   ${Array.from({length:d.episodes},(_,i)=>{
-    const n=i+1;
-    const unlocked=isEpisodeUnlocked(d.id,n);
-    return `<button class="episode ${unlocked?"":"locked"}" onclick="startReel(${d.id},${n})">${n}${unlocked?"":" 🔒"}</button>`;
-   }).join("")}
-  </div>`;
+  document.getElementById("detailPlay").onclick=()=>{
+    closeDetails();
+    openPlayer(id,1);
+  };
 
- openModal();
+  document.getElementById("detailList").onclick=()=>{
+    toggleList(id);
+  };
+
+  const list=document.getElementById("episodeList");
+  list.innerHTML="";
+
+  for(let i=1;i<=12;i++){
+    const locked=i>6 && !unlocked.includes(`${id}-${i}`);
+    const b=document.createElement("button");
+    b.className="episode-btn"+(locked?" locked":"");
+    b.textContent=locked?`🔒 ${i}`:`Episode ${i}`;
+    b.onclick=()=>{
+      closeDetails();
+      openPlayer(id,i);
+    };
+    list.appendChild(b);
+  }
+
+  document.getElementById("detailModal").classList.add("show");
+}
+
+function closeDetails(){
+  document.getElementById("detailModal").classList.remove("show");
 }
 
 function toggleList(id){
- if(watchlist.includes(id))watchlist=watchlist.filter(x=>x!==id);
- else watchlist.push(id);
- saveData();
- showDetails(id);
- showToast("Watchlist updated");
+  id=Number(id);
+  if(watchlist.includes(id)){
+    watchlist=watchlist.filter(x=>x!==id);
+    toast("Removed from My List");
+  }else{
+    watchlist.push(id);
+    toast("Added to My List");
+  }
+  saveData();
+  render();
 }
 
-function startReel(id,number){
- selectedDrama=dramas.find(d=>d.id===id);
- if(!selectedDrama)return;
- closeModal();
- document.getElementById("appHeader").style.display="none";
- document.getElementById("bottomNav").style.display="none";
- document.getElementById("reelOverlay").classList.add("show");
- document.body.style.overflow="hidden";
- playReelEpisode(number);
+function openPlayer(id,episode){
+  selectedDrama=getDrama(id);
+  if(!selectedDrama)return;
+
+  currentEpisode=Number(episode)||1;
+  document.getElementById("player").classList.add("show");
+  document.body.style.overflow="hidden";
+  playReelEpisode(currentEpisode);
 }
 
 function playReelEpisode(number){
- if(!selectedDrama)return;
- if(number<1)return;
- if(number>selectedDrama.episodes){showToast("No more episodes.");return;}
+  if(!selectedDrama)return;
 
- currentEpisode=number;
- const video=document.getElementById("reelVideo");
+  currentEpisode=number;
+  const key=`${selectedDrama.id}-${number}`;
+  const locked=number>6 && !unlocked.includes(key);
 
- if(!isEpisodeUnlocked(selectedDrama.id,number)){
+  document.getElementById("reelTitle").textContent=selectedDrama.title;
+  document.getElementById("reelDescription").textContent=selectedDrama.description;
+  document.getElementById("episodeLabel").textContent=`Episode ${number}`;
+  document.getElementById("reelLock").classList.toggle("show",locked);
+
+  document.getElementById("likeButton").classList.toggle(
+    "liked",liked.includes(selectedDrama.id)
+  );
+  document.getElementById("likeButton").textContent=
+    liked.includes(selectedDrama.id)?"♥ Liked":"♡ Like";
+
+  if(locked){
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    document.getElementById("adMessage").textContent=
+      "Watch a short demo ad to unlock Episode "+number+".";
+    return;
+  }
+
+  document.getElementById("reelLock").classList.remove("show");
+
+  video.src=SAMPLE_VIDEO;
+  video.load();
+
+  video.play().catch(()=>{
+    toast("Tap the video to play");
+  });
+
+  history=history.filter(h=>h.id!==selectedDrama.id);
+  history.unshift({id:selectedDrama.id,episode:number});
+  history=history.slice(0,10);
+  saveData();
+}
+
+function closePlayer(){
   video.pause();
   video.removeAttribute("src");
   video.load();
-  document.getElementById("reelLock").classList.add("show");
-  document.getElementById("reelEpisode").textContent="Episode "+number;
-  document.getElementById("reelTitle").textContent=selectedDrama.title;
-  document.getElementById("reelDescription").textContent="Unlock this episode to continue watching.";
-  document.getElementById("reelMeta").textContent="Locked Episode · DramaWave";
-  document.getElementById("adMessage").textContent="Watch a short demo ad to unlock Episode "+number+".";
-  document.getElementById("watchAdButton").style.display="";
-  document.getElementById("watchAdButton").disabled=false;
-  document.getElementById("watchAdButton").textContent="▶ Watch Ad to Unlock";
-  document.getElementById("playButton").textContent="▶ Play";
-  return;
- }
-
- document.getElementById("reelLock").classList.remove("show");
- history=[selectedDrama.id,...history.filter(id=>id!==selectedDrama.id)];
- saveData();
-
- video.pause();
- video.src=SAMPLE_VIDEO;
- video.load();
-
- document.getElementById("reelTitle").textContent=selectedDrama.title;
- document.getElementById("reelDescription").textContent=selectedDrama.desc;
- document.getElementById("reelEpisode").textContent="Episode "+number;
- document.getElementById("reelMeta").textContent=selectedDrama.genre+" · Episode "+number+" · DramaWave";
-
- document.getElementById("videoProgress").value=0;
- document.getElementById("currentTime").textContent="0:00";
- document.getElementById("duration").textContent="0:00";
- document.getElementById("speedSelect").value="1";
- video.playbackRate=1;
-
- updateReelButtons();
- video.play().then(()=>{
-  document.getElementById("playButton").textContent="Ⅱ Pause";
- }).catch(()=>{
-  document.getElementById("playButton").textContent="▶ Play";
-  showToast("Press Play to start video.");
- });
+  document.getElementById("player").classList.remove("show");
+  document.body.style.overflow="";
+  render();
 }
 
-function watchDemoAd(){
- if(demoAdRunning || !selectedDrama)return;
- const key=selectedDrama.id+"-"+currentEpisode;
- if(isEpisodeUnlocked(selectedDrama.id,currentEpisode)){
-  playReelEpisode(currentEpisode);
-  return;
- }
-
- demoAdRunning=true;
- const button=document.getElementById("watchAdButton");
- const message=document.getElementById("adMessage");
- button.disabled=true;
- button.textContent="Ad Playing...";
- let seconds=5;
- message.textContent="Demo Ad: "+seconds+" seconds remaining.";
-
- demoAdTimer=setInterval(()=>{
-  seconds--;
-  message.textContent="Demo Ad: "+seconds+" seconds remaining.";
-
-  if(seconds<=0){
-   clearInterval(demoAdTimer);
-   demoAdTimer=null;
-   if(!unlockedEpisodes.includes(key))unlockedEpisodes.push(key);
-   saveData();
-   demoAdRunning=false;
-   button.disabled=false;
-   button.textContent="▶ Watch Ad to Unlock";
-   message.textContent="Episode unlocked!";
-   showToast("Episode "+currentEpisode+" unlocked!");
-   playReelEpisode(currentEpisode);
-  }
- },1000);
-}
-
-function closeReel(){
- const overlay=document.getElementById("reelOverlay");
- if(!overlay)return;
- if(demoAdTimer){clearInterval(demoAdTimer);demoAdTimer=null;}
- demoAdRunning=false;
-
- const video=document.getElementById("reelVideo");
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- overlay.classList.remove("show");
- document.getElementById("reelLock").classList.remove("show");
- document.getElementById("appHeader").style.display="";
- document.getElementById("bottomNav").style.display="";
- document.body.style.overflow="";
-}
-
-function changeEpisode(direction){
- playReelEpisode(currentEpisode+direction);
-}
-
-function updateReelButtons(){
- if(!selectedDrama)return;
- const isLiked=liked.includes(selectedDrama.id);
- const isSaved=watchlist.includes(selectedDrama.id);
- document.getElementById("likeButton").textContent=isLiked?"♥":"♡";
- document.getElementById("likeButton").classList.toggle("liked",isLiked);
- document.getElementById("likeCount").textContent=isLiked?"Liked":"Like";
- document.getElementById("reelListButton").textContent=isSaved?"✓":"＋";
+function toggleMute(){
+  video.muted=!video.muted;
+  document.getElementById("muteButton").textContent=
+    video.muted?"🔇":"🔊";
 }
 
 function toggleLike(){
- if(!selectedDrama)return;
- if(liked.includes(selectedDrama.id))liked=liked.filter(id=>id!==selectedDrama.id);
- else liked.push(selectedDrama.id);
- saveData();
- updateReelButtons();
+  if(!selectedDrama)return;
+  const id=selectedDrama.id;
+
+  if(liked.includes(id)){
+    liked=liked.filter(x=>x!==id);
+  }else{
+    liked.push(id);
+  }
+
+  saveData();
+  document.getElementById("likeButton").classList.toggle(
+    "liked",liked.includes(id)
+  );
+  document.getElementById("likeButton").textContent=
+    liked.includes(id)?"♥ Liked":"♡ Like";
 }
 
-function toggleCurrentList(){
- if(!selectedDrama)return;
- const id=selectedDrama.id;
- if(watchlist.includes(id))watchlist=watchlist.filter(x=>x!==id);
- else watchlist.push(id);
- saveData();
- updateReelButtons();
- showToast("Watchlist updated");
+async function shareDrama(){
+  if(!selectedDrama)return;
+
+  const shareData={
+    title:selectedDrama.title,
+    text:`Watch ${selectedDrama.title} on DramaWave`,
+    url:location.href
+  };
+
+  try{
+    if(navigator.share){
+      await navigator.share(shareData);
+    }else if(navigator.clipboard){
+      await navigator.clipboard.writeText(
+        `${shareData.text} ${shareData.url}`
+      );
+      toast("Share link copied");
+    }else{
+      toast("Sharing is not available on this device");
+    }
+  }catch(e){}
 }
 
-function shareDrama(){
- if(!selectedDrama)return;
- const text="Watch "+selectedDrama.title+" on DramaWave!";
- if(navigator.share){
-  navigator.share({title:selectedDrama.title,text:text}).catch(()=>{});
- }else if(navigator.clipboard){
-  navigator.clipboard.writeText(text).then(()=>showToast("Drama title copied")).catch(()=>showToast(text));
- }else showToast(text);
+function watchDemoAd(){
+  const button=document.getElementById("watchAdButton");
+  button.disabled=true;
+  button.textContent="Demo Ad Playing...";
+
+  let seconds=5;
+  document.getElementById("adMessage").textContent=
+    "Demo advertisement: "+seconds+" seconds remaining.";
+
+  const timer=setInterval(()=>{
+    seconds--;
+    document.getElementById("adMessage").textContent=
+      "Demo advertisement: "+seconds+" seconds remaining.";
+
+    if(seconds<=0){
+      clearInterval(timer);
+      const key=`${selectedDrama.id}-${currentEpisode}`;
+      unlocked.push(key);
+      saveData();
+      button.disabled=false;
+      button.textContent="Watch Ad to Unlock";
+      toast("Episode unlocked on this device");
+      playReelEpisode(currentEpisode);
+    }
+  },1000);
 }
 
-function toggleReelPlay(){
- const video=document.getElementById("reelVideo");
- if(!video.src){showToast("Unlock this episode first.");return;}
- if(video.paused){
-  video.play().then(()=>document.getElementById("playButton").textContent="Ⅱ Pause").catch(()=>showToast("Video could not play."));
- }else{
-  video.pause();
-  document.getElementById("playButton").textContent="▶ Play";
- }
+function dailyReward(){
+  const today=new Date().toDateString();
+  if(localStorage.getItem("dw_daily")===today){
+    toast("Daily reward already collected");
+    return;
+  }
+  coins+=10;
+  localStorage.setItem("dw_daily",today);
+  saveData();
+  render();
+  toast("10 demo coins collected");
 }
 
-function toggleReelMute(){
- const video=document.getElementById("reelVideo");
- video.muted=!video.muted;
- document.getElementById("muteButton").textContent=video.muted?"🔇":"🔊";
-}
-
-function changeSpeed(value){
- document.getElementById("reelVideo").playbackRate=Number(value);
- showToast("Playback speed: "+value+"x");
-}
-
-function toggleReelFullscreen(){
- const video=document.getElementById("reelVideo");
- const target=document.getElementById("reelOverlay");
- if(document.fullscreenElement){
-  document.exitFullscreen().catch(()=>{});
- }else if(target.requestFullscreen){
-  target.requestFullscreen().catch(()=>showToast("Fullscreen unavailable."));
- }else if(video.webkitEnterFullscreen){
-  video.webkitEnterFullscreen();
- }else showToast("Fullscreen not supported on this device.");
-}
-
-function formatTime(time){
- if(!Number.isFinite(time))return "0:00";
- const mins=Math.floor(time/60);
- const secs=Math.floor(time%60);
- return mins+":"+String(secs).padStart(2,"0");
-}
-
-const reelVideo=document.getElementById("reelVideo");
-reelVideo.addEventListener("timeupdate",()=>{
- const progress=document.getElementById("videoProgress");
- if(reelVideo.duration){
-  progress.value=(reelVideo.currentTime/reelVideo.duration)*100;
-  document.getElementById("currentTime").textContent=formatTime(reelVideo.currentTime);
-  document.getElementById("duration").textContent=formatTime(reelVideo.duration);
- }
-});
-reelVideo.addEventListener("loadedmetadata",()=>{
- document.getElementById("duration").textContent=formatTime(reelVideo.duration);
-});
-reelVideo.addEventListener("play",()=>{
- document.getElementById("playButton").textContent="Ⅱ Pause";
-});
-reelVideo.addEventListener("pause",()=>{
- document.getElementById("playButton").textContent="▶ Play";
-});
-reelVideo.addEventListener("ended",()=>{
- showToast("Episode finished. Swipe up for next episode.");
-});
-
-document.getElementById("videoProgress").addEventListener("input",function(){
- if(reelVideo.duration){
-  reelVideo.currentTime=(Number(this.value)/100)*reelVideo.duration;
- }
+/* TAP VIDEO TO PLAY OR PAUSE */
+video.addEventListener("click",()=>{
+  if(isSwiping)return;
+  if(video.paused){
+    video.play().catch(()=>toast("Unable to play video"));
+  }else{
+    video.pause();
+  }
 });
 
-function openComments(){
- if(!selectedDrama)return;
- const key="dw_comments_"+selectedDrama.id;
- const comments=loadArray(key);
- const content=document.getElementById("modalContent");
+/* UPDATE VIDEO PROGRESS */
+video.addEventListener("timeupdate",()=>{
+  if(video.duration){
+    const percent=(video.currentTime/video.duration)*100;
+    document.getElementById("progressFill").style.width=percent+"%";
+  }
+});
 
- content.innerHTML=`
-  <div class="close-row"><button class="close" onclick="closeModal()">✕</button></div>
-  <h2>💬 Comments</h2>
-  <p class="muted">${escapeHTML(selectedDrama.title)} · Local demo comments</p>
-  <form onsubmit="addComment(event,${selectedDrama.id})">
-   <input class="comment-input" id="commentInput" maxlength="250" placeholder="Write a comment..." required>
-   <button class="primary-btn" type="submit">Post Comment</button>
-  </form>
-  <div id="commentList">
-   ${comments.length?comments.slice().reverse().map(c=>`<div class="comment-item">${escapeHTML(c.text)}<small>${escapeHTML(c.date)}</small></div>`).join(""):'<p class="muted">No comments yet. Be the first!</p>'}
-  </div>
-  <p class="muted">Comments are stored only on this device in this demo.</p>`;
- openModal();
-}
+/* AUTOMATICALLY PLAY NEXT EPISODE */
+video.addEventListener("ended",()=>{
+  playReelEpisode(currentEpisode+1);
+});
 
-function addComment(event,id){
- event.preventDefault();
- const input=document.getElementById("commentInput");
- const text=input.value.trim();
- if(!text)return;
- const key="dw_comments_"+id;
- const comments=loadArray(key);
- comments.push({text:text,date:new Date().toLocaleString()});
- localStorage.setItem(key,JSON.stringify(comments));
- openComments();
- showToast("Comment added");
-}
+/* SWIPE UP = NEXT EPISODE, SWIPE DOWN = PREVIOUS */
+const player=document.getElementById("player");
 
-function openModal(){
- document.getElementById("modal").classList.add("show");
-}
-function closeModal(){
- document.getElementById("modal").classList.remove("show");
-}
-function outsideClose(event){
- if(event.target.id==="modal")closeModal();
-}
-
-function claimReward(){
- const today=new Date().toDateString();
- const last=localStorage.getItem("dw_reward_date");
- if(last===today){showToast("Daily reward already claimed.");return;}
- coins+=10;
- localStorage.setItem("dw_reward_date",today);
- saveData();
- render();
- showToast("10 demo coins added!");
-}
-
-let toastTimer;
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.style.display="block";
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>{toast.style.display="none";},2200);
-}
-
-/* SWIPE TO CHANGE EPISODES */
-let touchStartY=0;
-let touchStartX=0;
-const touchArea=document.getElementById("reelTouchArea");
-
-touchArea.addEventListener("touchstart",event=>{
- touchStartY=event.changedTouches[0].screenY;
- touchStartX=event.changedTouches[0].screenX;
+player.addEventListener("touchstart",e=>{
+  if(!document.getElementById("player").classList.contains("show"))return;
+  startX=e.changedTouches[0].clientX;
+  startY=e.changedTouches[0].clientY;
+  isSwiping=false;
 },{passive:true});
 
-touchArea.addEventListener("touchend",event=>{
- const endY=event.changedTouches[0].screenY;
- const endX=event.changedTouches[0].screenX;
- const difference=touchStartY-endY;
- if(Math.abs(difference)<65 || Math.abs(endX-touchStartX)>90)return;
- if(event.target.closest("button,select,input"))return;
- if(difference>0)changeEpisode(1);
- else changeEpisode(-1);
+player.addEventListener("touchend",e=>{
+  if(!selectedDrama)return;
+
+  const endX=e.changedTouches[0].clientX;
+  const endY=e.changedTouches[0].clientY;
+  const diffY=endY-startY;
+  const diffX=endX-startX;
+
+  if(Math.abs(diffY)>65 && Math.abs(diffY)>Math.abs(diffX)){
+    isSwiping=true;
+
+    if(diffY<0){
+      playReelEpisode(currentEpisode+1);
+    }else if(currentEpisode>1){
+      playReelEpisode(currentEpisode-1);
+    }else{
+      toast("This is the first episode");
+    }
+
+    setTimeout(()=>{isSwiping=false},350);
+  }
 },{passive:true});
 
-/* SERVICE WORKER */
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(error=>console.log("Service worker error:",error));
- });
-}
+/* KEYBOARD SUPPORT */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && player.classList.contains("show")){
+    closePlayer();
+  }
+});
 
 /* START APP */
 render();
+
+/* SERVICE WORKER */
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
+}
 </script>
+
 </body>
 </html>
-

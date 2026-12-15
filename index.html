@@ -2,135 +2,323 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090d">
 <title>DramaWave</title>
+
 <style>
-:root{--bg:#08090d;--panel:#141720;--panel2:#1b202b;--red:#ff1744;--muted:#9aa3b2;--white:#f7f8fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer;border:0;color:white;background:var(--panel2);border-radius:12px;padding:11px 14px}
-.top{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #242936;position:sticky;top:0;background:#08090df2;z-index:5}
-.logo{font-weight:900;font-size:22px}.logo span{color:var(--red)}
-main{max-width:760px;margin:auto;padding:16px 14px 40px}.muted{color:var(--muted);font-size:13px}
-.hero{background:linear-gradient(120deg,#29101b,#171b28);border:1px solid #333846;border-radius:18px;padding:20px;margin-bottom:18px}
-.primary{background:var(--red);font-weight:700}.outline{border:1px solid #454c5b;background:transparent}
-.section{margin:22px 0 10px;font-size:18px;font-weight:800}
-.playerWrap{background:#000;border-radius:16px;overflow:hidden;border:1px solid #343b49}
-video{width:100%;display:block;max-height:65vh;background:#000;aspect-ratio:16/9;object-fit:contain}
-.playerBar{display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#10131a}
-.playerBar button{font-size:13px;padding:9px 11px}
-.playerBar button.active{background:var(--red)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.episodeNav{display:flex;gap:8px;margin-top:12px}.episodeNav button{flex:1}
-.episodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.ep{padding:12px 6px;text-align:center;border:1px solid #303746;background:#141923;border-radius:12px;font-size:13px}
-.ep.current{border:1px solid var(--red);background:#35111d}.ep.locked{color:#ff9bad}
-textarea{width:100%;min-height:76px;background:#10141d;border:1px solid #333b4a;border-radius:12px;color:white;padding:12px;resize:vertical}
-.comment{padding:12px;background:#121722;border-radius:12px;margin:8px 0;font-size:14px}
-.comment small{color:var(--muted);display:block;margin-top:5px}
-.modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
-.modal.show{display:flex}.modalCard{width:min(420px,100%);background:#171c27;border:1px solid #444b5a;border-radius:18px;padding:22px;text-align:center}
-.modalCard h2{margin-top:0}.modalCard p{color:#c1c7d1;line-height:1.5}
-#adProgress{height:8px;background:#333;border-radius:10px;overflow:hidden;margin:16px 0}#adProgress span{display:block;width:0;height:100%;background:var(--red)}
-.notice{background:#2b1b10;color:#ffd7a5;border:1px solid #70451f;padding:11px;border-radius:12px;font-size:12px;margin-top:12px}
-@media(max-width:430px){.episodes{grid-template-columns:repeat(3,minmax(0,1fr))}.playerBar{gap:6px}.playerBar button{padding:9px;font-size:12px}}
+*{box-sizing:border-box}
+body{margin:0;background:#09090d;color:white;font-family:Arial,sans-serif}
+button{border:0;cursor:pointer;color:white}
+.app{max-width:600px;margin:auto;height:100vh;overflow:hidden;background:#09090d}
+header{height:62px;background:#101016;display:flex;align-items:center;padding:12px;gap:12px}
+.logo{font-size:23px;font-weight:bold;margin-right:auto}
+.logo span{color:#f32645}
+.vip{background:#f5b942;color:#211500;padding:8px;border-radius:6px;font-weight:bold}
+.coin{background:#29232a;padding:8px;border-radius:20px}
+header button{background:transparent;font-size:17px}
+.tabs{height:44px;display:flex;gap:25px;padding:0 15px;background:#101016}
+.tabs button{background:none;color:#aaa;font-weight:bold}
+.tabs button.active{color:white;border-bottom:3px solid #f32645}
+main{height:calc(100vh - 174px);overflow-y:auto;padding:12px}
+.hero{height:220px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(0deg,#09090d,transparent),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800') center/cover}
+.heroText{position:absolute;bottom:15px;left:15px}
+.hero h1{font-size:27px;margin:5px 0}
+.primary{background:#f32645;padding:11px 16px;border-radius:7px;font-weight:bold}
+h2{font-size:18px;margin-top:24px}
+.horizontal{display:flex;gap:12px;overflow-x:auto}
+.poster{flex:0 0 115px;cursor:pointer}
+.poster img{width:115px;height:155px;object-fit:cover;border-radius:9px}
+.poster b{font-size:12px;display:block;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#181820;border-radius:10px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:205px;object-fit:cover}
+.card p{padding:0 9px;font-size:13px;font-weight:bold}
+.card small{display:block;color:#aaa;padding:0 9px 10px}
+.bottom{height:68px;position:absolute;bottom:0;left:0;right:0;max-width:600px;margin:auto;background:#111117;border-top:1px solid #292933;display:flex;justify-content:space-around;align-items:center}
+.bottom button{background:none;color:#aaa;font-size:11px;display:flex;flex-direction:column;gap:5px}
+.bottom button span{font-size:21px}
+.bottom button.active{color:#f32645}
+.pageTitle{font-size:23px}
+.panel{background:#191922;padding:15px;border-radius:10px;margin:12px 0}
+input{width:100%;padding:13px;background:#191922;border:1px solid #333;color:white;border-radius:8px}
+.overlay{display:none;position:absolute;inset:0;background:#000e;z-index:20;align-items:center;justify-content:center;padding:15px}
+.overlay.show{display:flex}
+.modal{background:#191922;border-radius:12px;padding:16px;width:100%;max-width:500px;max-height:90vh;overflow:auto}
+.modal img{width:100%;height:210px;object-fit:cover;border-radius:9px}
+.close{float:right;background:none;font-size:25px}
+.episodes{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.episodes button{background:#30303a;padding:11px 2px;border-radius:5px}
+.episodes button.locked{color:#ffd36b}
+.player{height:350px;background:#050507;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;margin:12px 0}
+.secondary{background:#30303a;padding:10px;border-radius:6px;margin:3px}
+.notice{font-size:12px;color:#aaa;line-height:1.5}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="logo">Drama<span>Wave</span></div><div class="muted">PREMIUM • DEMO</div></header>
-<main>
-  <section class="hero">
-    <div class="muted">NOW PLAYING</div>
-    <h1 style="margin:8px 0">Love Beyond Time</h1>
-    <div class="muted" id="episodeLabel">Episode 1 · The First Meeting</div>
-  </section>
+<div class="app">
 
-  <div class="playerWrap" id="playerWrap">
-    <!-- Replace the sample source with a video URL you own or are licensed to stream. -->
-    <video id="video" controls playsinline preload="metadata" poster="">
-      <source src="" type="video/mp4">
-      Your browser does not support HTML video.
-    </video>
-    <div class="playerBar">
-      <button onclick="toggleFullscreen()">⛶ Full Screen</button>
-      <button onclick="saveDrama()" id="saveBtn">♡ Save</button>
-      <button onclick="shareDrama()">↗ Share</button>
-      <button onclick="changeSpeed()" id="speedBtn">Speed 1x</button>
-      <button onclick="toggleComments()">Comments</button>
-    </div>
-  </div>
+<header>
+<div class="logo">Drama<span>Wave</span></div>
+<button onclick="search()">⌕</button>
+<button class="vip" onclick="message('VIP membership coming soon')">VIP</button>
+<button onclick="go('rewards')">🎁</button>
+<button class="coin" onclick="go('rewards')">🪙 <span id="coins">0</span></button>
+</header>
 
-  <div class="episodeNav">
-    <button class="outline" onclick="previousEpisode()">‹ Previous</button>
-    <button class="primary" onclick="nextEpisode()">Next Episode ›</button>
-  </div>
+<div class="tabs">
+<button class="active" onclick="go('home')">Home</button>
+<button onclick="go('foryou')">For You</button>
+<button onclick="go('trending')">Trending</button>
+</div>
 
-  <div class="section">Episodes</div>
-  <div class="episodes" id="episodeGrid"></div>
+<main id="content"></main>
 
-  <section id="commentsSection" style="display:none">
-    <div class="section">Comments</div>
-    <textarea id="commentInput" placeholder="Write a comment..."></textarea>
-    <button class="primary" style="margin-top:8px" onclick="addComment()">Post Comment</button>
-    <div id="commentList" style="margin-top:12px"></div>
-    <p class="muted">Comments are saved only on this device in this demo.</p>
-  </section>
+<nav class="bottom">
+<button onclick="go('home')" data-page="home"><span>⌂</span>Home</button>
+<button onclick="go('foryou')" data-page="foryou"><span>♡</span>For You</button>
+<button onclick="go('rewards')" data-page="rewards"><span>🎁</span>Rewards</button>
+<button onclick="go('list')" data-page="list"><span>▤</span>List</button>
+<button onclick="go('profile')" data-page="profile"><span>♙</span>Profile</button>
+</nav>
 
-  <div class="notice">Demo notice: This page has no real video attached and no real advertisement is served. Connect licensed video files and a rewarded-ad provider with server-side verification before publishing.</div>
-</main>
-
-<div class="modal" id="adModal">
-  <div class="modalCard">
-    <div style="font-size:34px">▶</div>
-    <h2>Unlock Episode <span id="unlockNumber">7</span></h2>
-    <p>Watch a rewarded ad to unlock this episode. In this demo, the button simulates an ad; it does not play a real advertisement or generate revenue.</p>
-    <div id="adProgress"><span id="adFill"></span></div>
-    <div class="muted" id="adStatus">Ready to start demo ad</div>
-    <button class="primary" id="adButton" style="width:100%;margin-top:14px" onclick="simulateAd()">Simulate Ad Completion</button>
-    <button class="outline" style="width:100%;margin-top:8px" onclick="closeAd()">Cancel</button>
-  </div>
+<div class="overlay" id="overlay">
+<div class="modal" id="modal"></div>
+</div>
 </div>
 
 <script>
-const TOTAL_EPISODES=12, FREE_EPISODES=6;
-let currentEpisode=1, speedIndex=1, pendingEpisode=null;
-const speeds=[0.5,0.75,1,1.25,1.5,2];
-const titles=["The First Meeting","A Mysterious Letter","A Secret Promise","The Unexpected Truth","One Last Chance","A New Beginning","The Hidden Past","Forever Yours","The Reunion","A Difficult Choice","The Final Secret","Our Story"];
-const video=document.getElementById('video');
-const unlocked=new Set(JSON.parse(localStorage.getItem('dw_unlocked')||'[1,2,3,4,5,6]'));
-function renderEpisodes(){
- const grid=document.getElementById('episodeGrid');grid.innerHTML='';
- for(let n=1;n<=TOTAL_EPISODES;n++){
-  const b=document.createElement('button');b.className='ep'+(n===currentEpisode?' current':'')+(!unlocked.has(n)?' locked':'');
-  b.innerHTML=`Episode ${n}<br><small>${unlocked.has(n)?(n===currentEpisode?'Playing':'Free / Unlocked'):'🔒 Ad to unlock'}</small>`;
-  b.onclick=()=>requestEpisode(n);grid.appendChild(b);
- }
- document.getElementById('episodeLabel').textContent=`Episode ${currentEpisode} · ${titles[currentEpisode-1]}`;
+const dramas=[
+{id:1,name:"The Secret Heiress",genre:"Romance",episodes:48,img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500"},
+{id:2,name:"Love After Lies",genre:"Romance",episodes:36,img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500"},
+{id:3,name:"The CEO's Promise",genre:"Drama",episodes:60,img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500"},
+{id:4,name:"Midnight Revenge",genre:"Thriller",episodes:42,img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"},
+{id:5,name:"My Fake Husband",genre:"Comedy",episodes:30,img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"},
+{id:6,name:"Fated Hearts",genre:"Romance",episodes:50,img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500"}
+];
+
+let page="home";
+let coins=Number(localStorage.getItem("dwcoins")||0);
+let saved=JSON.parse(localStorage.getItem("dwsaved")||"[]");
+let unlocked=JSON.parse(localStorage.getItem("dwunlocked")||"[]");
+let currentDrama=null;
+let currentEpisode=1;
+
+const content=document.getElementById("content");
+
+function save(){
+localStorage.setItem("dwcoins",coins);
+localStorage.setItem("dwsaved",JSON.stringify(saved));
+localStorage.setItem("dwunlocked",JSON.stringify(unlocked));
+document.getElementById("coins").textContent=coins;
 }
-function requestEpisode(n){
- if(n<1||n>TOTAL_EPISODES)return;
- if(!unlocked.has(n)){pendingEpisode=n;document.getElementById('unlockNumber').textContent=n;document.getElementById('adFill').style.width='0';document.getElementById('adStatus').textContent='Ready to start demo ad';document.getElementById('adButton').disabled=false;document.getElementById('adModal').classList.add('show');return;}
- currentEpisode=n;renderEpisodes();video.pause();video.currentTime=0;
- // Add the licensed episode URL here, for example: video.src = episodeSources[n];
+
+function poster(d){
+return `<div class="poster" onclick="details(${d.id})">
+<img src="${d.img}"><b>${d.name}</b>
+</div>`;
 }
-function nextEpisode(){requestEpisode(currentEpisode+1)}
-function previousEpisode(){requestEpisode(currentEpisode-1)}
-function closeAd(){document.getElementById('adModal').classList.remove('show');pendingEpisode=null}
-function simulateAd(){
- const btn=document.getElementById('adButton'),fill=document.getElementById('adFill'),status=document.getElementById('adStatus');
- btn.disabled=true;status.textContent='Demo ad completed';fill.style.width='100%';
- // Demo-only unlock. Production must unlock only after trusted server-side ad verification.
- if(pendingEpisode){unlocked.add(pendingEpisode);localStorage.setItem('dw_unlocked',JSON.stringify([...unlocked]));const n=pendingEpisode;closeAd();requestEpisode(n);}
+
+function cards(list){
+return `<div class="grid">${list.map(d=>`
+<div class="card" onclick="details(${d.id})">
+<img src="${d.img}">
+<p>${d.name}</p>
+<small>${d.genre} · ${d.episodes} Episodes</small>
+</div>`).join("")}</div>`;
 }
-function toggleFullscreen(){const el=document.getElementById('playerWrap');if(document.fullscreenElement)document.exitFullscreen?.();else el.requestFullscreen?.();}
-function changeSpeed(){speedIndex=(speedIndex+1)%speeds.length;video.playbackRate=speeds[speedIndex];document.getElementById('speedBtn').textContent=`Speed ${speeds[speedIndex]}x`;}
-function saveDrama(){let saved=JSON.parse(localStorage.getItem('dw_saved')||'[]');if(saved.includes('Love Beyond Time'))saved=saved.filter(x=>x!=='Love Beyond Time');else saved.push('Love Beyond Time');localStorage.setItem('dw_saved',JSON.stringify(saved));document.getElementById('saveBtn').textContent=saved.includes('Love Beyond Time')?'♥ Saved':'♡ Save';}
-function shareDrama(){const data={title:'Love Beyond Time - DramaWave',text:`Watch Love Beyond Time, Episode ${currentEpisode} on DramaWave`,url:location.href};if(navigator.share)navigator.share(data).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(data.url).then(()=>alert('Link copied'));else alert('Share is not supported on this browser.');}
-function toggleComments(){const s=document.getElementById('commentsSection');s.style.display=s.style.display==='none'?'block':'none';}
-function addComment(){const input=document.getElementById('commentInput'),value=input.value.trim();if(!value)return;let all=JSON.parse(localStorage.getItem('dw_comments')||'[]');all.unshift({episode:currentEpisode,text:value,date:new Date().toLocaleString()});localStorage.setItem('dw_comments',JSON.stringify(all));input.value='';renderComments();}
-function renderComments(){const all=JSON.parse(localStorage.getItem('dw_comments')||'[]').filter(c=>c.episode===currentEpisode);document.getElementById('commentList').innerHTML=all.map(c=>`<div class="comment"></div>`).join('');const nodes=document.querySelectorAll('#commentList .comment');all.forEach((c,i)=>{nodes[i].textContent=c.text;const small=document.createElement('small');small.textContent=c.date;nodes[i].appendChild(small);});}
-renderEpisodes();renderComments();
-if(JSON.parse(localStorage.getItem('dw_saved')||'[]').includes('Love Beyond Time'))document.getElementById('saveBtn').textContent='♥ Saved';
+
+function section(title,list){
+return `<h2>${title}</h2><div class="horizontal">${list.map(poster).join("")}</div>`;
+}
+
+function home(){
+return `
+<div class="hero">
+<div class="heroText">
+<small style="color:#ff536b">DRAMAWAVE ORIGINAL</small>
+<h1>The Secret Heiress</h1>
+<p class="notice">Secrets. Love. A new beginning.</p>
+<button class="primary" onclick="play(1,1)">▶ Watch Now</button>
+</div>
+</div>
+${section("🔥 Trending Now",dramas.slice(0,4))}
+${section("▶ Continue Watching",dramas.slice(1,4))}
+<h2>Popular Dramas</h2>
+${cards(dramas.slice(0,4))}
+${section("✨ Recommended For You",dramas.slice(2))}
+`;
+}
+
+function go(p){
+page=p;
+document.querySelectorAll(".bottom button").forEach(b=>{
+b.classList.toggle("active",b.dataset.page===p);
+});
+document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+content.scrollTop=0;
+
+if(p==="home")content.innerHTML=home();
+
+if(p==="foryou")
+content.innerHTML=`<h2 class="pageTitle">For You</h2>${cards([...dramas].reverse())}`;
+
+if(p==="trending")
+content.innerHTML=`<h2 class="pageTitle">Trending Dramas</h2>${cards(dramas)}`;
+
+if(p==="list"){
+let list=dramas.filter(d=>saved.includes(d.id));
+content.innerHTML=`<h2 class="pageTitle">My List</h2>${list.length?cards(list):'<div class="panel">No saved dramas yet.</div>'}`;
+}
+
+if(p==="rewards"){
+content.innerHTML=`
+<h2 class="pageTitle">Rewards</h2>
+<div class="panel">
+<h3>🎁 Daily Rewards</h3>
+<p class="notice">Your demo coins: ${coins}</p>
+<button class="primary" onclick="reward()">Claim 10 Demo Coins</button>
+</div>
+<p class="notice">Demo coins have no cash value. Real rewarded ads need an ad network integration.</p>`;
+}
+
+if(p==="profile"){
+content.innerHTML=`
+<div style="text-align:center;padding:30px">
+<h1>♙</h1><h2>Guest User</h2>
+<p class="notice">Welcome to DramaWave</p>
+</div>
+<div class="panel" onclick="go('list')">♡ My List →</div>
+<div class="panel" onclick="message('Account system coming soon')">♙ Sign In / Register →</div>
+<div class="panel" onclick="message('Settings coming soon')">⚙ Settings →</div>`;
+}
+}
+
+function modal(html){
+document.getElementById("modal").innerHTML=html;
+document.getElementById("overlay").classList.add("show");
+}
+
+function closeModal(){
+document.getElementById("overlay").classList.remove("show");
+}
+
+function details(id){
+currentDrama=dramas.find(d=>d.id===id);
+let d=currentDrama;
+modal(`
+<button class="close" onclick="closeModal()">×</button>
+<img src="${d.img}">
+<h2>${d.name}</h2>
+<p class="notice">${d.genre} · ${d.episodes} Episodes</p>
+<p class="notice">Watch this short drama on DramaWave.</p>
+<button class="primary" onclick="play(${id},1)">▶ Watch Episode 1</button>
+<button class="secondary" onclick="toggleSave(${id})">${saved.includes(id)?"Remove from List":"＋ Save"}</button>
+<h3>Episodes</h3>
+<div class="episodes">
+${Array.from({length:18},(_,i)=>`
+<button class="${i>=6?'locked':''}" onclick="play(${id},${i+1})">${i+1}${i>=6?' 🔒':''}</button>
+`).join("")}
+</div>
+<p class="notice">Episodes 1–6 are free. Episode 7 onward requires a demo unlock.</p>
+`);
+}
+
+function toggleSave(id){
+saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
+save();
+details(id);
+}
+
+function play(id,ep){
+currentDrama=dramas.find(d=>d.id===id);
+currentEpisode=ep;
+
+if(ep>6&&!unlocked.includes(id+"-"+ep)){
+modal(`
+<button class="close" onclick="closeModal()">×</button>
+<h2>🔒 Episode ${ep} Locked</h2>
+<p class="notice">Watch a demo advertisement to unlock this episode.</p>
+<button class="primary" onclick="unlock(${id},${ep})">▶ Start Demo Ad</button>
+<p class="notice">This is not a real advertisement and does not generate revenue.</p>
+`);
+return;
+}
+player();
+}
+
+function unlock(id,ep){
+unlocked.push(id+"-"+ep);
+save();
+currentDrama=dramas.find(d=>d.id===id);
+currentEpisode=ep;
+player();
+}
+
+function player(){
+let d=currentDrama;
+modal(`
+<button class="close" onclick="closeModal()">×</button>
+<h3>${d.name} — Episode ${currentEpisode}</h3>
+<div class="player">
+<div>
+<div style="font-size:40px">▶</div>
+<b>Video Player Preview</b>
+<p class="notice">Connect your licensed video URL here.</p>
+</div>
+</div>
+<button class="secondary" onclick="play(${d.id},Math.max(1,currentEpisode-1))">‹ Previous</button>
+<button class="secondary" onclick="play(${d.id},Math.min(d.episodes,currentEpisode+1))">Next ›</button>
+<button class="secondary" onclick="share(${d.id})">↗ Share</button>
+<button class="secondary" onclick="message('Comments need a backend database')">Comments</button>
+<h3>Playback Speed</h3>
+<select onchange="message('Playback speed works after video integration')">
+<option>1x</option><option>0.5x</option>
+<option>1.25x</option><option>1.5x</option><option>2x</option>
+</select>
+<h3>Episodes</h3>
+<div class="episodes">
+${Array.from({length:18},(_,i)=>`
+<button onclick="play(${d.id},${i+1})">${i+1}${i>=6?' 🔒':''}</button>
+`).join("")}
+</div>
+`);
+}
+
+function reward(){
+coins+=10;
+save();
+go("rewards");
+}
+
+function share(id){
+let d=dramas.find(x=>x.id===id);
+if(navigator.share)navigator.share({title:d.name,text:"Watch on DramaWave"});
+else message("Sharing is unavailable in this browser.");
+}
+
+function search(){
+modal(`
+<button class="close" onclick="closeModal()">×</button>
+<h2>Search Dramas</h2>
+<input id="query" placeholder="Search drama..." oninput="searchResults(this.value)">
+<div id="results">${cards(dramas)}</div>
+`);
+}
+
+function searchResults(q){
+let result=dramas.filter(d=>(d.name+" "+d.genre).toLowerCase().includes(q.toLowerCase()));
+document.getElementById("results").innerHTML=result.length?cards(result):"<p>No dramas found.</p>";
+}
+
+function message(msg){
+modal(`<button class="close" onclick="closeModal()">×</button><p>${msg}</p><button class="primary" onclick="closeModal()">OK</button>`);
+}
+
+save();
+go("home");
 </script>
 </body>
-</html>
+  </html>
+  

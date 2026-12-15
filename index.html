@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,346 +20,146 @@
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
+ margin:0;background:var(--bg);color:var(--text);
  font-family:Arial,Helvetica,sans-serif;
 }
 button,input{font:inherit}
 button{cursor:pointer;color:inherit}
 
 .app-header{
- position:sticky;
- top:0;
- z-index:20;
- background:#09090df5;
- padding:10px 12px;
+ position:sticky;top:0;z-index:20;
+ background:#09090df5;padding:10px 12px;
  border-bottom:1px solid #24242d;
  backdrop-filter:blur(14px);
 }
-.topbar{
- display:flex;
- align-items:center;
- gap:7px;
-}
-.logo{
- font-size:17px;
- font-weight:900;
- letter-spacing:-.6px;
- white-space:nowrap;
-}
+.topbar{display:flex;align-items:center;gap:7px}
+.logo{font-size:17px;font-weight:900;letter-spacing:-.6px;white-space:nowrap}
 .logo span{color:var(--red)}
 .search{
- flex:1;
- min-width:0;
- height:34px;
- background:#1b1b24;
- border:1px solid #30303b;
- border-radius:20px;
- color:white;
- padding:0 12px;
- font-size:12px;
- outline:none;
+ flex:1;min-width:0;height:34px;background:#1b1b24;
+ border:1px solid #30303b;border-radius:20px;
+ color:white;padding:0 12px;font-size:12px;outline:none;
 }
 .search:focus{border-color:var(--red)}
 .top-btn{
- width:32px;
- height:32px;
- flex-shrink:0;
- border:0;
- border-radius:50%;
- background:#22222c;
- font-size:14px;
+ width:32px;height:32px;flex-shrink:0;border:0;
+ border-radius:50%;background:#22222c;font-size:14px;
 }
-.top-btn:active{transform:scale(.94)}
 
-main{
- padding:13px 12px 90px;
- min-height:75vh;
-}
-.section-title{
- font-size:17px;
- font-weight:800;
- margin:22px 0 12px;
-}
-.section-sub{
- color:var(--muted);
- font-size:11px;
- margin-top:-7px;
- margin-bottom:12px;
-}
+main{padding:13px 12px 90px;min-height:75vh}
+.section-title{font-size:17px;font-weight:800;margin:22px 0 12px}
+.section-sub{color:var(--muted);font-size:11px;margin:-7px 0 12px}
+
 .hero{
- height:220px;
- border-radius:15px;
- overflow:hidden;
+ height:220px;border-radius:15px;overflow:hidden;
  position:relative;
- background:
- linear-gradient(0deg,#08080af5,transparent 85%),
+ background:linear-gradient(0deg,#08080af5,transparent 85%),
  linear-gradient(120deg,#64111d,#251027 55%,#111827);
- display:flex;
- align-items:flex-end;
- padding:17px;
+ display:flex;align-items:flex-end;padding:17px;
 }
 .hero:before{
- content:"";
- position:absolute;
- width:180px;
- height:180px;
- right:10px;
- top:5px;
- border-radius:50%;
+ content:"";position:absolute;width:180px;height:180px;
+ right:10px;top:5px;border-radius:50%;
  background:radial-gradient(circle,#e5091460,transparent 70%);
 }
 .hero-content{position:relative;z-index:1}
-.tag{
- display:inline-block;
- background:var(--red);
- border-radius:4px;
- padding:4px 7px;
- font-size:9px;
- font-weight:bold;
-}
-.hero h1{
- font-size:25px;
- margin:9px 0 5px;
-}
-.hero p{
- color:#ccc;
- font-size:11px;
- margin:0 0 12px;
-}
+.tag{display:inline-block;background:var(--red);border-radius:4px;padding:4px 7px;font-size:9px;font-weight:bold}
+.hero h1{font-size:25px;margin:9px 0 5px}
+.hero p{color:#ccc;font-size:11px;margin:0 0 12px}
 .primary-btn{
- background:var(--red);
- color:white;
- border:0;
- padding:10px 17px;
- border-radius:7px;
- font-size:12px;
- font-weight:bold;
+ background:var(--red);color:white;border:0;
+ padding:10px 17px;border-radius:7px;font-size:12px;font-weight:bold;
 }
-.horizontal{
- display:flex;
- gap:11px;
- overflow-x:auto;
- scrollbar-width:none;
- padding-bottom:5px;
-}
-.drama-card{
- flex:0 0 132px;
- min-width:0;
- cursor:pointer;
-}
+.horizontal{display:flex;gap:11px;overflow-x:auto;scrollbar-width:none;padding-bottom:5px}
+.drama-card{flex:0 0 132px;min-width:0;cursor:pointer}
 .poster{
- height:178px;
- border-radius:10px;
- overflow:hidden;
- position:relative;
- display:flex;
- align-items:flex-end;
- padding:10px;
+ height:178px;border-radius:10px;overflow:hidden;
+ position:relative;display:flex;align-items:flex-end;padding:10px;
  background:linear-gradient(145deg,#51202d,#15151e 75%);
 }
 .poster:before{
- content:"";
- position:absolute;
- width:115px;
- height:145px;
- top:-20px;
- right:-25px;
- border-radius:50%;
- background:#ffffff15;
- filter:blur(8px);
+ content:"";position:absolute;width:115px;height:145px;
+ top:-20px;right:-25px;border-radius:50%;
+ background:#ffffff15;filter:blur(8px);
 }
 .poster:after{
- content:"";
- position:absolute;
- width:80px;
- height:80px;
- right:8px;
- top:22px;
- border:1px solid #ffffff20;
- border-radius:50%;
+ content:"";position:absolute;width:80px;height:80px;
+ right:8px;top:22px;border:1px solid #ffffff20;border-radius:50%;
 }
-.poster-text{
- position:relative;
- z-index:1;
- font-size:16px;
- line-height:1.1;
- font-weight:900;
- text-shadow:0 2px 7px #000;
-}
-.poster small{
- display:block;
- font-size:9px;
- color:#ddd;
- margin-top:6px;
- font-weight:normal;
-}
-.drama-card h3{
- font-size:12px;
- margin:8px 0 4px;
- line-height:1.3;
-}
-.drama-card p{
- color:var(--muted);
- font-size:10px;
- margin:0;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:14px 11px;
-}
+.poster-text{position:relative;z-index:1;font-size:16px;line-height:1.1;font-weight:900;text-shadow:0 2px 7px #000}
+.poster small{display:block;font-size:9px;color:#ddd;margin-top:6px;font-weight:normal}
+.drama-card h3{font-size:12px;margin:8px 0 4px;line-height:1.3}
+.drama-card p{color:var(--muted);font-size:10px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}
 .grid .drama-card{width:100%}
 .grid .poster{height:220px}
-.empty{
- text-align:center;
- padding:45px 15px;
- color:var(--muted);
- font-size:13px;
-}
+.empty{text-align:center;padding:45px 15px;color:var(--muted);font-size:13px}
+
 .bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- right:0;
- z-index:30;
- display:flex;
- justify-content:space-around;
- background:#111118f7;
- border-top:1px solid #292933;
+ position:fixed;bottom:0;left:0;right:0;z-index:30;
+ display:flex;justify-content:space-around;
+ background:#111118f7;border-top:1px solid #292933;
  padding:9px 4px calc(9px + env(safe-area-inset-bottom));
 }
 .nav-btn{
- border:0;
- background:none;
- color:#92929e;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:4px;
- font-size:10px;
- min-width:54px;
+ border:0;background:none;color:#92929e;
+ display:flex;flex-direction:column;align-items:center;
+ gap:4px;font-size:10px;min-width:54px;
 }
 .nav-btn .nav-icon{font-size:19px}
 .nav-btn.active{color:white}
 .nav-btn.active .nav-icon{color:var(--red)}
 
 .modal{
- position:fixed;
- inset:0;
- z-index:50;
- background:#000c;
- display:none;
- align-items:flex-end;
- justify-content:center;
+ position:fixed;inset:0;z-index:50;background:#000c;
+ display:none;align-items:flex-end;justify-content:center;
 }
 .modal.show{display:flex}
 .modal-box{
- width:100%;
- max-width:520px;
- max-height:90vh;
- overflow-y:auto;
- background:#14141c;
- border-radius:19px 19px 0 0;
- padding:18px;
- border:1px solid #292933;
+ width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+ background:#14141c;border-radius:19px 19px 0 0;
+ padding:18px;border:1px solid #292933;
 }
-.close-row{
- display:flex;
- justify-content:flex-end;
-}
-.close{
- border:0;
- background:#292933;
- border-radius:50%;
- width:30px;
- height:30px;
-}
+.close-row{display:flex;justify-content:flex-end}
+.close{border:0;background:#292933;border-radius:50%;width:30px;height:30px}
 .detail-art{
- height:190px;
- border-radius:12px;
- padding:15px;
- display:flex;
- align-items:flex-end;
- font-size:25px;
- font-weight:900;
+ height:190px;border-radius:12px;padding:15px;
+ display:flex;align-items:flex-end;font-size:25px;font-weight:900;
 }
 .muted{color:var(--muted);font-size:12px}
-.episode-list{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
- margin-top:12px;
-}
-.episode{
- background:#24242e;
- border:1px solid #353541;
- border-radius:7px;
- padding:12px 4px;
- font-size:12px;
-}
+.episode-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.episode{background:#24242e;border:1px solid #353541;border-radius:7px;padding:12px 4px;font-size:12px}
 .episode.locked{color:#aaa}
-.player-screen{
- min-height:230px;
- background:linear-gradient(135deg,#39101c,#09090d,#201329);
- border-radius:12px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
- padding:20px;
+
+.player-screen{width:100%;background:#000;border-radius:12px;overflow:hidden}
+.video-player{
+ display:block;width:100%;aspect-ratio:16/9;
+ background:#000;object-fit:contain;
 }
-.play-big{font-size:48px}
-.player-controls{
- display:flex;
- justify-content:space-around;
- margin-top:15px;
-}
+.player-info{padding:14px;text-align:left;background:#15151d}
+.player-info h3{margin:0 0 6px;font-size:15px}
+.player-info p{margin:0;color:#9999a6;font-size:11px}
+.player-controls{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
 .player-controls button{
- border:0;
- background:#292933;
- border-radius:8px;
- padding:10px;
- font-size:12px;
+ flex:1;border:0;background:#292933;border-radius:8px;
+ padding:11px 5px;font-size:11px;
 }
+.action-row{display:flex;gap:8px;margin-top:13px}
+.action-row button{flex:1}
 .reward-card{
  background:linear-gradient(130deg,#54202b,#211525);
- padding:22px;
- border-radius:14px;
- text-align:center;
- margin:12px 0;
+ padding:22px;border-radius:14px;text-align:center;margin:12px 0;
 }
 .reward-card h1{font-size:30px;margin:10px}
-.action-row{
- display:flex;
- gap:8px;
- margin-top:13px;
-}
-.action-row button{flex:1}
 .list-item{
- background:#1b1b24;
- border-radius:9px;
- padding:13px;
- margin:9px 0;
- display:flex;
- justify-content:space-between;
- align-items:center;
- font-size:13px;
- cursor:pointer;
+ background:#1b1b24;border-radius:9px;padding:13px;
+ margin:9px 0;display:flex;justify-content:space-between;
+ align-items:center;font-size:13px;cursor:pointer;
 }
 .toast{
- position:fixed;
- bottom:80px;
- left:50%;
- transform:translateX(-50%);
- background:#292933;
- padding:10px 15px;
- border-radius:8px;
- font-size:12px;
- z-index:100;
- display:none;
+ position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+ background:#292933;padding:10px 15px;border-radius:8px;
+ font-size:12px;z-index:100;display:none;
 }
 @media(min-width:650px){
  main{max-width:850px;margin:auto}
@@ -373,32 +174,20 @@ main{
 <header class="app-header">
  <div class="topbar">
   <div class="logo">Drama<span>Wave</span></div>
-  <input id="search" class="search" type="search"
-   placeholder="⌕ Search dramas..."
-   oninput="searchDramas(this.value)">
-  <button class="top-btn" onclick="openPage('rewards')" aria-label="Rewards">🎁</button>
-  <button class="top-btn" onclick="openPage('rewards')" aria-label="Coins">🪙</button>
+  <input id="search" class="search" type="search" placeholder="⌕ Search dramas..." oninput="searchDramas(this.value)">
+  <button class="top-btn" onclick="openPage('rewards')">🎁</button>
+  <button class="top-btn" onclick="openPage('rewards')">🪙</button>
  </div>
 </header>
 
 <main id="app"></main>
 
 <nav class="bottom-nav">
- <button class="nav-btn active" data-page="home" onclick="openPage('home')">
-  <span class="nav-icon">⌂</span>Home
- </button>
- <button class="nav-btn" data-page="foryou" onclick="openPage('foryou')">
-  <span class="nav-icon">♡</span>For You
- </button>
- <button class="nav-btn" data-page="rewards" onclick="openPage('rewards')">
-  <span class="nav-icon">🎁</span>Rewards
- </button>
- <button class="nav-btn" data-page="list" onclick="openPage('list')">
-  <span class="nav-icon">▤</span>My List
- </button>
- <button class="nav-btn" data-page="profile" onclick="openPage('profile')">
-  <span class="nav-icon">◉</span>Profile
- </button>
+ <button class="nav-btn active" data-page="home" onclick="openPage('home')"><span class="nav-icon">⌂</span>Home</button>
+ <button class="nav-btn" data-page="foryou" onclick="openPage('foryou')"><span class="nav-icon">♡</span>For You</button>
+ <button class="nav-btn" data-page="rewards" onclick="openPage('rewards')"><span class="nav-icon">🎁</span>Rewards</button>
+ <button class="nav-btn" data-page="list" onclick="openPage('list')"><span class="nav-icon">▤</span>My List</button>
+ <button class="nav-btn" data-page="profile" onclick="openPage('profile')"><span class="nav-icon">◉</span>Profile</button>
 </nav>
 
 <div class="modal" id="modal" onclick="outsideClose(event)">
@@ -407,6 +196,8 @@ main{
 <div class="toast" id="toast"></div>
 
 <script>
+const SAMPLE_VIDEO="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+
 const dramas=[
  {id:1,title:"Love Beyond Time",genre:"Romance",episodes:30,colors:["#78253b","#171526"],desc:"A love story that crosses time and changes two lives.",trend:true},
  {id:2,title:"The Secret Billionaire",genre:"Drama",episodes:25,colors:["#243d68","#10121d"],desc:"An ordinary man hides an extraordinary secret.",trend:true},
@@ -420,6 +211,7 @@ const dramas=[
 
 let currentPage="home";
 let selectedDrama=null;
+let currentEpisode=1;
 let coins=Number(localStorage.getItem("dw_coins")||0);
 let watchlist=JSON.parse(localStorage.getItem("dw_list")||"[]");
 let history=JSON.parse(localStorage.getItem("dw_history")||"[]");
@@ -432,22 +224,17 @@ function saveData(){
 
 function poster(d){
  return `<div class="poster" style="background:linear-gradient(145deg,${d.colors[0]},${d.colors[1]} 80%)">
-  <div class="poster-text">${d.title}<small>${d.genre} · Short Drama</small></div>
- </div>`;
+ <div class="poster-text">${d.title}<small>${d.genre} · Short Drama</small></div></div>`;
 }
 
 function card(d){
  return `<div class="drama-card" onclick="showDetails(${d.id})">
-  ${poster(d)}
-  <h3>${d.title}</h3>
-  <p>${d.genre} · ${d.episodes} Episodes</p>
- </div>`;
+ ${poster(d)}<h3>${d.title}</h3><p>${d.genre} · ${d.episodes} Episodes</p></div>`;
 }
 
 function section(title,items){
  if(!items.length)return "";
- return `<h2 class="section-title">${title}</h2>
- <div class="horizontal">${items.map(card).join("")}</div>`;
+ return `<h2 class="section-title">${title}</h2><div class="horizontal">${items.map(card).join("")}</div>`;
 }
 
 function grid(items){
@@ -457,81 +244,60 @@ function grid(items){
 
 function homePage(){
  return `
- <section class="hero">
-  <div class="hero-content">
-   <span class="tag">FEATURED DRAMA</span>
-   <h1>Love Beyond Time</h1>
-   <p>A story of love, secrets and destiny.</p>
-   <button class="primary-btn" onclick="showDetails(1)">▶ Watch Now</button>
-  </div>
- </section>
+ <section class="hero"><div class="hero-content">
+ <span class="tag">FEATURED DRAMA</span>
+ <h1>Love Beyond Time</h1>
+ <p>A story of love, secrets and destiny.</p>
+ <button class="primary-btn" onclick="showDetails(1)">▶ Watch Now</button>
+ </div></section>
  ${section("🔥 Trending Now",dramas.filter(d=>d.trend))}
  ${section("▶ Continue Watching",history.map(id=>dramas.find(d=>d.id===id)).filter(Boolean))}
- <h2 class="section-title">✨ Popular Dramas</h2>
- ${grid(dramas)}
- `;
+ <h2 class="section-title">✨ Popular Dramas</h2>${grid(dramas)}`;
 }
 
 function openPage(page){
+ closeModal();
  currentPage=page;
  document.getElementById("search").value="";
- document.querySelectorAll("[data-page]").forEach(b=>{
-  b.classList.toggle("active",b.dataset.page===page);
- });
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
  render();
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function render(){
  const app=document.getElementById("app");
-
- if(currentPage==="home"){
-  app.innerHTML=homePage();
- }
- else if(currentPage==="foryou"){
-  app.innerHTML=`<h2 class="section-title">For You ❤️</h2>
-  <p class="section-sub">Stories selected for you</p>${grid(dramas)}`;
- }
+ if(currentPage==="home")app.innerHTML=homePage();
+ else if(currentPage==="foryou")app.innerHTML=`<h2 class="section-title">For You ❤️</h2><p class="section-sub">Stories selected for you</p>${grid(dramas)}`;
  else if(currentPage==="list"){
   const items=watchlist.map(id=>dramas.find(d=>d.id===id)).filter(Boolean);
   app.innerHTML=`<h2 class="section-title">My Watchlist</h2>${grid(items)}`;
  }
  else if(currentPage==="rewards"){
-  app.innerHTML=`
-   <h2 class="section-title">🎁 Rewards Centre</h2>
-   <div class="reward-card">
-    <div>YOUR DEMO BALANCE</div>
-    <h1>🪙 ${coins} Coins</h1>
-    <p class="muted">Demo coins have no cash value.</p>
-    <button class="primary-btn" onclick="claimReward()">Claim Daily Reward</button>
-   </div>
-   <div class="list-item"><span>Daily check-in</span><b>+10 demo coins</b></div>
-   <div class="list-item"><span>Watch an episode</span><b>Coming soon</b></div>
-   <p class="muted">Real rewards and cash withdrawals are not available in this demo.</p>`;
+  app.innerHTML=`<h2 class="section-title">🎁 Rewards Centre</h2>
+  <div class="reward-card"><div>YOUR DEMO BALANCE</div><h1>🪙 ${coins} Coins</h1>
+  <p class="muted">Demo coins have no cash value.</p>
+  <button class="primary-btn" onclick="claimReward()">Claim Daily Reward</button></div>
+  <div class="list-item"><span>Daily check-in</span><b>+10 demo coins</b></div>
+  <div class="list-item"><span>Watch an episode</span><b>Coming soon</b></div>
+  <p class="muted">Real rewards and cash withdrawals are not available.</p>`;
  }
  else if(currentPage==="profile"){
-  app.innerHTML=`
-   <h2 class="section-title">My Profile</h2>
-   <div class="reward-card">
-    <div style="font-size:35px">◉</div>
-    <h2>DramaWave Viewer</h2>
-    <p class="muted">Guest Account</p>
-   </div>
-   <div class="list-item"><span>🪙 My Coins</span><b>${coins}</b></div>
-   <div class="list-item"><span>♡ My Watchlist</span><b>${watchlist.length}</b></div>
-   <div class="list-item"><span>▶ Watch History</span><b>${history.length}</b></div>
-   <div class="list-item" onclick="showToast('Account login coming soon')">Account & Settings <span>›</span></div>
-   <div class="list-item" onclick="showToast('Thanks for using DramaWave!')">About DramaWave <span>›</span></div>`;
+  app.innerHTML=`<h2 class="section-title">My Profile</h2>
+  <div class="reward-card"><div style="font-size:35px">◉</div><h2>DramaWave Viewer</h2><p class="muted">Guest Account</p></div>
+  <div class="list-item"><span>🪙 My Coins</span><b>${coins}</b></div>
+  <div class="list-item"><span>♡ My Watchlist</span><b>${watchlist.length}</b></div>
+  <div class="list-item"><span>▶ Watch History</span><b>${history.length}</b></div>
+  <div class="list-item" onclick="showToast('Account login coming soon')">Account & Settings <span>›</span></div>
+  <div class="list-item" onclick="showToast('Thanks for using DramaWave!')">About DramaWave <span>›</span></div>`;
  }
 }
 
 function searchDramas(value){
  const q=value.trim().toLowerCase();
- if(!q){render();return;}
+ if(!q){currentPage="home";render();return;}
  currentPage="search";
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));
- document.getElementById("app").innerHTML=
- `<h2 class="section-title">Search Results</h2>`+
+ document.getElementById("app").innerHTML=`<h2 class="section-title">Search Results</h2>`+
  grid(dramas.filter(d=>(d.title+" "+d.genre).toLowerCase().includes(q)));
 }
 
@@ -540,23 +306,20 @@ function showDetails(id){
  if(!selectedDrama)return;
  const d=selectedDrama;
  const saved=watchlist.includes(id);
-
  document.getElementById("modalContent").innerHTML=`
  <div class="close-row"><button class="close" onclick="closeModal()">✕</button></div>
  <div class="detail-art" style="background:linear-gradient(135deg,${d.colors[0]},${d.colors[1]})">${d.title}</div>
- <div>
-  <h2>${d.title}</h2>
-  <p class="muted">${d.genre} · ${d.episodes} Episodes · Short Drama</p>
-  <p>${d.desc}</p>
-  <div class="action-row">
-   <button class="primary-btn" onclick="playEpisode(1)">▶ Start Watching</button>
-   <button class="episode" onclick="toggleList(${id})">${saved?"✓ Saved":"＋ My List"}</button>
-  </div>
-  <h3>Episodes</h3>
-  <p class="muted">Episodes 1–6 are free demo episodes. Other episodes show a demo unlock message.</p>
-  <div class="episode-list">
-   ${Array.from({length:d.episodes},(_,i)=>`<button class="episode ${i>=6?"locked":""}" onclick="playEpisode(${i+1})">${i+1}${i>=6?" 🔒":""}</button>`).join("")}
-  </div>
+ <h2>${d.title}</h2>
+ <p class="muted">${d.genre} · ${d.episodes} Episodes · Short Drama</p>
+ <p>${d.desc}</p>
+ <div class="action-row">
+ <button class="primary-btn" onclick="playEpisode(1)">▶ Start Watching</button>
+ <button class="episode" onclick="toggleList(${id})">${saved?"✓ Saved":"＋ My List"}</button>
+ </div>
+ <h3>Episodes</h3>
+ <p class="muted">Sample video is used for testing. Replace with licensed episode videos before launch.</p>
+ <div class="episode-list">
+ ${Array.from({length:d.episodes},(_,i)=>`<button class="episode ${i>=6?"locked":""}" onclick="playEpisode(${i+1})">${i+1}${i>=6?" 🔒":""}</button>`).join("")}
  </div>`;
  openModal();
 }
@@ -564,62 +327,74 @@ function showDetails(id){
 function toggleList(id){
  if(watchlist.includes(id))watchlist=watchlist.filter(x=>x!==id);
  else watchlist.push(id);
- saveData();
- showDetails(id);
- showToast("Watchlist updated");
+ saveData();showDetails(id);showToast("Watchlist updated");
 }
 
 function playEpisode(number){
  if(!selectedDrama)return;
- if(number>6){
-  showToast("Demo only: real ad unlock is not connected.");
-  return;
- }
+ if(number>6){showToast("Demo only: real ad unlock is not connected.");return;}
+ if(number<1)return;
+
+ currentEpisode=number;
  if(!history.includes(selectedDrama.id))history.unshift(selectedDrama.id);
  saveData();
 
  document.getElementById("modalContent").innerHTML=`
-  <div class="close-row"><button class="close" onclick="closeModal()">✕</button></div>
-  <div class="player-screen">
-   <div class="play-big">▶</div>
+ <div class="close-row"><button class="close" onclick="closeModal()">✕</button></div>
+ <div class="player-screen">
+  <video id="dwVideo" class="video-player" controls playsinline preload="metadata">
+   <source src="${SAMPLE_VIDEO}" type="video/mp4">
+   Your browser does not support HTML video.
+  </video>
+  <div class="player-info">
    <h3>${selectedDrama.title}</h3>
-   <p>Episode ${number}</p>
-   <p class="muted">Demo player. Add licensed video URLs to stream real episodes.</p>
+   <p>Episode ${number} · DramaWave</p>
   </div>
-  <div class="player-controls">
-   <button onclick="playEpisode(Math.max(1,${number}-1))">◀ Previous</button>
-   <button onclick="showToast('Playback speed demo')">1× Speed</button>
-   <button onclick="playEpisode(Math.min(6,${number}+1))">Next ▶</button>
-  </div>
-  <p class="muted">This is a preview screen, not a real video stream.</p>`;
+ </div>
+ <div class="player-controls">
+  <button onclick="playEpisode(${number-1})" ${number===1?"disabled":""}>◀ Previous</button>
+  <button onclick="toggleFullscreen()">⛶ Fullscreen</button>
+  <button onclick="playEpisode(${number+1})" ${number===6?"disabled":""}>Next ▶</button>
+ </div>
+ <p class="muted" style="margin-top:12px">Sample video for testing. All episodes currently use the same sample video.</p>
+ <h3>Episodes</h3>
+ <div class="episode-list">
+ ${Array.from({length:Math.min(selectedDrama.episodes,24)},(_,i)=>`<button class="episode ${i>=6?"locked":""}" onclick="playEpisode(${i+1})">${i+1}${i>=6?" 🔒":""}</button>`).join("")}
+ </div>`;
+
+ const video=document.getElementById("dwVideo");
+ video.play().catch(()=>showToast("Press Play to start the video."));
+}
+
+function toggleFullscreen(){
+ const video=document.getElementById("dwVideo");
+ if(!video)return;
+ if(document.fullscreenElement){
+  document.exitFullscreen();
+ }else if(video.requestFullscreen){
+  video.requestFullscreen().catch(()=>showToast("Fullscreen unavailable"));
+ }else if(video.webkitEnterFullscreen){
+  video.webkitEnterFullscreen();
+ }
 }
 
 function claimReward(){
  const today=new Date().toDateString();
  if(localStorage.getItem("dw_reward_date")===today){
-  showToast("Daily reward already claimed!");
-  return;
+  showToast("Daily reward already claimed!");return;
  }
  coins+=10;
  localStorage.setItem("dw_reward_date",today);
- saveData();
- render();
- showToast("10 demo coins added!");
+ saveData();render();showToast("10 demo coins added!");
 }
 
-function openModal(){
- document.getElementById("modal").classList.add("show");
-}
-function closeModal(){
- document.getElementById("modal").classList.remove("show");
-}
-function outsideClose(event){
- if(event.target.id==="modal")closeModal();
-}
+function openModal(){document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function outsideClose(event){if(event.target.id==="modal")closeModal()}
+
 function showToast(message){
  const el=document.getElementById("toast");
- el.textContent=message;
- el.style.display="block";
+ el.textContent=message;el.style.display="block";
  clearTimeout(window.toastTimer);
  window.toastTimer=setTimeout(()=>el.style.display="none",2400);
 }

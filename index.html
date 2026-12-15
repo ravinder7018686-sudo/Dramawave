@@ -1,340 +1,637 @@
 <!DOCTYPE html>
 <html lang="en">
-<head> <link rel="manifest" href="./manifest.json">
-<link rel="manifest" href="./manifest.json">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#09090d">
+<meta name="description" content="Discover and enjoy short dramas on DramaWave.">
+<link rel="manifest" href="./manifest.json">
 <title>DramaWave</title>
 
 <style>
+:root{
+ --bg:#09090d;
+ --panel:#15151d;
+ --panel2:#22222c;
+ --red:#e50914;
+ --text:#fff;
+ --muted:#9999a6;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#09090d;color:white;font-family:Arial,sans-serif}
-button{border:0;cursor:pointer;color:white}
-.app{max-width:600px;margin:auto;height:100vh;overflow:hidden;background:#09090d}
-header{height:62px;background:#101016;display:flex;align-items:center;padding:12px;gap:12px}
-.logo{font-size:23px;font-weight:bold;margin-right:auto}
-.logo span{color:#f32645}
-.vip{background:#f5b942;color:#211500;padding:8px;border-radius:6px;font-weight:bold}
-.coin{background:#29232a;padding:8px;border-radius:20px}
-header button{background:transparent;font-size:17px}
-.tabs{height:44px;display:flex;gap:25px;padding:0 15px;background:#101016}
-.tabs button{background:none;color:#aaa;font-weight:bold}
-.tabs button.active{color:white;border-bottom:3px solid #f32645}
-main{height:calc(100vh - 174px);overflow-y:auto;padding:12px}
-.hero{height:220px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(0deg,#09090d,transparent),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=800') center/cover}
-.heroText{position:absolute;bottom:15px;left:15px}
-.hero h1{font-size:27px;margin:5px 0}
-.primary{background:#f32645;padding:11px 16px;border-radius:7px;font-weight:bold}
-h2{font-size:18px;margin-top:24px}
-.horizontal{display:flex;gap:12px;overflow-x:auto}
-.poster{flex:0 0 115px;cursor:pointer}
-.poster img{width:115px;height:155px;object-fit:cover;border-radius:9px}
-.poster b{font-size:12px;display:block;margin-top:6px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#181820;border-radius:10px;overflow:hidden;cursor:pointer}
-.card img{width:100%;height:205px;object-fit:cover}
-.card p{padding:0 9px;font-size:13px;font-weight:bold}
-.card small{display:block;color:#aaa;padding:0 9px 10px}
-.bottom{height:68px;position:absolute;bottom:0;left:0;right:0;max-width:600px;margin:auto;background:#111117;border-top:1px solid #292933;display:flex;justify-content:space-around;align-items:center}
-.bottom button{background:none;color:#aaa;font-size:11px;display:flex;flex-direction:column;gap:5px}
-.bottom button span{font-size:21px}
-.bottom button.active{color:#f32645}
-.pageTitle{font-size:23px}
-.panel{background:#191922;padding:15px;border-radius:10px;margin:12px 0}
-input{width:100%;padding:13px;background:#191922;border:1px solid #333;color:white;border-radius:8px}
-.overlay{display:none;position:absolute;inset:0;background:#000e;z-index:20;align-items:center;justify-content:center;padding:15px}
-.overlay.show{display:flex}
-.modal{background:#191922;border-radius:12px;padding:16px;width:100%;max-width:500px;max-height:90vh;overflow:auto}
-.modal img{width:100%;height:210px;object-fit:cover;border-radius:9px}
-.close{float:right;background:none;font-size:25px}
-.episodes{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.episodes button{background:#30303a;padding:11px 2px;border-radius:5px}
-.episodes button.locked{color:#ffd36b}
-.player{height:350px;background:#050507;border-radius:9px;display:flex;align-items:center;justify-content:center;text-align:center;margin:12px 0}
-.secondary{background:#30303a;padding:10px;border-radius:6px;margin:3px}
-.notice{font-size:12px;color:#aaa;line-height:1.5}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+
+.app-header{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:#09090df5;
+ padding:10px 12px;
+ border-bottom:1px solid #24242d;
+ backdrop-filter:blur(14px);
+}
+.topbar{
+ display:flex;
+ align-items:center;
+ gap:7px;
+}
+.logo{
+ font-size:17px;
+ font-weight:900;
+ letter-spacing:-.6px;
+ white-space:nowrap;
+}
+.logo span{color:var(--red)}
+.search{
+ flex:1;
+ min-width:0;
+ height:34px;
+ background:#1b1b24;
+ border:1px solid #30303b;
+ border-radius:20px;
+ color:white;
+ padding:0 12px;
+ font-size:12px;
+ outline:none;
+}
+.search:focus{border-color:var(--red)}
+.top-btn{
+ width:32px;
+ height:32px;
+ flex-shrink:0;
+ border:0;
+ border-radius:50%;
+ background:#22222c;
+ font-size:14px;
+}
+.top-btn:active{transform:scale(.94)}
+
+main{
+ padding:13px 12px 90px;
+ min-height:75vh;
+}
+.section-title{
+ font-size:17px;
+ font-weight:800;
+ margin:22px 0 12px;
+}
+.section-sub{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:-7px;
+ margin-bottom:12px;
+}
+.hero{
+ height:220px;
+ border-radius:15px;
+ overflow:hidden;
+ position:relative;
+ background:
+ linear-gradient(0deg,#08080af5,transparent 85%),
+ linear-gradient(120deg,#64111d,#251027 55%,#111827);
+ display:flex;
+ align-items:flex-end;
+ padding:17px;
+}
+.hero:before{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ right:10px;
+ top:5px;
+ border-radius:50%;
+ background:radial-gradient(circle,#e5091460,transparent 70%);
+}
+.hero-content{position:relative;z-index:1}
+.tag{
+ display:inline-block;
+ background:var(--red);
+ border-radius:4px;
+ padding:4px 7px;
+ font-size:9px;
+ font-weight:bold;
+}
+.hero h1{
+ font-size:25px;
+ margin:9px 0 5px;
+}
+.hero p{
+ color:#ccc;
+ font-size:11px;
+ margin:0 0 12px;
+}
+.primary-btn{
+ background:var(--red);
+ color:white;
+ border:0;
+ padding:10px 17px;
+ border-radius:7px;
+ font-size:12px;
+ font-weight:bold;
+}
+.horizontal{
+ display:flex;
+ gap:11px;
+ overflow-x:auto;
+ scrollbar-width:none;
+ padding-bottom:5px;
+}
+.drama-card{
+ flex:0 0 132px;
+ min-width:0;
+ cursor:pointer;
+}
+.poster{
+ height:178px;
+ border-radius:10px;
+ overflow:hidden;
+ position:relative;
+ display:flex;
+ align-items:flex-end;
+ padding:10px;
+ background:linear-gradient(145deg,#51202d,#15151e 75%);
+}
+.poster:before{
+ content:"";
+ position:absolute;
+ width:115px;
+ height:145px;
+ top:-20px;
+ right:-25px;
+ border-radius:50%;
+ background:#ffffff15;
+ filter:blur(8px);
+}
+.poster:after{
+ content:"";
+ position:absolute;
+ width:80px;
+ height:80px;
+ right:8px;
+ top:22px;
+ border:1px solid #ffffff20;
+ border-radius:50%;
+}
+.poster-text{
+ position:relative;
+ z-index:1;
+ font-size:16px;
+ line-height:1.1;
+ font-weight:900;
+ text-shadow:0 2px 7px #000;
+}
+.poster small{
+ display:block;
+ font-size:9px;
+ color:#ddd;
+ margin-top:6px;
+ font-weight:normal;
+}
+.drama-card h3{
+ font-size:12px;
+ margin:8px 0 4px;
+ line-height:1.3;
+}
+.drama-card p{
+ color:var(--muted);
+ font-size:10px;
+ margin:0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:14px 11px;
+}
+.grid .drama-card{width:100%}
+.grid .poster{height:220px}
+.empty{
+ text-align:center;
+ padding:45px 15px;
+ color:var(--muted);
+ font-size:13px;
+}
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:30;
+ display:flex;
+ justify-content:space-around;
+ background:#111118f7;
+ border-top:1px solid #292933;
+ padding:9px 4px calc(9px + env(safe-area-inset-bottom));
+}
+.nav-btn{
+ border:0;
+ background:none;
+ color:#92929e;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+ font-size:10px;
+ min-width:54px;
+}
+.nav-btn .nav-icon{font-size:19px}
+.nav-btn.active{color:white}
+.nav-btn.active .nav-icon{color:var(--red)}
+
+.modal{
+ position:fixed;
+ inset:0;
+ z-index:50;
+ background:#000c;
+ display:none;
+ align-items:flex-end;
+ justify-content:center;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;
+ max-width:520px;
+ max-height:90vh;
+ overflow-y:auto;
+ background:#14141c;
+ border-radius:19px 19px 0 0;
+ padding:18px;
+ border:1px solid #292933;
+}
+.close-row{
+ display:flex;
+ justify-content:flex-end;
+}
+.close{
+ border:0;
+ background:#292933;
+ border-radius:50%;
+ width:30px;
+ height:30px;
+}
+.detail-art{
+ height:190px;
+ border-radius:12px;
+ padding:15px;
+ display:flex;
+ align-items:flex-end;
+ font-size:25px;
+ font-weight:900;
+}
+.muted{color:var(--muted);font-size:12px}
+.episode-list{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin-top:12px;
+}
+.episode{
+ background:#24242e;
+ border:1px solid #353541;
+ border-radius:7px;
+ padding:12px 4px;
+ font-size:12px;
+}
+.episode.locked{color:#aaa}
+.player-screen{
+ min-height:230px;
+ background:linear-gradient(135deg,#39101c,#09090d,#201329);
+ border-radius:12px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+}
+.play-big{font-size:48px}
+.player-controls{
+ display:flex;
+ justify-content:space-around;
+ margin-top:15px;
+}
+.player-controls button{
+ border:0;
+ background:#292933;
+ border-radius:8px;
+ padding:10px;
+ font-size:12px;
+}
+.reward-card{
+ background:linear-gradient(130deg,#54202b,#211525);
+ padding:22px;
+ border-radius:14px;
+ text-align:center;
+ margin:12px 0;
+}
+.reward-card h1{font-size:30px;margin:10px}
+.action-row{
+ display:flex;
+ gap:8px;
+ margin-top:13px;
+}
+.action-row button{flex:1}
+.list-item{
+ background:#1b1b24;
+ border-radius:9px;
+ padding:13px;
+ margin:9px 0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:13px;
+ cursor:pointer;
+}
+.toast{
+ position:fixed;
+ bottom:80px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#292933;
+ padding:10px 15px;
+ border-radius:8px;
+ font-size:12px;
+ z-index:100;
+ display:none;
+}
+@media(min-width:650px){
+ main{max-width:850px;margin:auto}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .hero{height:270px}
+}
 </style>
 </head>
 
-<body> <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js");
-  });
-}
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
-      .then(() => console.log("DramaWave ready"))
-      .catch(error => console.log(error));
-  });
-}
-</script>
-<div class="app">
+<body>
 
-<header>
-<div class="logo">Drama<span>Wave</span></div>
-<button onclick="search()">⌕</button>
-<button class="vip" onclick="message('VIP membership coming soon')">VIP</button>
-<button onclick="go('rewards')">🎁</button>
-<button class="coin" onclick="go('rewards')">🪙 <span id="coins">0</span></button>
+<header class="app-header">
+ <div class="topbar">
+  <div class="logo">Drama<span>Wave</span></div>
+  <input id="search" class="search" type="search"
+   placeholder="⌕ Search dramas..."
+   oninput="searchDramas(this.value)">
+  <button class="top-btn" onclick="openPage('rewards')" aria-label="Rewards">🎁</button>
+  <button class="top-btn" onclick="openPage('rewards')" aria-label="Coins">🪙</button>
+ </div>
 </header>
 
-<div class="tabs">
-<button class="active" onclick="go('home')">Home</button>
-<button onclick="go('foryou')">For You</button>
-<button onclick="go('trending')">Trending</button>
-</div>
+<main id="app"></main>
 
-<main id="content"></main>
-
-<nav class="bottom">
-<button onclick="go('home')" data-page="home"><span>⌂</span>Home</button>
-<button onclick="go('foryou')" data-page="foryou"><span>♡</span>For You</button>
-<button onclick="go('rewards')" data-page="rewards"><span>🎁</span>Rewards</button>
-<button onclick="go('list')" data-page="list"><span>▤</span>List</button>
-<button onclick="go('profile')" data-page="profile"><span>♙</span>Profile</button>
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-page="home" onclick="openPage('home')">
+  <span class="nav-icon">⌂</span>Home
+ </button>
+ <button class="nav-btn" data-page="foryou" onclick="openPage('foryou')">
+  <span class="nav-icon">♡</span>For You
+ </button>
+ <button class="nav-btn" data-page="rewards" onclick="openPage('rewards')">
+  <span class="nav-icon">🎁</span>Rewards
+ </button>
+ <button class="nav-btn" data-page="list" onclick="openPage('list')">
+  <span class="nav-icon">▤</span>My List
+ </button>
+ <button class="nav-btn" data-page="profile" onclick="openPage('profile')">
+  <span class="nav-icon">◉</span>Profile
+ </button>
 </nav>
 
-<div class="overlay" id="overlay">
-<div class="modal" id="modal"></div>
+<div class="modal" id="modal" onclick="outsideClose(event)">
+ <div class="modal-box" id="modalContent"></div>
 </div>
-</div>
+<div class="toast" id="toast"></div>
 
 <script>
 const dramas=[
-{id:1,name:"The Secret Heiress",genre:"Romance",episodes:48,img:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500"},
-{id:2,name:"Love After Lies",genre:"Romance",episodes:36,img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500"},
-{id:3,name:"The CEO's Promise",genre:"Drama",episodes:60,img:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500"},
-{id:4,name:"Midnight Revenge",genre:"Thriller",episodes:42,img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"},
-{id:5,name:"My Fake Husband",genre:"Comedy",episodes:30,img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500"},
-{id:6,name:"Fated Hearts",genre:"Romance",episodes:50,img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500"}
+ {id:1,title:"Love Beyond Time",genre:"Romance",episodes:30,colors:["#78253b","#171526"],desc:"A love story that crosses time and changes two lives.",trend:true},
+ {id:2,title:"The Secret Billionaire",genre:"Drama",episodes:25,colors:["#243d68","#10121d"],desc:"An ordinary man hides an extraordinary secret.",trend:true},
+ {id:3,title:"My Hidden Marriage",genre:"Romance",episodes:40,colors:["#7c3b52","#211222"],desc:"A secret marriage brings unexpected surprises.",trend:true},
+ {id:4,title:"Revenge of the Queen",genre:"Revenge",episodes:32,colors:["#67311e","#171018"],desc:"She returns stronger to reclaim her life.",trend:true},
+ {id:5,title:"The Last Promise",genre:"Family",episodes:20,colors:["#27514c","#101b20"],desc:"One promise. Two hearts. A lifetime of secrets.",trend:false},
+ {id:6,title:"Dangerous Love",genre:"Thriller",episodes:28,colors:["#612020","#171018"],desc:"A dangerous secret changes everything.",trend:true},
+ {id:7,title:"The Hidden Heir",genre:"Mystery",episodes:22,colors:["#37356d","#11111c"],desc:"A forgotten heir discovers the truth.",trend:false},
+ {id:8,title:"Broken Hearts",genre:"Romance",episodes:18,colors:["#6d304d","#17121d"],desc:"Two strangers find hope after heartbreak.",trend:false}
 ];
 
-let page="home";
-let coins=Number(localStorage.getItem("dwcoins")||0);
-let saved=JSON.parse(localStorage.getItem("dwsaved")||"[]");
-let unlocked=JSON.parse(localStorage.getItem("dwunlocked")||"[]");
-let currentDrama=null;
-let currentEpisode=1;
+let currentPage="home";
+let selectedDrama=null;
+let coins=Number(localStorage.getItem("dw_coins")||0);
+let watchlist=JSON.parse(localStorage.getItem("dw_list")||"[]");
+let history=JSON.parse(localStorage.getItem("dw_history")||"[]");
 
-const content=document.getElementById("content");
-
-function save(){
-localStorage.setItem("dwcoins",coins);
-localStorage.setItem("dwsaved",JSON.stringify(saved));
-localStorage.setItem("dwunlocked",JSON.stringify(unlocked));
-document.getElementById("coins").textContent=coins;
+function saveData(){
+ localStorage.setItem("dw_coins",coins);
+ localStorage.setItem("dw_list",JSON.stringify(watchlist));
+ localStorage.setItem("dw_history",JSON.stringify(history));
 }
 
 function poster(d){
-return `<div class="poster" onclick="details(${d.id})">
-<img src="${d.img}"><b>${d.name}</b>
-</div>`;
+ return `<div class="poster" style="background:linear-gradient(145deg,${d.colors[0]},${d.colors[1]} 80%)">
+  <div class="poster-text">${d.title}<small>${d.genre} · Short Drama</small></div>
+ </div>`;
 }
 
-function cards(list){
-return `<div class="grid">${list.map(d=>`
-<div class="card" onclick="details(${d.id})">
-<img src="${d.img}">
-<p>${d.name}</p>
-<small>${d.genre} · ${d.episodes} Episodes</small>
-</div>`).join("")}</div>`;
+function card(d){
+ return `<div class="drama-card" onclick="showDetails(${d.id})">
+  ${poster(d)}
+  <h3>${d.title}</h3>
+  <p>${d.genre} · ${d.episodes} Episodes</p>
+ </div>`;
 }
 
-function section(title,list){
-return `<h2>${title}</h2><div class="horizontal">${list.map(poster).join("")}</div>`;
+function section(title,items){
+ if(!items.length)return "";
+ return `<h2 class="section-title">${title}</h2>
+ <div class="horizontal">${items.map(card).join("")}</div>`;
 }
 
-function home(){
-return `
-<div class="hero">
-<div class="heroText">
-<small style="color:#ff536b">DRAMAWAVE ORIGINAL</small>
-<h1>The Secret Heiress</h1>
-<p class="notice">Secrets. Love. A new beginning.</p>
-<button class="primary" onclick="play(1,1)">▶ Watch Now</button>
-</div>
-</div>
-${section("🔥 Trending Now",dramas.slice(0,4))}
-${section("▶ Continue Watching",dramas.slice(1,4))}
-<h2>Popular Dramas</h2>
-${cards(dramas.slice(0,4))}
-${section("✨ Recommended For You",dramas.slice(2))}
-`;
+function grid(items){
+ if(!items.length)return `<div class="empty">No dramas found.</div>`;
+ return `<div class="grid">${items.map(card).join("")}</div>`;
 }
 
-function go(p){
-page=p;
-document.querySelectorAll(".bottom button").forEach(b=>{
-b.classList.toggle("active",b.dataset.page===p);
-});
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-content.scrollTop=0;
-
-if(p==="home")content.innerHTML=home();
-
-if(p==="foryou")
-content.innerHTML=`<h2 class="pageTitle">For You</h2>${cards([...dramas].reverse())}`;
-
-if(p==="trending")
-content.innerHTML=`<h2 class="pageTitle">Trending Dramas</h2>${cards(dramas)}`;
-
-if(p==="list"){
-let list=dramas.filter(d=>saved.includes(d.id));
-content.innerHTML=`<h2 class="pageTitle">My List</h2>${list.length?cards(list):'<div class="panel">No saved dramas yet.</div>'}`;
+function homePage(){
+ return `
+ <section class="hero">
+  <div class="hero-content">
+   <span class="tag">FEATURED DRAMA</span>
+   <h1>Love Beyond Time</h1>
+   <p>A story of love, secrets and destiny.</p>
+   <button class="primary-btn" onclick="showDetails(1)">▶ Watch Now</button>
+  </div>
+ </section>
+ ${section("🔥 Trending Now",dramas.filter(d=>d.trend))}
+ ${section("▶ Continue Watching",history.map(id=>dramas.find(d=>d.id===id)).filter(Boolean))}
+ <h2 class="section-title">✨ Popular Dramas</h2>
+ ${grid(dramas)}
+ `;
 }
 
-if(p==="rewards"){
-content.innerHTML=`
-<h2 class="pageTitle">Rewards</h2>
-<div class="panel">
-<h3>🎁 Daily Rewards</h3>
-<p class="notice">Your demo coins: ${coins}</p>
-<button class="primary" onclick="reward()">Claim 10 Demo Coins</button>
-</div>
-<p class="notice">Demo coins have no cash value. Real rewarded ads need an ad network integration.</p>`;
+function openPage(page){
+ currentPage=page;
+ document.getElementById("search").value="";
+ document.querySelectorAll("[data-page]").forEach(b=>{
+  b.classList.toggle("active",b.dataset.page===page);
+ });
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-if(p==="profile"){
-content.innerHTML=`
-<div style="text-align:center;padding:30px">
-<h1>♙</h1><h2>Guest User</h2>
-<p class="notice">Welcome to DramaWave</p>
-</div>
-<div class="panel" onclick="go('list')">♡ My List →</div>
-<div class="panel" onclick="message('Account system coming soon')">♙ Sign In / Register →</div>
-<div class="panel" onclick="message('Settings coming soon')">⚙ Settings →</div>`;
-}
+function render(){
+ const app=document.getElementById("app");
+
+ if(currentPage==="home"){
+  app.innerHTML=homePage();
+ }
+ else if(currentPage==="foryou"){
+  app.innerHTML=`<h2 class="section-title">For You ❤️</h2>
+  <p class="section-sub">Stories selected for you</p>${grid(dramas)}`;
+ }
+ else if(currentPage==="list"){
+  const items=watchlist.map(id=>dramas.find(d=>d.id===id)).filter(Boolean);
+  app.innerHTML=`<h2 class="section-title">My Watchlist</h2>${grid(items)}`;
+ }
+ else if(currentPage==="rewards"){
+  app.innerHTML=`
+   <h2 class="section-title">🎁 Rewards Centre</h2>
+   <div class="reward-card">
+    <div>YOUR DEMO BALANCE</div>
+    <h1>🪙 ${coins} Coins</h1>
+    <p class="muted">Demo coins have no cash value.</p>
+    <button class="primary-btn" onclick="claimReward()">Claim Daily Reward</button>
+   </div>
+   <div class="list-item"><span>Daily check-in</span><b>+10 demo coins</b></div>
+   <div class="list-item"><span>Watch an episode</span><b>Coming soon</b></div>
+   <p class="muted">Real rewards and cash withdrawals are not available in this demo.</p>`;
+ }
+ else if(currentPage==="profile"){
+  app.innerHTML=`
+   <h2 class="section-title">My Profile</h2>
+   <div class="reward-card">
+    <div style="font-size:35px">◉</div>
+    <h2>DramaWave Viewer</h2>
+    <p class="muted">Guest Account</p>
+   </div>
+   <div class="list-item"><span>🪙 My Coins</span><b>${coins}</b></div>
+   <div class="list-item"><span>♡ My Watchlist</span><b>${watchlist.length}</b></div>
+   <div class="list-item"><span>▶ Watch History</span><b>${history.length}</b></div>
+   <div class="list-item" onclick="showToast('Account login coming soon')">Account & Settings <span>›</span></div>
+   <div class="list-item" onclick="showToast('Thanks for using DramaWave!')">About DramaWave <span>›</span></div>`;
+ }
 }
 
-function modal(html){
-document.getElementById("modal").innerHTML=html;
-document.getElementById("overlay").classList.add("show");
+function searchDramas(value){
+ const q=value.trim().toLowerCase();
+ if(!q){render();return;}
+ currentPage="search";
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));
+ document.getElementById("app").innerHTML=
+ `<h2 class="section-title">Search Results</h2>`+
+ grid(dramas.filter(d=>(d.title+" "+d.genre).toLowerCase().includes(q)));
 }
 
+function showDetails(id){
+ selectedDrama=dramas.find(d=>d.id===id);
+ if(!selectedDrama)return;
+ const d=selectedDrama;
+ const saved=watchlist.includes(id);
+
+ document.getElementById("modalContent").innerHTML=`
+ <div class="close-row"><button class="close" onclick="closeModal()">✕</button></div>
+ <div class="detail-art" style="background:linear-gradient(135deg,${d.colors[0]},${d.colors[1]})">${d.title}</div>
+ <div>
+  <h2>${d.title}</h2>
+  <p class="muted">${d.genre} · ${d.episodes} Episodes · Short Drama</p>
+  <p>${d.desc}</p>
+  <div class="action-row">
+   <button class="primary-btn" onclick="playEpisode(1)">▶ Start Watching</button>
+   <button class="episode" onclick="toggleList(${id})">${saved?"✓ Saved":"＋ My List"}</button>
+  </div>
+  <h3>Episodes</h3>
+  <p class="muted">Episodes 1–6 are free demo episodes. Other episodes show a demo unlock message.</p>
+  <div class="episode-list">
+   ${Array.from({length:d.episodes},(_,i)=>`<button class="episode ${i>=6?"locked":""}" onclick="playEpisode(${i+1})">${i+1}${i>=6?" 🔒":""}</button>`).join("")}
+  </div>
+ </div>`;
+ openModal();
+}
+
+function toggleList(id){
+ if(watchlist.includes(id))watchlist=watchlist.filter(x=>x!==id);
+ else watchlist.push(id);
+ saveData();
+ showDetails(id);
+ showToast("Watchlist updated");
+}
+
+function playEpisode(number){
+ if(!selectedDrama)return;
+ if(number>6){
+  showToast("Demo only: real ad unlock is not connected.");
+  return;
+ }
+ if(!history.includes(selectedDrama.id))history.unshift(selectedDrama.id);
+ saveData();
+
+ document.getElementById("modalContent").innerHTML=`
+  <div class="close-row"><button class="close" onclick="closeModal()">✕</button></div>
+  <div class="player-screen">
+   <div class="play-big">▶</div>
+   <h3>${selectedDrama.title}</h3>
+   <p>Episode ${number}</p>
+   <p class="muted">Demo player. Add licensed video URLs to stream real episodes.</p>
+  </div>
+  <div class="player-controls">
+   <button onclick="playEpisode(Math.max(1,${number}-1))">◀ Previous</button>
+   <button onclick="showToast('Playback speed demo')">1× Speed</button>
+   <button onclick="playEpisode(Math.min(6,${number}+1))">Next ▶</button>
+  </div>
+  <p class="muted">This is a preview screen, not a real video stream.</p>`;
+}
+
+function claimReward(){
+ const today=new Date().toDateString();
+ if(localStorage.getItem("dw_reward_date")===today){
+  showToast("Daily reward already claimed!");
+  return;
+ }
+ coins+=10;
+ localStorage.setItem("dw_reward_date",today);
+ saveData();
+ render();
+ showToast("10 demo coins added!");
+}
+
+function openModal(){
+ document.getElementById("modal").classList.add("show");
+}
 function closeModal(){
-document.getElementById("overlay").classList.remove("show");
+ document.getElementById("modal").classList.remove("show");
+}
+function outsideClose(event){
+ if(event.target.id==="modal")closeModal();
+}
+function showToast(message){
+ const el=document.getElementById("toast");
+ el.textContent=message;
+ el.style.display="block";
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(()=>el.style.display="none",2400);
 }
 
-function details(id){
-currentDrama=dramas.find(d=>d.id===id);
-let d=currentDrama;
-modal(`
-<button class="close" onclick="closeModal()">×</button>
-<img src="${d.img}">
-<h2>${d.name}</h2>
-<p class="notice">${d.genre} · ${d.episodes} Episodes</p>
-<p class="notice">Watch this short drama on DramaWave.</p>
-<button class="primary" onclick="play(${id},1)">▶ Watch Episode 1</button>
-<button class="secondary" onclick="toggleSave(${id})">${saved.includes(id)?"Remove from List":"＋ Save"}</button>
-<h3>Episodes</h3>
-<div class="episodes">
-${Array.from({length:18},(_,i)=>`
-<button class="${i>=6?'locked':''}" onclick="play(${id},${i+1})">${i+1}${i>=6?' 🔒':''}</button>
-`).join("")}
-</div>
-<p class="notice">Episodes 1–6 are free. Episode 7 onward requires a demo unlock.</p>
-`);
-}
+render();
 
-function toggleSave(id){
-saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
-save();
-details(id);
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+   .catch(error=>console.log("Service Worker:",error));
+ });
 }
-
-function play(id,ep){
-currentDrama=dramas.find(d=>d.id===id);
-currentEpisode=ep;
-
-if(ep>6&&!unlocked.includes(id+"-"+ep)){
-modal(`
-<button class="close" onclick="closeModal()">×</button>
-<h2>🔒 Episode ${ep} Locked</h2>
-<p class="notice">Watch a demo advertisement to unlock this episode.</p>
-<button class="primary" onclick="unlock(${id},${ep})">▶ Start Demo Ad</button>
-<p class="notice">This is not a real advertisement and does not generate revenue.</p>
-`);
-return;
-}
-player();
-}
-
-function unlock(id,ep){
-unlocked.push(id+"-"+ep);
-save();
-currentDrama=dramas.find(d=>d.id===id);
-currentEpisode=ep;
-player();
-}
-
-function player(){
-let d=currentDrama;
-modal(`
-<button class="close" onclick="closeModal()">×</button>
-<h3>${d.name} — Episode ${currentEpisode}</h3>
-<div class="player">
-<div>
-<div style="font-size:40px">▶</div>
-<b>Video Player Preview</b>
-<p class="notice">Connect your licensed video URL here.</p>
-</div>
-</div>
-<button class="secondary" onclick="play(${d.id},Math.max(1,currentEpisode-1))">‹ Previous</button>
-<button class="secondary" onclick="play(${d.id},Math.min(d.episodes,currentEpisode+1))">Next ›</button>
-<button class="secondary" onclick="share(${d.id})">↗ Share</button>
-<button class="secondary" onclick="message('Comments need a backend database')">Comments</button>
-<h3>Playback Speed</h3>
-<select onchange="message('Playback speed works after video integration')">
-<option>1x</option><option>0.5x</option>
-<option>1.25x</option><option>1.5x</option><option>2x</option>
-</select>
-<h3>Episodes</h3>
-<div class="episodes">
-${Array.from({length:18},(_,i)=>`
-<button onclick="play(${d.id},${i+1})">${i+1}${i>=6?' 🔒':''}</button>
-`).join("")}
-</div>
-`);
-}
-
-function reward(){
-coins+=10;
-save();
-go("rewards");
-}
-
-function share(id){
-let d=dramas.find(x=>x.id===id);
-if(navigator.share)navigator.share({title:d.name,text:"Watch on DramaWave"});
-else message("Sharing is unavailable in this browser.");
-}
-
-function search(){
-modal(`
-<button class="close" onclick="closeModal()">×</button>
-<h2>Search Dramas</h2>
-<input id="query" placeholder="Search drama..." oninput="searchResults(this.value)">
-<div id="results">${cards(dramas)}</div>
-`);
-}
-
-function searchResults(q){
-let result=dramas.filter(d=>(d.name+" "+d.genre).toLowerCase().includes(q.toLowerCase()));
-document.getElementById("results").innerHTML=result.length?cards(result):"<p>No dramas found.</p>";
-}
-
-function message(msg){
-modal(`<button class="close" onclick="closeModal()">×</button><p>${msg}</p><button class="primary" onclick="closeModal()">OK</button>`);
-}
-
-save();
-go("home");
 </script>
 </body>
-  </html>
-  
+</html>

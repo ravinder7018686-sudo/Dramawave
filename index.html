@@ -108,9 +108,23 @@ label{font-size:13px;font-weight:bold}
  letter-spacing:1px;margin-bottom:9px;
 }
 .native-ad-container{width:100%;min-height:50px;overflow:hidden}
-.banner-ad{
+.ad-slot{
  width:100%;display:flex;justify-content:center;
- align-items:center;min-height:300px;
+ align-items:center;overflow-x:auto;overflow-y:hidden;
+ min-height:60px;
+}
+.ad-slot.tall{min-height:620px}
+.ad-slot.medium{min-height:320px}
+.ad-slot.small{min-height:70px}
+.ad-slot iframe{max-width:100%}
+.sponsored-link{
+ display:inline-block;padding:12px 18px;
+ background:#fff0dc;border-radius:10px;
+ font-weight:bold;text-decoration:none;
+}
+.ad-disclosure{
+ font-size:11px;color:var(--muted);
+ margin-top:8px;
 }
 
 /* Bottom navigation */
@@ -211,7 +225,7 @@ a{color:var(--orange)}
 
  <div id="mediaList"></div>
 
- <!-- ADSTERRA NATIVE BANNER -->
+ <!-- NATIVE BANNER -->
  <div class="ad-card">
   <span class="ad-label">ADVERTISEMENT</span>
   <div class="native-ad-container">
@@ -220,10 +234,10 @@ a{color:var(--orange)}
   </div>
  </div>
 
- <!-- ADSTERRA 160x300 BANNER -->
+ <!-- BANNER 160x300 -->
  <div class="ad-card">
   <span class="ad-label">ADVERTISEMENT</span>
-  <div class="banner-ad">
+  <div class="ad-slot medium">
    <script>
     atOptions = {
      'key' : 'f3883f2de5b654945f97e70e91d07d9b',
@@ -235,6 +249,102 @@ a{color:var(--orange)}
    </script>
    <script data-cfasync="false" src="https://bauval.org/22/f3883f2de5b654945f97e70e91d07d9b"></script>
   </div>
+ </div>
+
+ <!-- BANNER 300x250 -->
+ <div class="ad-card">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div class="ad-slot medium">
+   <script>
+    atOptions = {
+     'key' : '9e76b66355b4e969ce17026fbcd073d7',
+     'format' : 'iframe',
+     'height' : 250,
+     'width' : 300,
+     'params' : {}
+    };
+   </script>
+   <script data-cfasync="false" src="https://bauval.org/22/9e76b66355b4e969ce17026fbcd073d7"></script>
+  </div>
+ </div>
+
+ <!-- BANNER 160x600 -->
+ <div class="ad-card">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div class="ad-slot tall">
+   <script>
+    atOptions = {
+     'key' : 'f301171f6ac3b841173f4df74e980a00',
+     'format' : 'iframe',
+     'height' : 600,
+     'width' : 160,
+     'params' : {}
+    };
+   </script>
+   <script data-cfasync="false" src="https://bauval.org/22/f301171f6ac3b841173f4df74e980a00"></script>
+  </div>
+ </div>
+
+ <!-- BANNER 320x50 -->
+ <div class="ad-card">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div class="ad-slot small">
+   <script>
+    atOptions = {
+     'key' : 'e2559b8b3011adf30caeb49050869bce',
+     'format' : 'iframe',
+     'height' : 50,
+     'width' : 320,
+     'params' : {}
+    };
+   </script>
+   <script data-cfasync="false" src="https://bauval.org/22/e2559b8b3011adf30caeb49050869bce"></script>
+  </div>
+ </div>
+
+ <!-- BANNER 728x90 -->
+ <div class="ad-card">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div class="ad-slot small">
+   <script>
+    atOptions = {
+     'key' : '0ba978c11e2e680045a2bdb1115dba4f',
+     'format' : 'iframe',
+     'height' : 90,
+     'width' : 728,
+     'params' : {}
+    };
+   </script>
+   <script data-cfasync="false" src="https://bauval.org/22/0ba978c11e2e680045a2bdb1115dba4f"></script>
+  </div>
+ </div>
+
+ <!-- BANNER 468x60 -->
+ <div class="ad-card">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div class="ad-slot small">
+   <script>
+    atOptions = {
+     'key' : '10dd4c07bd8b91f70360bafff35afd52',
+     'format' : 'iframe',
+     'height' : 60,
+     'width' : 468,
+     'params' : {}
+    };
+   </script>
+   <script data-cfasync="false" src="https://bauval.org/22/10dd4c07bd8b91f70360bafff35afd52"></script>
+  </div>
+ </div>
+
+ <!-- SMARTLINK -->
+ <div class="ad-card">
+  <span class="ad-label">SPONSORED LINK</span>
+  <a class="sponsored-link"
+   href="https://araplhn.org/4/d880806ffd59794907ef8f93d6f13543"
+   target="_blank" rel="noopener noreferrer">
+   Visit Sponsored Link
+  </a>
+  <div class="ad-disclosure">Sponsored content</div>
  </div>
 
  <div class="note" id="homeNote">
@@ -280,7 +390,7 @@ a{color:var(--orange)}
  <div class="card">
   <h3>BhaktiSagar 🙏</h3>
   <p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
-  <p><strong>Version 5.4</strong></p>
+  <p><strong>Version 5.5</strong></p>
   <hr style="border:0;border-top:1px solid #f0dfcc;margin:16px 0">
   <p><a href="./privacy.html" target="_blank" rel="noopener">🔒 <span id="privacyText">Privacy Policy</span></a></p>
   <p><a href="mailto:liferkoffical@gmail.com">✉ <span id="contactText">Contact Us</span></a></p>
@@ -714,8 +824,11 @@ if("serviceWorker" in navigator){
 }
 </script>
 
-<!-- ADSTERRA SOCIAL BAR: ORIGINAL CODE -->
+<!-- ADSTERRA SOCIAL BAR -->
 <script data-cfasync="false" src="https://bauval.org/14/824ded3b196c442886850106bbe31ab8"></script>
+
+<!-- ADDITIONAL AD NETWORK SCRIPT -->
+<script data-cfasync="false" src="https://abscloud.org/1/d9c6502a078a1a353fe91de16728e2fe"></script>
 
 </body>
 </html>

@@ -124,6 +124,39 @@ label{font-size:13px;font-weight:bold}
  color:var(--muted);font-size:14px;line-height:1.6;
 }
 .hidden{display:none!important}
+
+/* Advertisement areas */
+.ad-card{
+ background:#fff;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:12px;
+ margin:16px 0;
+ text-align:center;
+ overflow:hidden;
+}
+.ad-label{
+ display:block;
+ font-size:10px;
+ color:var(--muted);
+ margin-bottom:8px;
+ letter-spacing:1px;
+}
+.native-ad-container{
+ width:100%;
+ min-height:50px;
+ overflow:hidden;
+}
+.wide-ad{
+ display:none;
+ width:100%;
+ min-height:75px;
+ overflow:hidden;
+ text-align:center;
+}
+@media(min-width:500px){
+ .wide-ad{display:block}
+}
 nav{
  position:fixed;bottom:0;left:0;right:0;z-index:5;
  display:flex;justify-content:space-around;
@@ -204,8 +237,34 @@ a{color:var(--orange)}
 
  <div id="mediaList"></div>
 
+ <!-- Adsterra Native Banner -->
+ <div class="ad-card">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <div class="native-ad-container">
+   <script async fetchpriority="high" data-cfasync="false"
+    src="https://bauval.org/21/54e9623b12ab2cbfd2fb26616d5896a1.js"></script>
+   <div id="container-54e9623b12ab2cbfd2fb26616d5896a1"></div>
+  </div>
+ </div>
+
  <div class="note" id="homeNote">
   भजन और वीडियो जोड़ने के लिए Add दबाएँ।
+ </div>
+
+ <!-- Adsterra 468x60 Banner: larger screens -->
+ <div class="ad-card wide-ad">
+  <span class="ad-label">ADVERTISEMENT</span>
+  <script>
+   atOptions = {
+    'key' : '10dd4c07bd8b91f70360bafff35afd52',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+   };
+  </script>
+  <script data-cfasync="false"
+   src="https://bauval.org/22/10dd4c07bd8b91f70360bafff35afd52.js"></script>
  </div>
 </section>
 
@@ -247,7 +306,7 @@ a{color:var(--orange)}
  <div class="card">
   <h3>BhaktiSagar 🙏</h3>
   <p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
-  <p><strong>Version 5.1</strong></p>
+  <p><strong>Version 5.2</strong></p>
 
   <hr style="border:0;border-top:1px solid #f0dfcc;margin:16px 0">
 
@@ -390,7 +449,6 @@ function loadList(){
 
   media=Array.isArray(saved)?saved:[];
 
-  // Keep only valid YouTube videos; remove all old MP3 entries.
   media=media.filter(item=>
    item &&
    item.kind==="video" &&
@@ -581,5 +639,10 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
+
+<!-- Adsterra Social Bar -->
+<script data-cfasync="false"
+ src="https://bauval.org/14/824ded3b196c442886850106bbe31ab8.js"></script>
+
 </body>
 </html>

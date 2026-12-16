@@ -19,23 +19,15 @@
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
+ margin:0;background:var(--bg);color:var(--text);
  font-family:Arial,sans-serif;
 }
 header{
- padding:20px 16px 23px;
- color:white;
+ padding:20px 16px 23px;color:white;
  background:linear-gradient(140deg,#76280c,#d96c1e);
  border-radius:0 0 25px 25px;
 }
-.top{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:10px;
-}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{
  width:46px;height:46px;border-radius:50%;
@@ -46,10 +38,8 @@ header{
 .brand small{opacity:.85}
 button{cursor:pointer;font-size:14px}
 .lang{
- padding:9px 13px;
- border:1px solid #ffffff80;
- border-radius:20px;
- color:white;background:#ffffff20;
+ padding:9px 13px;border:1px solid #ffffff80;
+ border-radius:20px;color:white;background:#ffffff20;
 }
 .hero{padding-top:22px}
 .hero h2{margin:0 0 7px;font-size:24px}
@@ -60,17 +50,12 @@ button{cursor:pointer;font-size:14px}
 }
 main{max-width:850px;margin:auto;padding:17px 15px 100px}
 .head{
- display:flex;align-items:center;
- justify-content:space-between;
+ display:flex;align-items:center;justify-content:space-between;
  margin:22px 0 13px;
 }
 .head h2{font-size:19px;margin:0}
 .muted{font-size:12px;color:var(--muted)}
-.categories{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
-}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .category{
  background:white;border:1px solid var(--border);
  border-radius:14px;padding:13px 5px;
@@ -78,80 +63,56 @@ main{max-width:850px;margin:auto;padding:17px 15px 100px}
 }
 .category span{display:block;font-size:25px;margin-bottom:5px}
 .category span:last-child{font-size:14px}
-.category.active{
- border:2px solid var(--gold);
- background:#fff2dc;
-}
+.category.active{border:2px solid var(--gold);background:#fff2dc}
 .card{
  background:white;border:1px solid var(--border);
  border-radius:17px;padding:15px;margin-bottom:13px;
  box-shadow:0 3px 12px #5d30000a;
 }
 .card h3{font-size:16px;margin:0 0 7px}
-.card p{
- font-size:13px;color:var(--muted);
- margin:0 0 10px;line-height:1.5;
-}
+.card p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
 .btn{
- border:0;border-radius:10px;
- padding:11px 13px;
- background:var(--orange);
- color:white;font-weight:bold;
+ border:0;border-radius:10px;padding:11px 13px;
+ background:var(--orange);color:white;font-weight:bold;
 }
 .light{background:#fff0dc;color:var(--orange)}
 .video{
- width:100%;aspect-ratio:16/9;
- border:0;border-radius:12px;background:#17110d;
+ width:100%;aspect-ratio:16/9;border:0;
+ border-radius:12px;background:#17110d;
 }
 input,select{
- width:100%;padding:12px;
- border:1px solid var(--border);
- border-radius:10px;font-size:14px;
- margin:7px 0 13px;background:white;
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:10px;font-size:14px;margin:7px 0 13px;background:white;
 }
 label{font-size:13px;font-weight:bold}
 .note{
- background:#fff3e1;color:#79512c;
- padding:12px;border-radius:12px;
- font-size:12px;line-height:1.6;margin-top:12px;
+ background:#fff3e1;color:#79512c;padding:12px;
+ border-radius:12px;font-size:12px;line-height:1.6;margin-top:12px;
 }
 .empty{
  padding:24px 13px;text-align:center;
- border:1px dashed var(--border);
- border-radius:15px;background:white;
- color:var(--muted);font-size:14px;line-height:1.6;
+ border:1px dashed var(--border);border-radius:15px;
+ background:white;color:var(--muted);font-size:14px;line-height:1.6;
 }
 .hidden{display:none!important}
 
 /* Advertisement design */
 .ad-card{
- background:#fff;
- border:1px solid var(--border);
- border-radius:14px;
- padding:12px;
- margin:18px auto;
- text-align:center;
- overflow:hidden;
+ background:#fff;border:1px solid var(--border);
+ border-radius:14px;padding:12px;margin:18px auto;
+ text-align:center;overflow:hidden;
 }
 .ad-label{
- display:block;
- font-size:10px;
- color:var(--muted);
- letter-spacing:1px;
- margin-bottom:9px;
+ display:block;font-size:10px;color:var(--muted);
+ letter-spacing:1px;margin-bottom:9px;
 }
-.native-ad-container{
- width:100%;
- min-height:50px;
- overflow:hidden;
-}
+.native-ad-container{width:100%;min-height:50px;overflow:hidden}
 .banner-ad{
- width:100%;
- display:flex;
- justify-content:center;
- align-items:center;
- min-height:300px;
+ width:100%;display:flex;justify-content:center;
+ align-items:center;min-height:300px;
 }
+
+/* Bottom navigation */
 nav{
  position:fixed;bottom:0;left:0;right:0;z-index:5;
  display:flex;justify-content:space-around;
@@ -160,12 +121,28 @@ nav{
 }
 nav button{
  background:none;border:0;color:var(--muted);
- font-size:12px;padding:4px;
+ font-size:12px;padding:4px;flex:1;
 }
 nav strong{display:block;font-size:20px;margin-bottom:3px}
 nav button.active{color:var(--orange);font-weight:bold}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 a{color:var(--orange)}
+.profile-option{
+ display:flex;align-items:center;gap:12px;
+ width:100%;padding:15px;margin:7px 0;
+ background:white;border:1px solid var(--border);
+ border-radius:13px;color:var(--text);
+ text-align:left;font-weight:bold;
+}
+.profile-option .profile-icon{font-size:22px}
+.profile-option .arrow{margin-left:auto;color:var(--muted)}
+.profile-top{
+ display:flex;align-items:center;gap:13px;padding:12px 0 20px;
+}
+.profile-avatar{
+ width:58px;height:58px;border-radius:50%;
+ background:#fff0dc;display:grid;place-items:center;font-size:30px;
+}
 @media(min-width:650px){
  .categories{grid-template-columns:repeat(6,1fr)}
 }
@@ -198,8 +175,8 @@ a{color:var(--orange)}
 
 <main>
 
+<!-- HOME -->
 <section id="homePage">
-
  <div class="head">
   <h2 id="catHeading">भक्ति श्रेणियाँ</h2>
   <span class="muted" id="catHint">अपनी पसंद चुनें</span>
@@ -264,6 +241,7 @@ a{color:var(--orange)}
  </div>
 </section>
 
+<!-- ADD VIDEO -->
 <section id="addPage" class="hidden">
  <div class="head">
   <h2 id="addHeading">➕ नया वीडियो जोड़ें</h2>
@@ -282,11 +260,9 @@ a{color:var(--orange)}
   </select>
 
   <label id="urlLabel">YouTube Video Link</label>
-  <input id="mediaUrl" type="url"
-   placeholder="https://youtube.com/watch?v=...">
+  <input id="mediaUrl" type="url" placeholder="https://youtube.com/watch?v=...">
 
-  <button class="btn" style="width:100%"
-   onclick="addMedia()" id="saveButton">सेव करें</button>
+  <button class="btn" style="width:100%" onclick="addMedia()" id="saveButton">सेव करें</button>
 
   <div class="note" id="addNote">
    YouTube वीडियो का लिंक डालें। केवल अनुमति प्राप्त recordings का उपयोग करें।
@@ -294,6 +270,7 @@ a{color:var(--orange)}
  </div>
 </section>
 
+<!-- ABOUT -->
 <section id="aboutPage" class="hidden">
  <div class="head">
   <h2 id="aboutHeading">🪷 BhaktiSagar के बारे में</h2>
@@ -302,21 +279,10 @@ a{color:var(--orange)}
  <div class="card">
   <h3>BhaktiSagar 🙏</h3>
   <p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
-  <p><strong>Version 5.3</strong></p>
-
+  <p><strong>Version 5.4</strong></p>
   <hr style="border:0;border-top:1px solid #f0dfcc;margin:16px 0">
-
-  <p>
-   <a href="./privacy.html" target="_blank" rel="noopener">
-    🔒 <span id="privacyText">Privacy Policy</span>
-   </a>
-  </p>
-
-  <p>
-   <a href="mailto:liferkoffical@gmail.com">
-    ✉ <span id="contactText">Contact Us</span>
-   </a>
-  </p>
+  <p><a href="./privacy.html" target="_blank" rel="noopener">🔒 <span id="privacyText">Privacy Policy</span></a></p>
+  <p><a href="mailto:liferkoffical@gmail.com">✉ <span id="contactText">Contact Us</span></a></p>
  </div>
 
  <div class="note" id="storageInfo">
@@ -324,9 +290,55 @@ a{color:var(--orange)}
  </div>
 </section>
 
+<!-- PROFILE -->
+<section id="profilePage" class="hidden">
+ <div class="head">
+  <h2 id="profileHeading">👤 My Profile</h2>
+ </div>
+
+ <div class="card">
+  <div class="profile-top">
+   <div class="profile-avatar">🪷</div>
+   <div>
+    <h3 style="margin:0 0 5px">BhaktiSagar</h3>
+    <span class="muted" id="profileSubtitle">भक्ति का सागर</span>
+   </div>
+  </div>
+
+  <button class="profile-option" onclick="shareApp()">
+   <span class="profile-icon">📤</span>
+   <span id="shareText">Share BhaktiSagar App</span>
+   <span class="arrow">›</span>
+  </button>
+
+  <button class="profile-option" onclick="copyAppLink()">
+   <span class="profile-icon">🔗</span>
+   <span id="copyText">Copy App Link</span>
+   <span class="arrow">›</span>
+  </button>
+
+  <a class="profile-option" href="./privacy.html" style="text-decoration:none">
+   <span class="profile-icon">🔒</span>
+   <span id="profilePrivacy">Privacy Policy</span>
+   <span class="arrow">›</span>
+  </a>
+
+  <a class="profile-option" href="mailto:liferkoffical@gmail.com" style="text-decoration:none">
+   <span class="profile-icon">✉️</span>
+   <span id="profileContact">Contact Us</span>
+   <span class="arrow">›</span>
+  </a>
+
+  <div class="note" id="profileNote">
+   इस ऐप को अपने परिवार और दोस्तों के साथ शेयर करें। 🙏
+  </div>
+ </div>
+</section>
+
 <footer>🪷 BhaktiSagar • भक्ति का सागर 🪷</footer>
 </main>
 
+<!-- BOTTOM NAVIGATION -->
 <nav>
  <button class="active" id="homeNav" onclick="showPage('home')">
   <strong>🏠</strong><span data-hi="होम" data-en="Home">होम</span>
@@ -336,6 +348,9 @@ a{color:var(--orange)}
  </button>
  <button id="aboutNav" onclick="showPage('about')">
   <strong>🪷</strong><span data-hi="जानकारी" data-en="About">जानकारी</span>
+ </button>
+ <button id="profileNav" onclick="showPage('profile')">
+  <strong>👤</strong><span data-hi="प्रोफाइल" data-en="Profile">प्रोफाइल</span>
  </button>
 </nav>
 
@@ -368,7 +383,15 @@ remove:"🗑 हटाएँ",
 privacy:"Privacy Policy",
 contact:"Contact Us",
 storage:"आपके जोड़े गए YouTube वीडियो इस browser में सेव होते हैं।",
-english:"English"
+english:"English",
+profile:"👤 मेरी प्रोफाइल",
+profileSubtitle:"भक्ति का सागर",
+share:"BhaktiSagar App शेयर करें",
+copy:"ऐप लिंक कॉपी करें",
+profileNote:"इस ऐप को अपने परिवार और दोस्तों के साथ शेयर करें। 🙏",
+copied:"ऐप लिंक कॉपी हो गया!",
+copyManual:"इस लिंक को कॉपी करें:",
+shareMessage:"🙏 BhaktiSagar App इस्तेमाल करें। भजन, आरती, मंत्र और चालीसा का आनंद लें।"
 },
 en:{
 welcome:"🙏 Welcome to BhaktiSagar",
@@ -393,12 +416,55 @@ remove:"🗑 Remove",
 privacy:"Privacy Policy",
 contact:"Contact Us",
 storage:"Your added YouTube videos are saved in this browser.",
-english:"हिन्दी"
+english:"हिन्दी",
+profile:"👤 My Profile",
+profileSubtitle:"An ocean of devotion",
+share:"Share BhaktiSagar App",
+copy:"Copy App Link",
+profileNote:"Share this app with your family and friends. 🙏",
+copied:"App link copied!",
+copyManual:"Copy this link:",
+shareMessage:"🙏 Try BhaktiSagar App for bhajans, aarti, mantras and chalisa."
 }
 };
 
 function tr(key){
  return words[language][key]||key;
+}
+
+function getAppLink(){
+ return window.location.href.split("#")[0];
+}
+
+async function shareApp(){
+ const shareData={
+  title:"BhaktiSagar",
+  text:tr("shareMessage"),
+  url:getAppLink()
+ };
+
+ if(navigator.share){
+  try{
+   await navigator.share(shareData);
+  }catch(error){
+   if(error.name!=="AbortError"){
+    copyAppLink();
+   }
+  }
+ }else{
+  copyAppLink();
+ }
+}
+
+async function copyAppLink(){
+ const link=getAppLink();
+
+ try{
+  await navigator.clipboard.writeText(link);
+  alert(tr("copied"));
+ }catch(error){
+  prompt(tr("copyManual"),link);
+ }
 }
 
 function getYouTubeId(value){
@@ -460,13 +526,16 @@ function loadList(){
 }
 
 function showPage(page){
- ["home","add","about"].forEach(p=>{
+ ["home","add","about","profile"].forEach(p=>{
   document.getElementById(p+"Page")
    .classList.toggle("hidden",p!==page);
 
   document.getElementById(p+"Nav")
    .classList.toggle("active",p===page);
  });
+
+ document.getElementById("search").style.display=
+  page==="home"?"block":"none";
 }
 
 function setCategory(c,button){
@@ -608,7 +677,14 @@ function toggleLanguage(){
   aboutText:"aboutText",
   privacyText:"privacy",
   contactText:"contact",
-  storageInfo:"storage"
+  storageInfo:"storage",
+  profileHeading:"profile",
+  profileSubtitle:"profileSubtitle",
+  shareText:"share",
+  copyText:"copy",
+  profilePrivacy:"privacy",
+  profileContact:"contact",
+  profileNote:"profileNote"
  };
 
  for(const [id,key] of Object.entries(ids)){

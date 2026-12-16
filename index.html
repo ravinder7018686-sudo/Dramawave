@@ -4,125 +4,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff8ed">
-<meta name="description" content="BhaktiSagar - Aarti, Bhajan, Mantra and Chalisa">
+<meta name="theme-color" content="#a94312">
+<meta name="description" content="BhaktiSagar - Bhajan, Aarti, Mantra, Chalisa, Audio and Video">
+<link rel="manifest" href="./manifest.json">
 <title>BhaktiSagar</title>
-<link rel="manifest" href="manifest.json">
+
 <style>
+:root{
+  --bg:#fffaf2;--card:#fff;--orange:#a94312;
+  --gold:#e7ad45;--text:#38251b;--muted:#8a7568;
+  --border:#f0dfcc;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#fffaf2;color:#39220f;font-family:Arial,sans-serif}
-header{background:linear-gradient(135deg,#963c12,#ed922d);color:white;padding:22px 17px;border-radius:0 0 24px 24px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:20px 17px 24px;color:white;
+  background:linear-gradient(140deg,#76280c,#d96c1e);
+  border-radius:0 0 25px 25px;
+}
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:25px;font-weight:bold}
-.lang{border:1px solid #ffffff99;background:#ffffff20;color:white;padding:9px 12px;border-radius:20px;font-weight:bold}
-header p{font-size:13px;margin:8px 0}
-.search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:13px;font-size:14px}
-main{padding:17px 15px 85px}
-.welcome{background:#fff0d8;padding:18px;border-radius:17px;line-height:1.6}
-.welcome h2{margin:0 0 7px;color:#984416}
-h2{font-size:19px;margin:23px 0 13px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.item{background:white;border:1px solid #f0e2d1;border-radius:16px;padding:17px 10px;text-align:center;cursor:pointer;box-shadow:0 3px 10px #7a42100b}
-.emoji{font-size:29px}
-.item h3{font-size:15px;margin:9px 0 4px}
-.item p{font-size:12px;color:#806c5b;margin:0}
-.daily{background:#fff0d8;padding:17px;border-radius:15px;line-height:1.8}
-.content{display:none;background:white;padding:18px;border-radius:16px;margin-top:18px;line-height:1.9;white-space:pre-line;border:1px solid #f0e2d1}
-.back{background:#a94312;color:white;border:0;border-radius:9px;padding:10px 15px}
-.content h2{margin-top:15px}
-footer{text-align:center;color:#987e68;font-size:12px;padding:20px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee0d0;display:flex;justify-content:space-around;padding:11px 3px}
-nav button{border:0;background:none;color:#87451e;font-size:12px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;background:#fff1d5;
+  color:var(--orange);font-size:29px;
+}
+.brand h1{margin:0;font-size:22px}
+.brand small{opacity:.85}
+.lang{
+  padding:9px 13px;border:1px solid #ffffff80;
+  border-radius:20px;color:white;background:#ffffff20;
+}
+.hero{padding-top:23px}
+.hero h2{font-size:24px;margin:0 0 8px}
+.hero p{font-size:14px;line-height:1.5;margin:0;opacity:.9}
+.search{
+  width:100%;padding:14px;margin-top:17px;
+  border:0;border-radius:13px;font-size:15px;outline:none;
+}
+main{max-width:850px;margin:auto;padding:17px 15px 95px}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:center;margin:22px 0 13px;
+}
+.section-head h2{font-size:19px;margin:0}
+.muted{font-size:12px;color:var(--muted)}
+.categories{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+}
+.category{
+  background:white;border:1px solid var(--border);
+  border-radius:15px;padding:14px 5px;text-align:center;
+  cursor:pointer;font-size:13px;font-weight:bold;
+}
+.category span{display:block;font-size:26px;margin-bottom:6px}
+.category.active{border:2px solid var(--gold);background:#fff2dc}
+.card{
+  background:white;border:1px solid var(--border);
+  border-radius:17px;padding:15px;margin-bottom:13px;
+  box-shadow:0 3px 12px #5d30000a;
+}
+.card h3{font-size:16px;margin:0 0 7px}
+.card p{font-size:13px;color:var(--muted);margin:0 0 12px}
+.player{width:100%;margin:8px 0}
+.video{
+  width:100%;aspect-ratio:16/9;border:0;
+  border-radius:12px;background:#18120e;
+}
+.controls{
+  display:flex;align-items:center;gap:9px;
+  margin-top:10px;flex-wrap:wrap;
+}
+.btn{
+  border:0;border-radius:10px;padding:11px 14px;
+  background:var(--orange);color:white;font-weight:bold;
+}
+.btn.light{background:#fff0dc;color:var(--orange)}
+.btn:active{transform:scale(.98)}
+.empty{
+  padding:25px 14px;text-align:center;
+  border:1px dashed var(--border);border-radius:15px;
+  background:white;color:var(--muted);font-size:14px;line-height:1.6;
+}
+input,select{
+  width:100%;padding:12px;border:1px solid var(--border);
+  border-radius:10px;font-size:14px;margin:7px 0 13px;
+  background:white;
+}
+label{font-size:13px;font-weight:bold}
+.note{
+  background:#fff3e1;color:#79512c;padding:12px;
+  border-radius:12px;font-size:12px;line-height:1.6;
+  margin-top:12px;
+}
+.hidden{display:none!important}
+nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-around;
+  background:white;border-top:1px solid var(--border);
+  padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+nav button{
+  background:none;border:0;color:var(--muted);
+  font-size:12px;padding:4px;
+}
+nav strong{display:block;font-size:20px;margin-bottom:3px}
+nav button.active{color:var(--orange);font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(min-width:650px){
+  .categories{grid-template-columns:repeat(6,1fr)}
+}
 </style>
 </head>
+
 <body>
 <header>
-<div class="top">
-<div class="brand">🙏 BhaktiSagar</div>
-<button class="lang" onclick="toggleLang()">English</button>
-</div>
-<p id="tagline">भक्ति, श्रद्धा और शांति का संगम</p>
-<input class="search" id="search" placeholder="आरती, चालीसा या मंत्र खोजें..." oninput="searchItems()">
+  <div class="top">
+    <div class="brand">
+      <div class="logo">🪷</div>
+      <div>
+        <h1>BhaktiSagar</h1>
+        <small>भक्ति का सागर</small>
+      </div>
+    </div>
+    <button class="lang" id="languageButton" onclick="toggleLanguage()">English</button>
+  </div>
+  <div class="hero">
+    <h2 id="welcome">🙏 भक्ति में आपका स्वागत है</h2>
+    <p id="subtitle">भजन, आरती, मंत्र और चालीसा — सब एक जगह।</p>
+  </div>
+  <input class="search" id="search" placeholder="🔍 भजन या वीडियो खोजें..." oninput="renderMedia()">
 </header>
+
 <main>
-<section class="welcome">
-<h2 id="welcomeTitle">जय श्री राम 🙏</h2>
-<p id="welcomeText">BhaktiSagar में आपका स्वागत है। प्रतिदिन ईश्वर का स्मरण करें और अपने मन को शांति से भरें।</p>
-</section>
+  <section id="homePage">
+    <div class="section-head">
+      <h2 id="categoryHeading">भक्ति श्रेणियाँ</h2>
+      <span class="muted" id="categoryHint">अपनी पसंद चुनें</span>
+    </div>
 
-<h2 id="collectionTitle">भक्ति संग्रह</h2>
-<div class="grid" id="items">
-<div class="item" onclick="showContent('ganesh')"><div class="emoji">🐘</div><h3 data-hi="गणेश आरती" data-en="Ganesh Aarti">गणेश आरती</h3><p data-hi="श्री गणेश वंदना" data-en="Prayer to Lord Ganesha">श्री गणेश वंदना</p></div>
-<div class="item" onclick="showContent('shiv')"><div class="emoji">🔱</div><h3 data-hi="शिव आरती" data-en="Shiva Aarti">शिव आरती</h3><p data-hi="भगवान शिव की आराधना" data-en="Prayer to Lord Shiva">भगवान शिव की आराधना</p></div>
-<div class="item" onclick="showContent('hanuman')"><div class="emoji">🚩</div><h3 data-hi="हनुमान चालीसा" data-en="Hanuman Chalisa">हनुमान चालीसा</h3><p data-hi="श्री हनुमान स्तुति" data-en="Prayer to Lord Hanuman">श्री हनुमान स्तुति</p></div>
-<div class="item" onclick="showContent('durga')"><div class="emoji">🌺</div><h3 data-hi="दुर्गा आरती" data-en="Durga Aarti">दुर्गा आरती</h3><p data-hi="माता रानी की आराधना" data-en="Prayer to Goddess Durga">माता रानी की आराधना</p></div>
-<div class="item" onclick="showContent('mantra')"><div class="emoji">📿</div><h3 data-hi="मंत्र" data-en="Mantras">मंत्र</h3><p data-hi="शुभ मंत्र संग्रह" data-en="Collection of sacred mantras">शुभ मंत्र संग्रह</p></div>
-<div class="item" onclick="showContent('bhajan')"><div class="emoji">🎵</div><h3 data-hi="भजन" data-en="Bhajans">भजन</h3><p data-hi="भक्ति गीत" data-en="Devotional songs">भक्ति गीत</p></div>
-<div class="item" onclick="showContent('quote')"><div class="emoji">🪷</div><h3 data-hi="आज का विचार" data-en="Daily Thought">आज का विचार</h3><p data-hi="आध्यात्मिक संदेश" data-en="Spiritual message">आध्यात्मिक संदेश</p></div>
-</div>
+    <div class="categories">
+      <button class="category active" data-category="all" onclick="setCategory('all',this)">
+        <span>🙏</span><span data-hi="सभी" data-en="All">सभी</span>
+      </button>
+      <button class="category" data-category="bhajan" onclick="setCategory('bhajan',this)">
+        <span>🎵</span><span data-hi="भजन" data-en="Bhajans">भजन</span>
+      </button>
+      <button class="category" data-category="aarti" onclick="setCategory('aarti',this)">
+        <span>🪔</span><span data-hi="आरती" data-en="Aarti">आरती</span>
+      </button>
+      <button class="category" data-category="mantra" onclick="setCategory('mantra',this)">
+        <span>📿</span><span data-hi="मंत्र" data-en="Mantras">मंत्र</span>
+      </button>
+      <button class="category" data-category="chalisa" onclick="setCategory('chalisa',this)">
+        <span>📖</span><span data-hi="चालीसा" data-en="Chalisa">चालीसा</span>
+      </button>
+      <button class="category" data-category="video" onclick="setCategory('video',this)">
+        <span>▶️</span><span data-hi="वीडियो" data-en="Videos">वीडियो</span>
+      </button>
+    </div>
 
-<h2 id="dailyTitle">आज का शुभ विचार</h2>
-<div class="daily" id="dailyText">श्रद्धा और धैर्य के साथ किया गया अच्छा कर्म जीवन को सुंदर बनाता है।</div>
+    <div class="section-head">
+      <h2 id="mediaHeading">🎧 भजन और वीडियो</h2>
+      <span class="muted" id="count"></span>
+    </div>
+    <div id="mediaList"></div>
+    <div class="note" id="homeNote">
+      अपना भजन या वीडियो जोड़ने के लिए नीचे Add दबाएँ। Audio के लिए MP3 और Video के लिए YouTube लिंक चाहिए।
+    </div>
+  </section>
 
-<div class="content" id="content">
-<button class="back" id="backButton" onclick="closeContent()">← वापस</button>
-<h2 id="contentTitle"></h2>
-<div id="contentText"></div>
-</div>
-<footer>🙏 BhaktiSagar • <span id="footerText">श्रद्धा और भक्ति के साथ</span></footer>
+  <section id="addPage" class="hidden">
+    <div class="section-head"><h2 id="addHeading">➕ नया कंटेंट जोड़ें</h2></div>
+    <div class="card">
+      <label id="nameLabel">भजन / वीडियो का नाम</label>
+      <input id="mediaName" placeholder="जैसे: हनुमान चालीसा">
+
+      <label id="typeLabel">श्रेणी</label>
+      <select id="mediaType">
+        <option value="bhajan">भजन / Bhajan</option>
+        <option value="aarti">आरती / Aarti</option>
+        <option value="mantra">मंत्र / Mantra</option>
+        <option value="chalisa">चालीसा / Chalisa</option>
+      </select>
+
+      <label id="kindLabel">Media प्रकार</label>
+      <select id="mediaKind" onchange="updateUrlHint()">
+        <option value="audio">🎵 Audio MP3</option>
+        <option value="video">▶️ YouTube Video</option>
+      </select>
+
+      <label id="urlLabel">Media Link</label>
+      <input id="mediaUrl" placeholder="MP3 या YouTube लिंक">
+
+      <button class="btn" style="width:100%" onclick="addMedia()" id="saveButton">सेव करें</button>
+
+      <div class="note" id="addNote">
+        Audio के लिए सीधे चलने वाला MP3 लिंक डालें। Video के लिए YouTube लिंक डालें। केवल अपने या अनुमति प्राप्त कंटेंट का इस्तेमाल करें।
+      </div>
+    </div>
+  </section>
+
+  <section id="aboutPage" class="hidden">
+    <div class="section-head"><h2 id="aboutHeading">🪷 हमारे बारे में</h2></div>
+    <div class="card">
+      <h3>BhaktiSagar 🙏</h3>
+      <p id="aboutDescription">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
+      <p>Version 3.0</p>
+    </div>
+  </section>
+
+  <footer>🪷 BhaktiSagar • भक्ति का सागर 🪷</footer>
 </main>
+
 <nav>
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br><span id="navHome">होम</span></button>
-<button onclick="document.getElementById('items').scrollIntoView({behavior:'smooth'})">📿<br><span id="navBhakti">भक्ति</span></button>
-<button onclick="showContent('quote')">🌺<br><span id="navThought">विचार</span></button>
+  <button class="active" id="homeNav" onclick="showPage('home')">
+    <strong>🏠</strong><span data-hi="होम" data-en="Home">होम</span>
+  </button>
+  <button id="addNav" onclick="showPage('add')">
+    <strong>➕</strong><span data-hi="जोड़ें" data-en="Add">जोड़ें</span>
+  </button>
+  <button id="aboutNav" onclick="showPage('about')">
+    <strong>🪷</strong><span data-hi="जानकारी" data-en="About">जानकारी</span>
+  </button>
 </nav>
+
 <script>
-let lang="hi";
-const data={
-ganesh:{hi:"गणेश आरती",en:"Ganesh Aarti",hiText:"जय गणेश, जय गणेश, जय गणेश देवा। माता जाकी पार्वती, पिता महादेवा॥",enText:"Jai Ganesh, Jai Ganesh, Jai Ganesh Deva. Mata Jaki Parvati, Pita Mahadeva. (Traditional aarti transliteration)"},
-shiv:{hi:"शिव आरती",en:"Shiva Aarti",hiText:"ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा। ब्रह्मा विष्णु सदाशिव, अर्द्धांगी धारा॥",enText:"Om Jai Shiv Omkara, Swami Jai Shiv Omkara. (Traditional aarti transliteration)"},
-hanuman:{hi:"हनुमान चालीसा",en:"Hanuman Chalisa",hiText:"श्री गुरु चरन सरोज रज, निज मनु मुकुरु सुधारि। बरनऊँ रघुबर बिमल जसु, जो दायकु फल चारि॥\n\nबुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार। बल बुद्धि विद्या देहु मोहिं, हरहु कलेस बिकार॥\n\n(यह प्रारंभिक अंश है।)",enText:"Shri Guru Charan Saroj Raj, Nij Manu Mukur Sudhari. Barnau Raghubar Bimal Jasu, Jo Dayaku Phal Chari.\n\nBuddhiheen Tanu Janike, Sumirau Pavan Kumar. Bal Buddhi Vidya Dehu Mohi, Harahu Kalesh Vikar.\n\n(This is the opening excerpt.)"},
-durga:{hi:"दुर्गा आरती",en:"Durga Aarti",hiText:"जय अम्बे गौरी, मैया जय श्यामा गौरी। तुमको निशदिन ध्यावत, हरि ब्रह्मा शिवरी॥",enText:"Jai Ambe Gauri, Maiya Jai Shyama Gauri. Tumko Nishdin Dhyavat, Hari Brahma Shivri. (Traditional aarti transliteration)"},
-mantra:{hi:"शुभ मंत्र",en:"Sacred Mantras",hiText:"ॐ गं गणपतये नमः।\n\nॐ नमः शिवाय।\n\nॐ हनुमते नमः।\n\nॐ दुं दुर्गायै नमः।",enText:"Om Gam Ganapataye Namah.\n\nOm Namah Shivaya.\n\nOm Hanumate Namah.\n\nOm Dum Durgayai Namah."},
-bhajan:{hi:"भजन",en:"Bhajans",hiText:"यहाँ जल्द ही भक्ति गीतों का संग्रह जोड़ा जाएगा।",enText:"A collection of devotional songs will be added here soon."},
-quote:{hi:"आज का विचार",en:"Daily Thought",hiText:"श्रद्धा और धैर्य के साथ किया गया अच्छा कर्म जीवन को सुंदर बनाता है।",enText:"Good actions performed with faith and patience make life beautiful."}
+let language="hi";
+let currentCategory="all";
+let media=[];
+
+try{
+  media=JSON.parse(localStorage.getItem("bhaktisagar_media")||"[]");
+  if(!Array.isArray(media)) media=[];
+}catch(e){media=[];}
+
+let currentAudioIndex=-1;
+let audioPlayer=null;
+
+const words={
+hi:{
+welcome:"🙏 भक्ति में आपका स्वागत है",
+subtitle:"भजन, आरती, मंत्र और चालीसा — सब एक जगह।",
+categories:"भक्ति श्रेणियाँ",hint:"अपनी पसंद चुनें",
+heading:"🎧 भजन और वीडियो",
+search:"🔍 भजन या वीडियो खोजें...",
+add:"➕ नया कंटेंट जोड़ें",
+name:"भजन / वीडियो का नाम",type:"श्रेणी",
+kind:"Media प्रकार",url:"Media Link",save:"सेव करें",
+homeNote:"अपना भजन या वीडियो जोड़ने के लिए नीचे Add दबाएँ। Audio के लिए MP3 और Video के लिए YouTube लिंक चाहिए।",
+addNote:"Audio के लिए सीधे चलने वाला MP3 लिंक डालें। Video के लिए YouTube लिंक डालें। केवल अपने या अनुमति प्राप्त कंटेंट का इस्तेमाल करें।",
+about:"🪷 हमारे बारे में",
+aboutDescription:"भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।",
+empty:"अभी कोई भजन या वीडियो नहीं है। नीचे Add पर जाकर अपना लिंक जोड़ें।",
+invalid:"कृपया सही नाम और लिंक डालें।",
+bad:"लिंक सही नहीं है। MP3 या YouTube लिंक इस्तेमाल करें।",
+saved:"कंटेंट सेव हो गया!",
+remove:"हटाएँ",audio:"🎵 Audio",video:"▶️ Video",
+previous:"⏮ पिछला",next:"अगला ⏭",english:"English"
+},
+en:{
+welcome:"🙏 Welcome to BhaktiSagar",
+subtitle:"Bhajans, Aarti, Mantras and Chalisa — all in one place.",
+categories:"Devotional Categories",hint:"Choose a category",
+heading:"🎧 Bhajans and Videos",
+search:"🔍 Search bhajans or videos...",
+add:"➕ Add New Content",
+name:"Bhajan / Video Name",type:"Category",
+kind:"Media Type",url:"Media Link",save:"Save",
+homeNote:"Tap Add below to add a bhajan or video. Audio needs an MP3 link and video needs a YouTube link.",
+addNote:"Use a direct playable MP3 link for audio and a YouTube link for video. Use only content you own or are authorized to use.",
+about:"🪷 About Us",
+aboutDescription:"A place for devotion, peace and spiritual music.",
+empty:"No bhajans or videos yet. Tap Add to paste a link.",
+invalid:"Please enter a name and link.",
+bad:"Invalid link. Use an MP3 or YouTube URL.",
+saved:"Content saved!",
+remove:"Remove",audio:"🎵 Audio",video:"▶️ Video",
+previous:"⏮ Previous",next:"Next ⏭",english:"हिन्दी"
+}
 };
-function toggleLang(){
-lang=lang==="hi"?"en":"hi";
-document.documentElement.lang=lang;
-document.querySelector(".lang").textContent=lang==="hi"?"English":"हिन्दी";
-document.getElementById("tagline").textContent=lang==="hi"?"भक्ति, श्रद्धा और शांति का संगम":"A place of devotion, faith and peace";
-document.getElementById("search").placeholder=lang==="hi"?"आरती, चालीसा या मंत्र खोजें...":"Search Aarti, Chalisa or Mantra...";
-document.getElementById("welcomeTitle").textContent=lang==="hi"?"जय श्री राम 🙏":"Jai Shri Ram 🙏";
-document.getElementById("welcomeText").textContent=lang==="hi"?"BhaktiSagar में आपका स्वागत है। प्रतिदिन ईश्वर का स्मरण करें और अपने मन को शांति से भरें।":"Welcome to BhaktiSagar. Remember God every day and fill your heart with peace.";
-document.getElementById("collectionTitle").textContent=lang==="hi"?"भक्ति संग्रह":"Devotional Collection";
-document.getElementById("dailyTitle").textContent=lang==="hi"?"आज का शुभ विचार":"Daily Thought";
-document.getElementById("dailyText").textContent=lang==="hi"?"श्रद्धा और धैर्य के साथ किया गया अच्छा कर्म जीवन को सुंदर बनाता है।":"Good actions performed with faith and patience make life beautiful.";
-document.getElementById("backButton").textContent=lang==="hi"?"← वापस":"← Back";
-document.getElementById("footerText").textContent=lang==="hi"?"श्रद्धा और भक्ति के साथ":"With faith and devotion";
-document.getElementById("navHome").textContent=lang==="hi"?"होम":"Home";
-document.getElementById("navBhakti").textContent=lang==="hi"?"भक्ति":"Devotion";
-document.getElementById("navThought").textContent=lang==="hi"?"विचार":"Thought";
-document.querySelectorAll("[data-hi]").forEach(el=>el.textContent=el.dataset[lang]);
-let openKey=document.getElementById("content").dataset.key;
-if(openKey)showContent(openKey);
+
+function tr(key){return words[language][key]||key;}
+
+function toggleLanguage(){
+  language=language==="hi"?"en":"hi";
+  document.documentElement.lang=language;
+  document.getElementById("languageButton").textContent=tr("english");
+  document.getElementById("welcome").textContent=tr("welcome");
+  document.getElementById("subtitle").textContent=tr("subtitle");
+  document.getElementById("categoryHeading").textContent=tr("categories");
+  document.getElementById("categoryHint").textContent=tr("hint");
+  document.getElementById("mediaHeading").textContent=tr("heading");
+  document.getElementById("search").placeholder=tr("search");
+  document.getElementById("addHeading").textContent=tr("add");
+  document.getElementById("nameLabel").textContent=tr("name");
+  document.getElementById("typeLabel").textContent=tr("type");
+  document.getElementById("kindLabel").textContent=tr("kind");
+  document.getElementById("urlLabel").textContent=tr("url");
+  document.getElementById("saveButton").textContent=tr("save");
+  document.getElementById("homeNote").textContent=tr("homeNote");
+  document.getElementById("addNote").textContent=tr("addNote");
+  document.getElementById("aboutHeading").textContent=tr("about");
+  document.getElementById("aboutDescription").textContent=tr("aboutDescription");
+  document.querySelectorAll("[data-hi]").forEach(el=>{
+    el.textContent=el.dataset[language];
+  });
+  renderMedia();
 }
-function showContent(key){
-document.getElementById("content").dataset.key=key;
-document.getElementById("contentTitle").textContent=data[key][lang];
-document.getElementById("contentText").textContent=lang==="hi"?data[key].hiText:data[key].enText;
-document.getElementById("content").style.display="block";
-document.getElementById("content").scrollIntoView({behavior:"smooth"});
+
+function showPage(page){
+  ["home","add","about"].forEach(p=>{
+    document.getElementById(p+"Page").classList.toggle("hidden",p!==page);
+  });
+  ["home","add","about"].forEach(p=>{
+    document.getElementById(p+"Nav").classList.toggle("active",p===page);
+  });
 }
-function closeContent(){
-document.getElementById("content").style.display="none";
-document.getElementById("content").dataset.key="";
+
+function setCategory(category,button){
+  currentCategory=category;
+  document.querySelectorAll(".category").forEach(el=>el.classList.remove("active"));
+  button.classList.add("active");
+  renderMedia();
 }
-function searchItems(){
-let q=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".item").forEach(el=>{
-el.style.display=el.innerText.toLowerCase().includes(q)?"block":"none";
-});
+
+function getYouTubeId(value){
+  try{
+    const u=new URL(value);
+    if(u.hostname==="youtu.be"||u.hostname==="www.youtu.be")
+      return u.pathname.split("/").filter(Boolean)[0]||null;
+    if(u.hostname.endsWith("youtube.com")||u.hostname==="youtube.com"){
+      if(u.searchParams.get("v")) return u.searchParams.get("v");
+      const parts=u.pathname.split("/").filter(Boolean);
+      const index=parts.findIndex(x=>["embed","shorts","live"].includes(x));
+      if(index>=0) return parts[index+1]||null;
+    }
+  }catch(e){}
+  return null;
+}
+
+function validHttpUrl(value){
+  try{
+    const u=new URL(value);
+    return u.protocol==="https:"||u.protocol==="http:";
+  }catch(e){return false;}
+}
+
+function updateUrlHint(){
+  const kind=document.getElementById("mediaKind").value;
+  document.getElementById("mediaUrl").placeholder=
+    kind==="audio"?"https://example.com/bhajan.mp3":"https://www.youtube.com/watch?v=...";
+}
+
+function saveMedia(){
+  try{
+    localStorage.setItem("bhaktisagar_media",JSON.stringify(media));
+  }catch(e){
+    alert("Browser storage is full. Please remove some items.");
+  }
+}
+
+function addMedia(){
+  const name=document.getElementById("mediaName").value.trim();
+  const type=document.getElementById("mediaType").value;
+  const kind=document.getElementById("mediaKind").value;
+  const url=document.getElementById("mediaUrl").value.trim();
+
+  if(!name||!url){alert(tr("invalid"));return;}
+  if(!validHttpUrl(url)){alert(tr("bad"));return;}
+
+  if(kind==="video"&&!getYouTubeId(url)){
+    alert("Please enter a valid YouTube video link.");
+    return;
+  }
+  if(kind==="audio"&&!/\.mp3(?:$|[?#])/i.test(url)){
+    alert("Please enter a direct MP3 link ending in .mp3");
+    return;
+  }
+
+  media.unshift({
+    id:Date.now(),
+    name:name,
+    type:type,
+    kind:kind,
+    url:url
+  });
+
+  saveMedia();
+  document.getElementById("mediaName").value="";
+  document.getElementById("mediaUrl").value="";
+  document.getElementById("mediaKind").value="audio";
+  updateUrlHint();
+  currentCategory="all";
+  document.querySelectorAll(".category").forEach((el,i)=>{
+    el.classList.toggle("active",i===0);
+  });
+  renderMedia();
+  showPage("home");
+  alert(tr("saved"));
+}
+
+function deleteMedia(id){
+  if(!confirm(tr("remove")+"?"))return;
+  media=media.filter(item=>item.id!==id);
+  saveMedia();
+  renderMedia();
+}
+
+function playAudio(id){
+  const item=media.find(x=>x.id===id);
+  if(!item)return;
+  const audioItems=media.filter(x=>x.kind==="audio");
+  currentAudioIndex=audioItems.findIndex(x=>x.id===id);
+  if(currentAudioIndex<0)return;
+
+  const player=document.getElementById("mainAudioPlayer");
+  if(!player)return;
+  audioPlayer=player;
+  player.src=item.url;
+  player.load();
+  player.play().catch(()=>alert("Audio play करने के लिए Play बटन दबाएँ।"));
+  document.getElementById("nowPlaying").textContent="🎵 "+item.name;
+}
+
+function moveAudio(direction){
+  const audioItems=media.filter(x=>x.kind==="audio");
+  if(audioItems.length===0)return;
+  if(currentAudioIndex<0)currentAudioIndex=0;
+  else currentAudioIndex=(currentAudioIndex+direction+audioItems.length)%audioItems.length;
+  playAudio(audioItems[currentAudioIndex].id);
+}
+
+function renderMedia(){
+  const list=document.getElementById("mediaList");
+  const query=document.getElementById("search").value.toLowerCase().trim();
+
+  const filtered=media.filter(item=>{
+    const isVideo=item.kind==="video"||!!getYouTubeId(item.url);
+    let categoryMatch=currentCategory==="all"||
+      (currentCategory==="video"&&isVideo)||
+      (currentCategory!=="video"&&item.type===currentCategory);
+    return categoryMatch&&item.name.toLowerCase().includes(query);
+  });
+
+  document.getElementById("count").textContent=filtered.length;
+
+  list.innerHTML="";
+  if(filtered.length===0){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent=tr("empty");
+    list.appendChild(empty);
+    return;
+  }
+
+  const audioItems=filtered.filter(item=>item.kind==="audio"&&!getYouTubeId(item.url));
+
+  if(audioItems.length){
+    const audioCard=document.createElement("div");
+    audioCard.className="card";
+    const title=document.createElement("h3");
+    title.textContent=tr("audio")+" Playlist";
+    audioCard.appendChild(title);
+
+    const now=document.createElement("p");
+    now.id="nowPlaying";
+    now.textContent="BhaktiSagar Music Player";
+    audioCard.appendChild(now);
+
+    const player=document.createElement("audio");
+    player.id="mainAudioPlayer";
+    player.className="player";
+    player.controls=true;
+    player.preload="metadata";
+    player.onended=()=>moveAudio(1);
+    audioCard.appendChild(player);
+
+    const controls=document.createElement("div");
+    controls.className="controls";
+
+    const previous=document.createElement("button");
+    previous.className="btn light";
+    previous.textContent=tr("previous");
+    previous.onclick=()=>moveAudio(-1);
+
+    const next=document.createElement("button");
+    next.className="btn";
+    next.textContent=tr("next");
+    next.onclick=()=>moveAudio(1);
+
+    controls.append(previous,next);
+    audioCard.appendChild(controls);
+
+    audioItems.forEach(item=>{
+      const row=document.createElement("div");
+      row.className="controls";
+      const play=document.createElement("button");
+      play.className="btn light";
+      play.textContent="▶ "+item.name;
+      play.onclick=()=>playAudio(item.id);
+      row.appendChild(play);
+
+      const remove=document.createElement("button");
+      remove.className="btn light";
+      remove.textContent="🗑";
+      remove.onclick=()=>deleteMedia(item.id);
+      row.appendChild(remove);
+      audioCard.appendChild(row);
+    });
+    list.appendChild(audioCard);
+  }
+
+  filtered.filter(item=>item.kind==="video"||getYouTubeId(item.url)).forEach(item=>{
+    const card=document.createElement("div");
+    card.className="card";
+
+    const title=document.createElement("h3");
+    title.textContent=item.name;
+    card.appendChild(title);
+
+    const frame=document.createElement("iframe");
+    frame.className="video";
+    frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(getYouTubeId(item.url));
+    frame.title=item.name;
+    frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen=true;
+    frame.loading="lazy";
+    card.appendChild(frame);
+
+    const remove=document.createElement("button");
+    remove.className="btn light";
+    remove.style.marginTop="10px";
+    remove.textContent="🗑 "+tr("remove");
+    remove.onclick=()=>deleteMedia(item.id);
+    card.appendChild(remove);
+
+    list.appendChild(card);
+  });
+}
+
+renderMedia();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
 }
 </script>
 </body>

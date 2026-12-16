@@ -1,1016 +1,129 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#09090d">
-<meta name="description" content="Discover and watch short dramas on DramaWave.">
-<link rel="manifest" href="./manifest.json">
-<title>DramaWave</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8ed">
+<meta name="description" content="BhaktiSagar - Aarti, Bhajan, Mantra and Chalisa">
+<title>BhaktiSagar</title>
+<link rel="manifest" href="manifest.json">
 <style>
 *{box-sizing:border-box}
-:root{
-  --bg:#09090d;
-  --panel:#15151d;
-  --panel2:#20202a;
-  --red:#e50914;
-  --text:#fff;
-  --muted:#aaa;
-}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial, sans-serif;
-}
-button,input{font:inherit}
-button{cursor:pointer}
-.topbar{
-  height:62px;
-  padding:0 14px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#09090df5;
-}
-.logo{
-  font-size:21px;
-  font-weight:900;
-  white-space:nowrap;
-}
-.logo span{color:var(--red)}
-.search-box{
-  flex:1;
-  display:flex;
-  align-items:center;
-  background:#20202a;
-  border-radius:20px;
-  padding:0 12px;
-  height:36px;
-}
-.search-box input{
-  width:100%;
-  background:none;
-  border:0;
-  outline:0;
-  color:white;
-  min-width:0;
-}
-.top-icon{
-  border:0;
-  background:none;
-  color:white;
-  font-size:20px;
-  padding:4px;
-}
-.page{
-  padding:12px 14px 90px;
-  min-height:80vh;
-}
-.section-title{
-  font-size:19px;
-  font-weight:800;
-  margin:18px 0 12px;
-}
-.section-sub{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:-7px;
-  margin-bottom:13px;
-}
-.drama-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px 11px;
-}
-.drama-card{min-width:0;cursor:pointer}
-.poster{
-  width:100%;
-  aspect-ratio:3/4;
-  border-radius:11px;
-  overflow:hidden;
-  position:relative;
-  background:linear-gradient(145deg,#50121b,#171722 60%,#09090d);
-}
-.poster img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.poster-placeholder{
-  position:absolute;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:12px;
-  font-size:21px;
-  font-weight:900;
-  line-height:1.2;
-  background:linear-gradient(145deg,#65121b,#21111d 60%,#09090d);
-}
-.poster-tag{
-  position:absolute;
-  top:8px;
-  left:8px;
-  background:var(--red);
-  font-size:10px;
-  font-weight:bold;
-  padding:5px 7px;
-  border-radius:5px;
-}
-.drama-name{
-  font-size:14px;
-  font-weight:700;
-  margin-top:8px;
-  line-height:1.3;
-}
-.drama-meta{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
-}
-.wide-card{
-  display:flex;
-  gap:12px;
-  background:var(--panel);
-  padding:9px;
-  border-radius:10px;
-  margin-bottom:10px;
-  cursor:pointer;
-}
-.wide-card .poster{
-  width:78px;
-  flex-shrink:0;
-  aspect-ratio:3/4;
-}
-.wide-info{align-self:center;min-width:0}
-.wide-info strong{font-size:14px}
-.wide-info p{font-size:12px;color:var(--muted);margin:6px 0}
-.empty{
-  text-align:center;
-  color:var(--muted);
-  padding:45px 15px;
-}
-.bottom-nav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  height:66px;
-  background:#111117;
-  border-top:1px solid #292933;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  z-index:20;
-  padding-bottom:env(safe-area-inset-bottom);
-}
-.nav-btn{
-  border:0;
-  background:none;
-  color:#888;
-  font-size:10px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:5px;
-  min-width:55px;
-}
-.nav-btn .nav-icon{font-size:20px}
-.nav-btn.active{color:white}
-.nav-btn.active .nav-icon{color:var(--red)}
-.primary-btn{
-  border:0;
-  background:var(--red);
-  color:white;
-  border-radius:7px;
-  padding:11px 17px;
-  font-weight:bold;
-}
-.secondary-btn{
-  border:1px solid #444;
-  background:#22222b;
-  color:white;
-  border-radius:7px;
-  padding:10px 14px;
-}
-.modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:40;
-  background:#000b;
-  align-items:flex-end;
-}
-.modal.show{display:flex}
-.modal-content{
-  background:#15151d;
-  width:100%;
-  max-height:88vh;
-  overflow:auto;
-  border-radius:18px 18px 0 0;
-  padding:18px;
-}
-.modal-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-}
-.close-btn{
-  background:#292933;
-  border:0;
-  color:white;
-  border-radius:50%;
-  width:34px;
-  height:34px;
-}
-.episode-list{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:9px;
-  margin:14px 0;
-}
-.episode-btn{
-  border:1px solid #383842;
-  background:#22222b;
-  color:white;
-  border-radius:7px;
-  padding:12px 5px;
-  font-size:12px;
-}
-.episode-btn.locked{color:#aaa}
-.reward-box{
-  background:linear-gradient(135deg,#421018,#19151e);
-  padding:22px;
-  border-radius:12px;
-  text-align:center;
-}
-.reward-coins{font-size:35px;font-weight:900;color:#ffc94a}
-
-/* FULL SCREEN PLAYER */
-.player{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  width:100%;
-  height:100%;
-  height:100dvh;
-  background:#000;
-  overflow:hidden;
-}
-.player.show{display:block}
-.reel-video{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  background:#000;
-}
-.player-shade{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:linear-gradient(to bottom,#0008,transparent 20%,transparent 55%,#000b 100%);
-}
-.player-top{
-  position:absolute;
-  top:0;
-  left:0;
-  right:0;
-  padding:calc(env(safe-area-inset-top) + 12px) 15px 10px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:3;
-}
-.player-top button{
-  width:36px;
-  height:36px;
-  border:0;
-  border-radius:50%;
-  background:#0008;
-  color:white;
-  font-size:19px;
-}
-.episode-label{
-  font-size:13px;
-  font-weight:bold;
-  background:#0008;
-  padding:8px 12px;
-  border-radius:20px;
-}
-.player-bottom{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  z-index:3;
-  padding:15px 15px calc(env(safe-area-inset-bottom) + 20px);
-  pointer-events:none;
-}
-.player-bottom>*{pointer-events:auto}
-.player-title{
-  font-size:19px;
-  font-weight:900;
-  margin-bottom:6px;
-  text-shadow:0 2px 5px #000;
-}
-.player-description{
-  font-size:12px;
-  color:#eee;
-  max-width:85%;
-  line-height:1.4;
-  text-shadow:0 2px 5px #000;
-}
-.player-actions{
-  display:flex;
-  gap:8px;
-  margin-top:13px;
-}
-.player-action{
-  border:1px solid #ffffff55;
-  background:#0008;
-  color:white;
-  border-radius:20px;
-  padding:7px 12px;
-  font-size:11px;
-}
-.player-action.liked{color:#ff5260;border-color:#ff5260}
-.lock-screen{
-  display:none;
-  position:absolute;
-  inset:0;
-  z-index:5;
-  background:#000d;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:25px;
-}
-.lock-screen.show{display:flex}
-.lock-card{
-  background:#191921;
-  border:1px solid #444;
-  border-radius:14px;
-  padding:25px 20px;
-  width:100%;
-  max-width:310px;
-}
-.lock-card h2{margin-top:0}
-.lock-card p{color:#bbb;font-size:13px;line-height:1.5}
-.progress-line{
-  height:3px;
-  background:#ffffff55;
-  margin-top:12px;
-  border-radius:5px;
-  overflow:hidden;
-}
-.progress-fill{
-  height:100%;
-  width:0;
-  background:var(--red);
-}
-.toast{
-  position:fixed;
-  z-index:200;
-  bottom:85px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#292933;
-  color:white;
-  border-radius:20px;
-  padding:10px 16px;
-  font-size:12px;
-  display:none;
-  white-space:nowrap;
-}
-.toast.show{display:block}
-@media(min-width:700px){
-  .page{max-width:850px;margin:auto}
-  .drama-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+body{margin:0;background:#fffaf2;color:#39220f;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#963c12,#ed922d);color:white;padding:22px 17px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:25px;font-weight:bold}
+.lang{border:1px solid #ffffff99;background:#ffffff20;color:white;padding:9px 12px;border-radius:20px;font-weight:bold}
+header p{font-size:13px;margin:8px 0}
+.search{width:100%;padding:13px;border:0;border-radius:12px;margin-top:13px;font-size:14px}
+main{padding:17px 15px 85px}
+.welcome{background:#fff0d8;padding:18px;border-radius:17px;line-height:1.6}
+.welcome h2{margin:0 0 7px;color:#984416}
+h2{font-size:19px;margin:23px 0 13px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.item{background:white;border:1px solid #f0e2d1;border-radius:16px;padding:17px 10px;text-align:center;cursor:pointer;box-shadow:0 3px 10px #7a42100b}
+.emoji{font-size:29px}
+.item h3{font-size:15px;margin:9px 0 4px}
+.item p{font-size:12px;color:#806c5b;margin:0}
+.daily{background:#fff0d8;padding:17px;border-radius:15px;line-height:1.8}
+.content{display:none;background:white;padding:18px;border-radius:16px;margin-top:18px;line-height:1.9;white-space:pre-line;border:1px solid #f0e2d1}
+.back{background:#a94312;color:white;border:0;border-radius:9px;padding:10px 15px}
+.content h2{margin-top:15px}
+footer{text-align:center;color:#987e68;font-size:12px;padding:20px}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #eee0d0;display:flex;justify-content:space-around;padding:11px 3px}
+nav button{border:0;background:none;color:#87451e;font-size:12px;cursor:pointer}
 </style>
 </head>
-
 <body>
-
-<header class="topbar">
-  <div class="logo">Drama<span>Wave</span></div>
-  <div class="search-box">
-    <span>⌕</span>
-    <input id="searchInput" type="search" placeholder="Search dramas..." oninput="searchDramas(this.value)">
-  </div>
-  <button class="top-icon" onclick="showPage('rewards')" title="Rewards">🎁</button>
-  <button class="top-icon" onclick="showPage('profile')" title="Coins">🪙</button>
+<header>
+<div class="top">
+<div class="brand">🙏 BhaktiSagar</div>
+<button class="lang" onclick="toggleLang()">English</button>
+</div>
+<p id="tagline">भक्ति, श्रद्धा और शांति का संगम</p>
+<input class="search" id="search" placeholder="आरती, चालीसा या मंत्र खोजें..." oninput="searchItems()">
 </header>
+<main>
+<section class="welcome">
+<h2 id="welcomeTitle">जय श्री राम 🙏</h2>
+<p id="welcomeText">BhaktiSagar में आपका स्वागत है। प्रतिदिन ईश्वर का स्मरण करें और अपने मन को शांति से भरें।</p>
+</section>
 
-<main id="app" class="page"></main>
+<h2 id="collectionTitle">भक्ति संग्रह</h2>
+<div class="grid" id="items">
+<div class="item" onclick="showContent('ganesh')"><div class="emoji">🐘</div><h3 data-hi="गणेश आरती" data-en="Ganesh Aarti">गणेश आरती</h3><p data-hi="श्री गणेश वंदना" data-en="Prayer to Lord Ganesha">श्री गणेश वंदना</p></div>
+<div class="item" onclick="showContent('shiv')"><div class="emoji">🔱</div><h3 data-hi="शिव आरती" data-en="Shiva Aarti">शिव आरती</h3><p data-hi="भगवान शिव की आराधना" data-en="Prayer to Lord Shiva">भगवान शिव की आराधना</p></div>
+<div class="item" onclick="showContent('hanuman')"><div class="emoji">🚩</div><h3 data-hi="हनुमान चालीसा" data-en="Hanuman Chalisa">हनुमान चालीसा</h3><p data-hi="श्री हनुमान स्तुति" data-en="Prayer to Lord Hanuman">श्री हनुमान स्तुति</p></div>
+<div class="item" onclick="showContent('durga')"><div class="emoji">🌺</div><h3 data-hi="दुर्गा आरती" data-en="Durga Aarti">दुर्गा आरती</h3><p data-hi="माता रानी की आराधना" data-en="Prayer to Goddess Durga">माता रानी की आराधना</p></div>
+<div class="item" onclick="showContent('mantra')"><div class="emoji">📿</div><h3 data-hi="मंत्र" data-en="Mantras">मंत्र</h3><p data-hi="शुभ मंत्र संग्रह" data-en="Collection of sacred mantras">शुभ मंत्र संग्रह</p></div>
+<div class="item" onclick="showContent('bhajan')"><div class="emoji">🎵</div><h3 data-hi="भजन" data-en="Bhajans">भजन</h3><p data-hi="भक्ति गीत" data-en="Devotional songs">भक्ति गीत</p></div>
+<div class="item" onclick="showContent('quote')"><div class="emoji">🪷</div><h3 data-hi="आज का विचार" data-en="Daily Thought">आज का विचार</h3><p data-hi="आध्यात्मिक संदेश" data-en="Spiritual message">आध्यात्मिक संदेश</p></div>
+</div>
 
-<nav class="bottom-nav">
-  <button class="nav-btn active" data-page="home" onclick="showPage('home')">
-    <span class="nav-icon">⌂</span>Home
-  </button>
-  <button class="nav-btn" data-page="foryou" onclick="showPage('foryou')">
-    <span class="nav-icon">▶</span>For You
-  </button>
-  <button class="nav-btn" data-page="rewards" onclick="showPage('rewards')">
-    <span class="nav-icon">🎁</span>Rewards
-  </button>
-  <button class="nav-btn" data-page="list" onclick="showPage('list')">
-    <span class="nav-icon">♡</span>My List
-  </button>
-  <button class="nav-btn" data-page="profile" onclick="showPage('profile')">
-    <span class="nav-icon">●</span>Profile
-  </button>
+<h2 id="dailyTitle">आज का शुभ विचार</h2>
+<div class="daily" id="dailyText">श्रद्धा और धैर्य के साथ किया गया अच्छा कर्म जीवन को सुंदर बनाता है।</div>
+
+<div class="content" id="content">
+<button class="back" id="backButton" onclick="closeContent()">← वापस</button>
+<h2 id="contentTitle"></h2>
+<div id="contentText"></div>
+</div>
+<footer>🙏 BhaktiSagar • <span id="footerText">श्रद्धा और भक्ति के साथ</span></footer>
+</main>
+<nav>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">🏠<br><span id="navHome">होम</span></button>
+<button onclick="document.getElementById('items').scrollIntoView({behavior:'smooth'})">📿<br><span id="navBhakti">भक्ति</span></button>
+<button onclick="showContent('quote')">🌺<br><span id="navThought">विचार</span></button>
 </nav>
-
-<!-- DRAMA DETAILS -->
-<div class="modal" id="detailModal" onclick="if(event.target===this)closeDetails()">
-  <div class="modal-content">
-    <div class="modal-head">
-      <h2 id="detailTitle">Drama</h2>
-      <button class="close-btn" onclick="closeDetails()">✕</button>
-    </div>
-    <p id="detailDescription" style="color:#bbb;font-size:13px;line-height:1.5"></p>
-    <button class="primary-btn" id="detailPlay">▶ Watch Now</button>
-    <button class="secondary-btn" id="detailList">＋ My List</button>
-    <h3>Episodes</h3>
-    <div class="episode-list" id="episodeList"></div>
-    <p style="font-size:11px;color:#999">Episodes 1–6 are free demo episodes. Later episodes are locked in this sample app.</p>
-  </div>
-</div>
-
-<!-- VIDEO PLAYER -->
-<div class="player" id="player">
-  <video
-    id="reelVideo"
-    class="reel-video"
-    playsinline
-    webkit-playsinline
-    preload="metadata"
-  ></video>
-
-  <div class="player-shade"></div>
-
-  <div class="player-top">
-    <button onclick="closePlayer()" aria-label="Close">‹</button>
-    <div class="episode-label" id="episodeLabel">Episode 1</div>
-    <button onclick="toggleMute()" id="muteButton" aria-label="Mute">🔊</button>
-  </div>
-
-  <div class="player-bottom">
-    <div class="player-title" id="reelTitle">Drama Title</div>
-    <div class="player-description" id="reelDescription"></div>
-    <div class="player-actions">
-      <button class="player-action" id="likeButton" onclick="toggleLike()">♡ Like</button>
-      <button class="player-action" onclick="shareDrama()">↗ Share</button>
-    </div>
-    <div class="progress-line">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-  </div>
-
-  <div class="lock-screen" id="reelLock">
-    <div class="lock-card">
-      <div style="font-size:35px">🔒</div>
-      <h2>Episode Locked</h2>
-      <p id="adMessage">Watch a demo ad to unlock this episode.</p>
-      <button class="primary-btn" id="watchAdButton" onclick="watchDemoAd()">Watch Ad to Unlock</button>
-      <br><br>
-      <button class="secondary-btn" onclick="closePlayer()">Go Back</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
 <script>
-const SAMPLE_VIDEO =
-"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
-
-const dramas = [
-  {
-    id:1,
-    title:"Love Beyond Time",
-    image:"./love-beyond-time.jpg",
-    genre:"Romance",
-    description:"A beautiful love story where destiny brings two hearts together."
-  },
-  {
-    id:2,
-    title:"The Secret Billionaire",
-    image:"./secret-billionaire.jpg",
-    genre:"Romance • Drama",
-    description:"A mysterious billionaire hides his real identity."
-  },
-  {
-    id:3,
-    title:"My Hidden Marriage",
-    image:"./hidden-marriage.jpg",
-    genre:"Romance",
-    description:"A secret marriage changes two lives forever."
-  },
-  {
-    id:4,
-    title:"Revenge of the Queen",
-    image:"",
-    genre:"Revenge • Drama",
-    description:"A woman returns stronger to reclaim her life."
-  },
-  {
-    id:5,
-    title:"The Last Promise",
-    image:"",
-    genre:"Romance • Family",
-    description:"A promise that changes everything."
-  },
-  {
-    id:6,
-    title:"Dangerous Love",
-    image:"",
-    genre:"Romance • Thriller",
-    description:"A dangerous secret stands between two lovers."
-  },
-  {
-    id:7,
-    title:"The Hidden Heir",
-    image:"",
-    genre:"Family • Mystery",
-    description:"An unknown heir discovers the truth about his past."
-  },
-  {
-    id:8,
-    title:"Broken Hearts",
-    image:"",
-    genre:"Romance",
-    description:"Can love heal a broken heart?"
-  }
-];
-
-let currentPage = "home";
-let selectedDrama = null;
-let currentEpisode = 1;
-let isSwiping = false;
-let startX = 0;
-let startY = 0;
-let unlocked = JSON.parse(localStorage.getItem("dw_unlocked") || "[]");
-let watchlist = JSON.parse(localStorage.getItem("dw_list") || "[]");
-let liked = JSON.parse(localStorage.getItem("dw_liked") || "[]");
-let history = JSON.parse(localStorage.getItem("dw_history") || "[]");
-let coins = Number(localStorage.getItem("dw_coins") || 0);
-
-const video = document.getElementById("reelVideo");
-
-function saveData(){
-  localStorage.setItem("dw_unlocked",JSON.stringify(unlocked));
-  localStorage.setItem("dw_list",JSON.stringify(watchlist));
-  localStorage.setItem("dw_liked",JSON.stringify(liked));
-  localStorage.setItem("dw_history",JSON.stringify(history));
-  localStorage.setItem("dw_coins",String(coins));
+let lang="hi";
+const data={
+ganesh:{hi:"गणेश आरती",en:"Ganesh Aarti",hiText:"जय गणेश, जय गणेश, जय गणेश देवा। माता जाकी पार्वती, पिता महादेवा॥",enText:"Jai Ganesh, Jai Ganesh, Jai Ganesh Deva. Mata Jaki Parvati, Pita Mahadeva. (Traditional aarti transliteration)"},
+shiv:{hi:"शिव आरती",en:"Shiva Aarti",hiText:"ॐ जय शिव ओंकारा, स्वामी जय शिव ओंकारा। ब्रह्मा विष्णु सदाशिव, अर्द्धांगी धारा॥",enText:"Om Jai Shiv Omkara, Swami Jai Shiv Omkara. (Traditional aarti transliteration)"},
+hanuman:{hi:"हनुमान चालीसा",en:"Hanuman Chalisa",hiText:"श्री गुरु चरन सरोज रज, निज मनु मुकुरु सुधारि। बरनऊँ रघुबर बिमल जसु, जो दायकु फल चारि॥\n\nबुद्धिहीन तनु जानिके, सुमिरौं पवन-कुमार। बल बुद्धि विद्या देहु मोहिं, हरहु कलेस बिकार॥\n\n(यह प्रारंभिक अंश है।)",enText:"Shri Guru Charan Saroj Raj, Nij Manu Mukur Sudhari. Barnau Raghubar Bimal Jasu, Jo Dayaku Phal Chari.\n\nBuddhiheen Tanu Janike, Sumirau Pavan Kumar. Bal Buddhi Vidya Dehu Mohi, Harahu Kalesh Vikar.\n\n(This is the opening excerpt.)"},
+durga:{hi:"दुर्गा आरती",en:"Durga Aarti",hiText:"जय अम्बे गौरी, मैया जय श्यामा गौरी। तुमको निशदिन ध्यावत, हरि ब्रह्मा शिवरी॥",enText:"Jai Ambe Gauri, Maiya Jai Shyama Gauri. Tumko Nishdin Dhyavat, Hari Brahma Shivri. (Traditional aarti transliteration)"},
+mantra:{hi:"शुभ मंत्र",en:"Sacred Mantras",hiText:"ॐ गं गणपतये नमः।\n\nॐ नमः शिवाय।\n\nॐ हनुमते नमः।\n\nॐ दुं दुर्गायै नमः।",enText:"Om Gam Ganapataye Namah.\n\nOm Namah Shivaya.\n\nOm Hanumate Namah.\n\nOm Dum Durgayai Namah."},
+bhajan:{hi:"भजन",en:"Bhajans",hiText:"यहाँ जल्द ही भक्ति गीतों का संग्रह जोड़ा जाएगा।",enText:"A collection of devotional songs will be added here soon."},
+quote:{hi:"आज का विचार",en:"Daily Thought",hiText:"श्रद्धा और धैर्य के साथ किया गया अच्छा कर्म जीवन को सुंदर बनाता है।",enText:"Good actions performed with faith and patience make life beautiful."}
+};
+function toggleLang(){
+lang=lang==="hi"?"en":"hi";
+document.documentElement.lang=lang;
+document.querySelector(".lang").textContent=lang==="hi"?"English":"हिन्दी";
+document.getElementById("tagline").textContent=lang==="hi"?"भक्ति, श्रद्धा और शांति का संगम":"A place of devotion, faith and peace";
+document.getElementById("search").placeholder=lang==="hi"?"आरती, चालीसा या मंत्र खोजें...":"Search Aarti, Chalisa or Mantra...";
+document.getElementById("welcomeTitle").textContent=lang==="hi"?"जय श्री राम 🙏":"Jai Shri Ram 🙏";
+document.getElementById("welcomeText").textContent=lang==="hi"?"BhaktiSagar में आपका स्वागत है। प्रतिदिन ईश्वर का स्मरण करें और अपने मन को शांति से भरें।":"Welcome to BhaktiSagar. Remember God every day and fill your heart with peace.";
+document.getElementById("collectionTitle").textContent=lang==="hi"?"भक्ति संग्रह":"Devotional Collection";
+document.getElementById("dailyTitle").textContent=lang==="hi"?"आज का शुभ विचार":"Daily Thought";
+document.getElementById("dailyText").textContent=lang==="hi"?"श्रद्धा और धैर्य के साथ किया गया अच्छा कर्म जीवन को सुंदर बनाता है।":"Good actions performed with faith and patience make life beautiful.";
+document.getElementById("backButton").textContent=lang==="hi"?"← वापस":"← Back";
+document.getElementById("footerText").textContent=lang==="hi"?"श्रद्धा और भक्ति के साथ":"With faith and devotion";
+document.getElementById("navHome").textContent=lang==="hi"?"होम":"Home";
+document.getElementById("navBhakti").textContent=lang==="hi"?"भक्ति":"Devotion";
+document.getElementById("navThought").textContent=lang==="hi"?"विचार":"Thought";
+document.querySelectorAll("[data-hi]").forEach(el=>el.textContent=el.dataset[lang]);
+let openKey=document.getElementById("content").dataset.key;
+if(openKey)showContent(openKey);
 }
-
-function toast(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;
-  el.classList.add("show");
-  setTimeout(()=>el.classList.remove("show"),2200);
+function showContent(key){
+document.getElementById("content").dataset.key=key;
+document.getElementById("contentTitle").textContent=data[key][lang];
+document.getElementById("contentText").textContent=lang==="hi"?data[key].hiText:data[key].enText;
+document.getElementById("content").style.display="block";
+document.getElementById("content").scrollIntoView({behavior:"smooth"});
 }
-
-function getDrama(id){
-  return dramas.find(d=>d.id===Number(id));
+function closeContent(){
+document.getElementById("content").style.display="none";
+document.getElementById("content").dataset.key="";
 }
-
-function poster(d){
-  const fallback = `<div class="poster-placeholder">${d.title}</div>`;
-  const image = d.image
-    ? `<img src="${d.image}" alt="${d.title}" onerror="this.style.display='none'">`
-    : "";
-  return `<div class="poster">${fallback}${image}<span class="poster-tag">DRAMA</span></div>`;
-}
-
-function card(d){
-  return `
-    <div class="drama-card" onclick="openPlayer(${d.id},1)">
-      ${poster(d)}
-      <div class="drama-name">${d.title}</div>
-      <div class="drama-meta">${d.genre}</div>
-    </div>`;
-}
-
-function grid(items){
-  if(!items.length) return `<div class="empty">No dramas found.</div>`;
-  return `<div class="drama-grid">${items.map(card).join("")}</div>`;
-}
-
-function wideCard(d){
-  return `
-    <div class="wide-card" onclick="openPlayer(${d.id},1)">
-      ${poster(d)}
-      <div class="wide-info">
-        <strong>${d.title}</strong>
-        <p>${d.genre}</p>
-        <p>${d.description}</p>
-        <span style="color:#e50914;font-size:12px">▶ Continue Watching</span>
-      </div>
-    </div>`;
-}
-
-function render(){
-  const app=document.getElementById("app");
-
-  if(currentPage==="home"){
-    app.innerHTML=`
-      <h2 class="section-title">Trending Now</h2>
-      ${grid(dramas.slice(0,4))}
-      <h2 class="section-title">Continue Watching</h2>
-      ${
-        history.length
-        ? history.slice(0,3).map(h=>{
-            const d=getDrama(h.id);
-            return d ? wideCard(d) : "";
-          }).join("")
-        : `<div class="empty">Your watch history will appear here.</div>`
-      }
-      <h2 class="section-title">Popular Dramas</h2>
-      ${grid(dramas.slice(4))}
-    `;
-  }
-
-  if(currentPage==="foryou"){
-    app.innerHTML=`
-      <h2 class="section-title">For You</h2>
-      <p class="section-sub">Stories selected for you</p>
-      ${grid([...dramas].reverse())}
-    `;
-  }
-
-  if(currentPage==="list"){
-    const items=watchlist.map(getDrama).filter(Boolean);
-    app.innerHTML=`
-      <h2 class="section-title">My List</h2>
-      ${items.length ? grid(items) : `<div class="empty">Your saved dramas will appear here.</div>`}
-    `;
-  }
-
-  if(currentPage==="rewards"){
-    app.innerHTML=`
-      <h2 class="section-title">Rewards</h2>
-      <div class="reward-box">
-        <div style="font-size:13px">Your Demo Coins</div>
-        <div class="reward-coins">🪙 ${coins}</div>
-        <p style="font-size:12px;color:#ddd">These are sample coins for app testing.</p>
-      </div>
-      <h3 class="section-title">Daily Check-in</h3>
-      <div class="wide-card" onclick="dailyReward()">
-        <div style="font-size:32px">🎁</div>
-        <div class="wide-info">
-          <strong>Daily Reward</strong>
-          <p>Tap to collect 10 demo coins.</p>
-        </div>
-      </div>
-      <p style="font-size:11px;color:#999">Demo coins have no cash value and cannot be withdrawn.</p>
-    `;
-  }
-
-  if(currentPage==="profile"){
-    app.innerHTML=`
-      <h2 class="section-title">My Profile</h2>
-      <div class="reward-box">
-        <div style="font-size:45px">👤</div>
-        <h2>DramaWave User</h2>
-        <p style="color:#ccc">Welcome to DramaWave</p>
-        <div class="reward-coins">🪙 ${coins}</div>
-        <p style="font-size:12px">Demo Coins</p>
-      </div>
-      <h3 class="section-title">Your Activity</h3>
-      <div class="wide-card">
-        <div class="wide-info">
-          <strong>Saved Dramas</strong>
-          <p>${watchlist.length} dramas</p>
-        </div>
-      </div>
-      <div class="wide-card">
-        <div class="wide-info">
-          <strong>Liked Dramas</strong>
-          <p>${liked.length} dramas</p>
-        </div>
-      </div>
-    `;
-  }
-
-  document.querySelectorAll(".nav-btn").forEach(btn=>{
-    btn.classList.toggle("active",btn.dataset.page===currentPage);
-  });
-}
-
-function showPage(page){
-  currentPage=page;
-  document.getElementById("searchInput").value="";
-  render();
-  window.scrollTo(0,0);
-}
-
-function searchDramas(query){
-  const q=query.trim().toLowerCase();
-  if(!q){
-    currentPage="home";
-    render();
-    return;
-  }
-  currentPage="search";
-  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
-  document.getElementById("app").innerHTML=`
-    <h2 class="section-title">Search Results</h2>
-    ${grid(dramas.filter(d=>
-      d.title.toLowerCase().includes(q) ||
-      d.genre.toLowerCase().includes(q)
-    ))}
-  `;
-}
-
-function openDetails(id){
-  selectedDrama=getDrama(id);
-  if(!selectedDrama)return;
-
-  document.getElementById("detailTitle").textContent=selectedDrama.title;
-  document.getElementById("detailDescription").textContent=
-    selectedDrama.description;
-
-  document.getElementById("detailPlay").onclick=()=>{
-    closeDetails();
-    openPlayer(id,1);
-  };
-
-  document.getElementById("detailList").onclick=()=>{
-    toggleList(id);
-  };
-
-  const list=document.getElementById("episodeList");
-  list.innerHTML="";
-
-  for(let i=1;i<=12;i++){
-    const locked=i>6 && !unlocked.includes(`${id}-${i}`);
-    const b=document.createElement("button");
-    b.className="episode-btn"+(locked?" locked":"");
-    b.textContent=locked?`🔒 ${i}`:`Episode ${i}`;
-    b.onclick=()=>{
-      closeDetails();
-      openPlayer(id,i);
-    };
-    list.appendChild(b);
-  }
-
-  document.getElementById("detailModal").classList.add("show");
-}
-
-function closeDetails(){
-  document.getElementById("detailModal").classList.remove("show");
-}
-
-function toggleList(id){
-  id=Number(id);
-  if(watchlist.includes(id)){
-    watchlist=watchlist.filter(x=>x!==id);
-    toast("Removed from My List");
-  }else{
-    watchlist.push(id);
-    toast("Added to My List");
-  }
-  saveData();
-  render();
-}
-
-function openPlayer(id,episode){
-  selectedDrama=getDrama(id);
-  if(!selectedDrama)return;
-
-  currentEpisode=Number(episode)||1;
-  document.getElementById("player").classList.add("show");
-  document.body.style.overflow="hidden";
-  playReelEpisode(currentEpisode);
-}
-
-function playReelEpisode(number){
-  if(!selectedDrama)return;
-
-  currentEpisode=number;
-  const key=`${selectedDrama.id}-${number}`;
-  const locked=number>6 && !unlocked.includes(key);
-
-  document.getElementById("reelTitle").textContent=selectedDrama.title;
-  document.getElementById("reelDescription").textContent=selectedDrama.description;
-  document.getElementById("episodeLabel").textContent=`Episode ${number}`;
-  document.getElementById("reelLock").classList.toggle("show",locked);
-
-  document.getElementById("likeButton").classList.toggle(
-    "liked",liked.includes(selectedDrama.id)
-  );
-  document.getElementById("likeButton").textContent=
-    liked.includes(selectedDrama.id)?"♥ Liked":"♡ Like";
-
-  if(locked){
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    document.getElementById("adMessage").textContent=
-      "Watch a short demo ad to unlock Episode "+number+".";
-    return;
-  }
-
-  document.getElementById("reelLock").classList.remove("show");
-
-  video.src=SAMPLE_VIDEO;
-  video.load();
-
-  video.play().catch(()=>{
-    toast("Tap the video to play");
-  });
-
-  history=history.filter(h=>h.id!==selectedDrama.id);
-  history.unshift({id:selectedDrama.id,episode:number});
-  history=history.slice(0,10);
-  saveData();
-}
-
-function closePlayer(){
-  video.pause();
-  video.removeAttribute("src");
-  video.load();
-  document.getElementById("player").classList.remove("show");
-  document.body.style.overflow="";
-  render();
-}
-
-function toggleMute(){
-  video.muted=!video.muted;
-  document.getElementById("muteButton").textContent=
-    video.muted?"🔇":"🔊";
-}
-
-function toggleLike(){
-  if(!selectedDrama)return;
-  const id=selectedDrama.id;
-
-  if(liked.includes(id)){
-    liked=liked.filter(x=>x!==id);
-  }else{
-    liked.push(id);
-  }
-
-  saveData();
-  document.getElementById("likeButton").classList.toggle(
-    "liked",liked.includes(id)
-  );
-  document.getElementById("likeButton").textContent=
-    liked.includes(id)?"♥ Liked":"♡ Like";
-}
-
-async function shareDrama(){
-  if(!selectedDrama)return;
-
-  const shareData={
-    title:selectedDrama.title,
-    text:`Watch ${selectedDrama.title} on DramaWave`,
-    url:location.href
-  };
-
-  try{
-    if(navigator.share){
-      await navigator.share(shareData);
-    }else if(navigator.clipboard){
-      await navigator.clipboard.writeText(
-        `${shareData.text} ${shareData.url}`
-      );
-      toast("Share link copied");
-    }else{
-      toast("Sharing is not available on this device");
-    }
-  }catch(e){}
-}
-
-function watchDemoAd(){
-  const button=document.getElementById("watchAdButton");
-  button.disabled=true;
-  button.textContent="Demo Ad Playing...";
-
-  let seconds=5;
-  document.getElementById("adMessage").textContent=
-    "Demo advertisement: "+seconds+" seconds remaining.";
-
-  const timer=setInterval(()=>{
-    seconds--;
-    document.getElementById("adMessage").textContent=
-      "Demo advertisement: "+seconds+" seconds remaining.";
-
-    if(seconds<=0){
-      clearInterval(timer);
-      const key=`${selectedDrama.id}-${currentEpisode}`;
-      unlocked.push(key);
-      saveData();
-      button.disabled=false;
-      button.textContent="Watch Ad to Unlock";
-      toast("Episode unlocked on this device");
-      playReelEpisode(currentEpisode);
-    }
-  },1000);
-}
-
-function dailyReward(){
-  const today=new Date().toDateString();
-  if(localStorage.getItem("dw_daily")===today){
-    toast("Daily reward already collected");
-    return;
-  }
-  coins+=10;
-  localStorage.setItem("dw_daily",today);
-  saveData();
-  render();
-  toast("10 demo coins collected");
-}
-
-/* TAP VIDEO TO PLAY OR PAUSE */
-video.addEventListener("click",()=>{
-  if(isSwiping)return;
-  if(video.paused){
-    video.play().catch(()=>toast("Unable to play video"));
-  }else{
-    video.pause();
-  }
+function searchItems(){
+let q=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".item").forEach(el=>{
+el.style.display=el.innerText.toLowerCase().includes(q)?"block":"none";
 });
-
-/* UPDATE VIDEO PROGRESS */
-video.addEventListener("timeupdate",()=>{
-  if(video.duration){
-    const percent=(video.currentTime/video.duration)*100;
-    document.getElementById("progressFill").style.width=percent+"%";
-  }
-});
-
-/* AUTOMATICALLY PLAY NEXT EPISODE */
-video.addEventListener("ended",()=>{
-  playReelEpisode(currentEpisode+1);
-});
-
-/* SWIPE UP = NEXT EPISODE, SWIPE DOWN = PREVIOUS */
-const player=document.getElementById("player");
-
-player.addEventListener("touchstart",e=>{
-  if(!document.getElementById("player").classList.contains("show"))return;
-  startX=e.changedTouches[0].clientX;
-  startY=e.changedTouches[0].clientY;
-  isSwiping=false;
-},{passive:true});
-
-player.addEventListener("touchend",e=>{
-  if(!selectedDrama)return;
-
-  const endX=e.changedTouches[0].clientX;
-  const endY=e.changedTouches[0].clientY;
-  const diffY=endY-startY;
-  const diffX=endX-startX;
-
-  if(Math.abs(diffY)>65 && Math.abs(diffY)>Math.abs(diffX)){
-    isSwiping=true;
-
-    if(diffY<0){
-      playReelEpisode(currentEpisode+1);
-    }else if(currentEpisode>1){
-      playReelEpisode(currentEpisode-1);
-    }else{
-      toast("This is the first episode");
-    }
-
-    setTimeout(()=>{isSwiping=false},350);
-  }
-},{passive:true});
-
-/* KEYBOARD SUPPORT */
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape" && player.classList.contains("show")){
-    closePlayer();
-  }
-});
-
-/* START APP */
-render();
-
-/* SERVICE WORKER */
-if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./sw.js").catch(()=>{});
-  });
 }
 </script>
-
 </body>
 </html>

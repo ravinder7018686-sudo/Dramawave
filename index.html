@@ -8,182 +8,367 @@
 <meta name="description" content="BhaktiSagar - Bhajans, Aarti, Mantras and devotional videos">
 <link rel="manifest" href="./manifest.json">
 <title>BhaktiSagar</title>
+
 <style>
 :root{
- --bg:#fffaf2;--card:#fff;--orange:#a94312;
- --gold:#e7ad45;--text:#38251b;--muted:#8a7568;
+ --bg:#fffaf2;
+ --card:#fff;
+ --orange:#a94312;
+ --gold:#e7ad45;
+ --text:#38251b;
+ --muted:#8a7568;
  --border:#f0dfcc;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{
- padding:20px 16px 23px;color:white;
- background:linear-gradient(140deg,#76280c,#d96c1e);
- border-radius:0 0 25px 25px
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
 }
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{
+ padding:20px 16px 23px;
+ color:white;
+ background:linear-gradient(140deg,#76280c,#d96c1e);
+ border-radius:0 0 25px 25px;
+}
+.top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:46px;height:46px;border-radius:50%;background:#fff1d5;color:var(--orange);display:grid;place-items:center;font-size:28px}
+.logo{
+ width:46px;height:46px;border-radius:50%;
+ background:#fff1d5;color:var(--orange);
+ display:grid;place-items:center;font-size:28px;
+}
 .brand h1{margin:0;font-size:22px}
 .brand small{opacity:.85}
 button{cursor:pointer;font-size:14px}
-.lang{padding:9px 13px;border:1px solid #ffffff80;border-radius:20px;color:white;background:#ffffff20}
+.lang{
+ padding:9px 13px;
+ border:1px solid #ffffff80;
+ border-radius:20px;
+ color:white;background:#ffffff20;
+}
 .hero{padding-top:22px}
 .hero h2{margin:0 0 7px;font-size:24px}
 .hero p{margin:0;line-height:1.5;opacity:.9;font-size:14px}
-.search{width:100%;padding:14px;margin-top:17px;border:0;border-radius:13px;font-size:15px}
+.search{
+ width:100%;padding:14px;margin-top:17px;
+ border:0;border-radius:13px;font-size:15px;
+}
 main{max-width:850px;margin:auto;padding:17px 15px 100px}
-.head{display:flex;align-items:center;justify-content:space-between;margin:22px 0 13px}
+.head{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ margin:22px 0 13px;
+}
 .head h2{font-size:19px;margin:0}
 .muted{font-size:12px;color:var(--muted)}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.category{background:white;border:1px solid var(--border);border-radius:14px;padding:13px 5px;font-weight:bold;color:var(--text)}
+.categories{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+}
+.category{
+ background:white;border:1px solid var(--border);
+ border-radius:14px;padding:13px 5px;
+ font-weight:bold;color:var(--text);
+}
 .category span{display:block;font-size:25px;margin-bottom:5px}
 .category span:last-child{font-size:14px}
-.category.active{border:2px solid var(--gold);background:#fff2dc}
-.card{background:white;border:1px solid var(--border);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 3px 12px #5d30000a}
+.category.active{
+ border:2px solid var(--gold);
+ background:#fff2dc;
+}
+.card{
+ background:white;border:1px solid var(--border);
+ border-radius:17px;padding:15px;margin-bottom:13px;
+ box-shadow:0 3px 12px #5d30000a;
+}
 .card h3{font-size:16px;margin:0 0 7px}
-.card p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
-.btn{border:0;border-radius:10px;padding:11px 13px;background:var(--orange);color:white;font-weight:bold}
+.card p{
+ font-size:13px;color:var(--muted);
+ margin:0 0 10px;line-height:1.5;
+}
+.btn{
+ border:0;border-radius:10px;
+ padding:11px 13px;
+ background:var(--orange);
+ color:white;font-weight:bold;
+}
 .light{background:#fff0dc;color:var(--orange)}
-.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-.video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#17110d}
-input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:14px;margin:7px 0 13px;background:white}
+.video{
+ width:100%;aspect-ratio:16/9;
+ border:0;border-radius:12px;background:#17110d;
+}
+input,select{
+ width:100%;padding:12px;
+ border:1px solid var(--border);
+ border-radius:10px;font-size:14px;
+ margin:7px 0 13px;background:white;
+}
 label{font-size:13px;font-weight:bold}
-.note{background:#fff3e1;color:#79512c;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;margin-top:12px}
-.empty{padding:24px 13px;text-align:center;border:1px dashed var(--border);border-radius:15px;background:white;color:var(--muted);font-size:14px;line-height:1.6}
+.note{
+ background:#fff3e1;color:#79512c;
+ padding:12px;border-radius:12px;
+ font-size:12px;line-height:1.6;margin-top:12px;
+}
+.empty{
+ padding:24px 13px;text-align:center;
+ border:1px dashed var(--border);
+ border-radius:15px;background:white;
+ color:var(--muted);font-size:14px;line-height:1.6;
+}
 .hidden{display:none!important}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:white;border-top:1px solid var(--border);padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
-nav button{background:none;border:0;color:var(--muted);font-size:12px;padding:4px}
+nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:5;
+ display:flex;justify-content:space-around;
+ background:white;border-top:1px solid var(--border);
+ padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+}
+nav button{
+ background:none;border:0;color:var(--muted);
+ font-size:12px;padding:4px;
+}
 nav strong{display:block;font-size:20px;margin-bottom:3px}
 nav button.active{color:var(--orange);font-weight:bold}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-@media(min-width:650px){.categories{grid-template-columns:repeat(6,1fr)}}
+a{color:var(--orange)}
+@media(min-width:650px){
+ .categories{grid-template-columns:repeat(6,1fr)}
+}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="top">
   <div class="brand">
    <div class="logo">🪷</div>
-   <div><h1>BhaktiSagar</h1><small>भक्ति का सागर</small></div>
+   <div>
+    <h1>BhaktiSagar</h1>
+    <small>भक्ति का सागर</small>
+   </div>
   </div>
   <button class="lang" id="langButton" onclick="toggleLanguage()">English</button>
  </div>
+
  <div class="hero">
   <h2 id="welcome">🙏 भक्ति में आपका स्वागत है</h2>
   <p id="subtitle">भजन, आरती, मंत्र और वीडियो — सब एक जगह।</p>
  </div>
- <input class="search" id="search" placeholder="🔍 भजन या वीडियो खोजें..." oninput="renderMedia()">
+
+ <input class="search" id="search"
+ placeholder="🔍 भजन या वीडियो खोजें..."
+ oninput="renderMedia()">
 </header>
 
 <main>
- <section id="homePage">
-  <div class="head"><h2 id="catHeading">भक्ति श्रेणियाँ</h2><span class="muted" id="catHint">अपनी पसंद चुनें</span></div>
-  <div class="categories">
-   <button class="category active" onclick="setCategory('all',this)"><span>🙏</span><span data-hi="सभी" data-en="All">सभी</span></button>
-   <button class="category" onclick="setCategory('bhajan',this)"><span>🎵</span><span data-hi="भजन" data-en="Bhajans">भजन</span></button>
-   <button class="category" onclick="setCategory('aarti',this)"><span>🪔</span><span data-hi="आरती" data-en="Aarti">आरती</span></button>
-   <button class="category" onclick="setCategory('mantra',this)"><span>📿</span><span data-hi="मंत्र" data-en="Mantras">मंत्र</span></button>
-   <button class="category" onclick="setCategory('chalisa',this)"><span>📖</span><span data-hi="चालीसा" data-en="Chalisa">चालीसा</span></button>
-   <button class="category" onclick="setCategory('video',this)"><span>▶️</span><span data-hi="वीडियो" data-en="Videos">वीडियो</span></button>
-  </div>
-  <div class="head"><h2 id="mediaHeading">🎧 भजन और वीडियो</h2><span class="muted" id="count"></span></div>
-  <div id="mediaList"></div>
-  <div class="note" id="homeNote">भजन और वीडियो जोड़ने के लिए Add दबाएँ।</div>
- </section>
 
- <section id="addPage" class="hidden">
-  <div class="head"><h2 id="addHeading">➕ नया वीडियो जोड़ें</h2></div>
-  <div class="card">
-   <label id="nameLabel">भजन / वीडियो का नाम</label>
-   <input id="mediaName" placeholder="जैसे: हनुमान चालीसा">
-   <label id="typeLabel">श्रेणी</label>
-   <select id="mediaType">
-    <option value="bhajan">भजन / Bhajan</option>
-    <option value="aarti">आरती / Aarti</option>
-    <option value="mantra">मंत्र / Mantra</option>
-    <option value="chalisa">चालीसा / Chalisa</option>
-   </select>
-   <label id="urlLabel">YouTube Video Link</label>
-   <input id="mediaUrl" type="url" placeholder="https://youtube.com/watch?v=...">
-   <button class="btn" style="width:100%" onclick="addMedia()" id="saveButton">सेव करें</button>
-   <div class="note" id="addNote">YouTube वीडियो का लिंक डालें। केवल वही recordings जोड़ें जिनके उपयोग की अनुमति है।</div>
-  </div>
- </section>
+<section id="homePage">
+ <div class="head">
+  <h2 id="catHeading">भक्ति श्रेणियाँ</h2>
+  <span class="muted" id="catHint">अपनी पसंद चुनें</span>
+ </div>
 
- <section id="aboutPage" class="hidden">
-  <div class="head"><h2 id="aboutHeading">🪷 BhaktiSagar के बारे में</h2></div>
-  <div class="card">
-   <h3>BhaktiSagar 🙏</h3>
-   <p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
-   <p>Version 5.0</p>
+ <div class="categories">
+  <button class="category active" data-cat="all" onclick="setCategory('all',this)">
+   <span>🙏</span><span data-hi="सभी" data-en="All">सभी</span>
+  </button>
+  <button class="category" data-cat="bhajan" onclick="setCategory('bhajan',this)">
+   <span>🎵</span><span data-hi="भजन" data-en="Bhajans">भजन</span>
+  </button>
+  <button class="category" data-cat="aarti" onclick="setCategory('aarti',this)">
+   <span>🪔</span><span data-hi="आरती" data-en="Aarti">आरती</span>
+  </button>
+  <button class="category" data-cat="mantra" onclick="setCategory('mantra',this)">
+   <span>📿</span><span data-hi="मंत्र" data-en="Mantras">मंत्र</span>
+  </button>
+  <button class="category" data-cat="chalisa" onclick="setCategory('chalisa',this)">
+   <span>📖</span><span data-hi="चालीसा" data-en="Chalisa">चालीसा</span>
+  </button>
+  <button class="category" data-cat="video" onclick="setCategory('video',this)">
+   <span>▶️</span><span data-hi="वीडियो" data-en="Videos">वीडियो</span>
+  </button>
+ </div>
+
+ <div class="head">
+  <h2 id="mediaHeading">🎧 भजन और वीडियो</h2>
+  <span class="muted" id="count"></span>
+ </div>
+
+ <div id="mediaList"></div>
+
+ <div class="note" id="homeNote">
+  भजन और वीडियो जोड़ने के लिए Add दबाएँ।
+ </div>
+</section>
+
+<section id="addPage" class="hidden">
+ <div class="head">
+  <h2 id="addHeading">➕ नया वीडियो जोड़ें</h2>
+ </div>
+
+ <div class="card">
+  <label id="nameLabel">भजन / वीडियो का नाम</label>
+  <input id="mediaName" placeholder="जैसे: हनुमान चालीसा">
+
+  <label id="typeLabel">श्रेणी</label>
+  <select id="mediaType">
+   <option value="bhajan">भजन / Bhajan</option>
+   <option value="aarti">आरती / Aarti</option>
+   <option value="mantra">मंत्र / Mantra</option>
+   <option value="chalisa">चालीसा / Chalisa</option>
+  </select>
+
+  <label id="urlLabel">YouTube Video Link</label>
+  <input id="mediaUrl" type="url"
+   placeholder="https://youtube.com/watch?v=...">
+
+  <button class="btn" style="width:100%"
+   onclick="addMedia()" id="saveButton">सेव करें</button>
+
+  <div class="note" id="addNote">
+   YouTube वीडियो का लिंक डालें। केवल अनुमति प्राप्त recordings का उपयोग करें।
   </div>
-  <div class="note" id="storageInfo">आपके जोड़े गए YouTube वीडियो इस browser में सेव होते हैं।</div>
- </section>
- <footer>🪷 BhaktiSagar • भक्ति का सागर 🪷</footer>
+ </div>
+</section>
+
+<section id="aboutPage" class="hidden">
+ <div class="head">
+  <h2 id="aboutHeading">🪷 BhaktiSagar के बारे में</h2>
+ </div>
+
+ <div class="card">
+  <h3>BhaktiSagar 🙏</h3>
+  <p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
+  <p><strong>Version 5.1</strong></p>
+
+  <hr style="border:0;border-top:1px solid #f0dfcc;margin:16px 0">
+
+  <p>
+   <a href="./privacy.html" target="_blank" rel="noopener">
+    🔒 <span id="privacyText">Privacy Policy</span>
+   </a>
+  </p>
+
+  <p>
+   <a href="mailto:liferkoffical@gmail.com">
+    ✉ <span id="contactText">Contact Us</span>
+   </a>
+  </p>
+ </div>
+
+ <div class="note" id="storageInfo">
+  आपके जोड़े गए YouTube वीडियो इस browser में सेव होते हैं।
+ </div>
+</section>
+
+<footer>🪷 BhaktiSagar • भक्ति का सागर 🪷</footer>
 </main>
 
 <nav>
- <button class="active" id="homeNav" onclick="showPage('home')"><strong>🏠</strong><span data-hi="होम" data-en="Home">होम</span></button>
- <button id="addNav" onclick="showPage('add')"><strong>➕</strong><span data-hi="जोड़ें" data-en="Add">जोड़ें</span></button>
- <button id="aboutNav" onclick="showPage('about')"><strong>🪷</strong><span data-hi="जानकारी" data-en="About">जानकारी</span></button>
+ <button class="active" id="homeNav" onclick="showPage('home')">
+  <strong>🏠</strong><span data-hi="होम" data-en="Home">होम</span>
+ </button>
+ <button id="addNav" onclick="showPage('add')">
+  <strong>➕</strong><span data-hi="जोड़ें" data-en="Add">जोड़ें</span>
+ </button>
+ <button id="aboutNav" onclick="showPage('about')">
+  <strong>🪷</strong><span data-hi="जानकारी" data-en="About">जानकारी</span>
+ </button>
 </nav>
 
 <script>
-let language="hi",category="all",media=[];
+let language="hi";
+let category="all";
+let media=[];
 
 const words={
 hi:{
 welcome:"🙏 भक्ति में आपका स्वागत है",
 subtitle:"भजन, आरती, मंत्र और वीडियो — सब एक जगह।",
-cats:"भक्ति श्रेणियाँ",hint:"अपनी पसंद चुनें",
+cats:"भक्ति श्रेणियाँ",
+hint:"अपनी पसंद चुनें",
 heading:"🎧 भजन और वीडियो",
 search:"🔍 भजन या वीडियो खोजें...",
 add:"➕ नया वीडियो जोड़ें",
-name:"भजन / वीडियो का नाम",type:"श्रेणी",
-url:"YouTube Video Link",save:"सेव करें",
+name:"भजन / वीडियो का नाम",
+type:"श्रेणी",
+url:"YouTube Video Link",
+save:"सेव करें",
 homeNote:"भजन और वीडियो जोड़ने के लिए Add दबाएँ।",
 addNote:"YouTube वीडियो का लिंक डालें। केवल अनुमति प्राप्त recordings का उपयोग करें।",
 about:"🪷 BhaktiSagar के बारे में",
 aboutText:"भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।",
 empty:"अभी कोई भजन या वीडियो नहीं है। नीचे Add दबाकर YouTube लिंक जोड़ें।",
 bad:"कृपया सही YouTube लिंक और नाम डालें।",
-saved:"वीडियो सेव हो गया!",remove:"🗑 हटाएँ",
+saved:"वीडियो सेव हो गया!",
+remove:"🗑 हटाएँ",
+privacy:"Privacy Policy",
+contact:"Contact Us",
+storage:"आपके जोड़े गए YouTube वीडियो इस browser में सेव होते हैं।",
 english:"English"
 },
 en:{
 welcome:"🙏 Welcome to BhaktiSagar",
 subtitle:"Bhajans, Aarti, Mantras and Videos — all in one place.",
-cats:"Devotional Categories",hint:"Choose a category",
+cats:"Devotional Categories",
+hint:"Choose a category",
 heading:"🎧 Bhajans and Videos",
 search:"🔍 Search bhajans or videos...",
 add:"➕ Add New Video",
-name:"Bhajan / Video Name",type:"Category",
-url:"YouTube Video Link",save:"Save",
+name:"Bhajan / Video Name",
+type:"Category",
+url:"YouTube Video Link",
+save:"Save",
 homeNote:"Tap Add to add devotional videos.",
 addNote:"Paste a YouTube video link. Only use authorized recordings.",
 about:"🪷 About BhaktiSagar",
 aboutText:"A place for devotion, peace and spiritual music.",
 empty:"No videos yet. Tap Add to paste a YouTube link.",
 bad:"Please enter a valid YouTube link and name.",
-saved:"Video saved!",remove:"🗑 Remove",
+saved:"Video saved!",
+remove:"🗑 Remove",
+privacy:"Privacy Policy",
+contact:"Contact Us",
+storage:"Your added YouTube videos are saved in this browser.",
 english:"हिन्दी"
 }
 };
 
-function tr(k){return words[language][k]||k}
+function tr(key){
+ return words[language][key]||key;
+}
 
 function getYouTubeId(value){
  try{
   const u=new URL(value);
-  if(u.hostname==="youtu.be")
+  const host=u.hostname.toLowerCase();
+
+  if(host==="youtu.be"){
    return u.pathname.split("/").filter(Boolean)[0]||null;
-  if(u.hostname==="youtube.com"||u.hostname.endsWith(".youtube.com")){
+  }
+
+  if(host==="youtube.com"||
+     host==="www.youtube.com"||
+     host==="m.youtube.com"||
+     host==="youtube-nocookie.com"||
+     host==="www.youtube-nocookie.com"){
+
    if(u.searchParams.get("v"))return u.searchParams.get("v");
-   const p=u.pathname.split("/").filter(Boolean);
-   const i=p.findIndex(x=>["embed","shorts","live"].includes(x));
-   if(i>=0)return p[i+1]||null;
+
+   const parts=u.pathname.split("/").filter(Boolean);
+   const i=parts.findIndex(x=>
+    ["embed","shorts","live"].includes(x)
+   );
+
+   if(i>=0)return parts[i+1]||null;
   }
  }catch(e){}
  return null;
@@ -199,26 +384,43 @@ function saveList(){
 
 function loadList(){
  try{
-  media=JSON.parse(localStorage.getItem("bhaktisagar_items")||"[]");
-  if(!Array.isArray(media))media=[];
-  // Remove any old MP3 entries from the app list.
-  media=media.filter(x=>x&&x.kind==="video"&&getYouTubeId(x.url));
+  const saved=JSON.parse(
+   localStorage.getItem("bhaktisagar_items")||"[]"
+  );
+
+  media=Array.isArray(saved)?saved:[];
+
+  // Keep only valid YouTube videos; remove all old MP3 entries.
+  media=media.filter(item=>
+   item &&
+   item.kind==="video" &&
+   typeof item.name==="string" &&
+   getYouTubeId(item.url)
+  );
+
   saveList();
- }catch(e){media=[]}
+ }catch(e){
+  media=[];
+ }
 }
 
 function showPage(page){
- ["home","add","about"].forEach(p=>
-  document.getElementById(p+"Page").classList.toggle("hidden",p!==page)
- );
- ["home","add","about"].forEach(p=>
-  document.getElementById(p+"Nav").classList.toggle("active",p===page)
- );
+ ["home","add","about"].forEach(p=>{
+  document.getElementById(p+"Page")
+   .classList.toggle("hidden",p!==page);
+
+  document.getElementById(p+"Nav")
+   .classList.toggle("active",p===page);
+ });
 }
 
 function setCategory(c,button){
  category=c;
- document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+
+ document.querySelectorAll(".category").forEach(x=>
+  x.classList.remove("active")
+ );
+
  button.classList.add("active");
  renderMedia();
 }
@@ -227,6 +429,7 @@ function addMedia(){
  const name=document.getElementById("mediaName").value.trim();
  const type=document.getElementById("mediaType").value;
  const url=document.getElementById("mediaUrl").value.trim();
+
  const videoId=getYouTubeId(url);
 
  if(!name||!videoId){
@@ -243,8 +446,10 @@ function addMedia(){
  });
 
  saveList();
+
  document.getElementById("mediaName").value="";
  document.getElementById("mediaUrl").value="";
+
  category="all";
 
  document.querySelectorAll(".category").forEach((x,i)=>
@@ -266,6 +471,7 @@ function makeButton(text,className,callback){
 
 function deleteTrack(item){
  if(!confirm(tr("remove")+"?"))return;
+
  media=media.filter(x=>x.id!==item.id);
  saveList();
  renderMedia();
@@ -276,9 +482,11 @@ function renderMedia(){
  const query=document.getElementById("search").value.toLowerCase().trim();
 
  const filtered=media.filter(item=>{
-  const match=category==="all"||
-   (category==="video")||
+  const match=
+   category==="all"||
+   category==="video"||
    item.type===category;
+
   return match&&item.name.toLowerCase().includes(query);
  });
 
@@ -306,14 +514,20 @@ function renderMedia(){
 
   const frame=document.createElement("iframe");
   frame.className="video";
-  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId);
+  frame.src=
+   "https://www.youtube-nocookie.com/embed/"+
+   encodeURIComponent(videoId);
+
   frame.title=item.name;
   frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
   frame.allowFullscreen=true;
   frame.loading="lazy";
   card.appendChild(frame);
 
-  card.appendChild(makeButton(tr("remove"),"light",()=>deleteTrack(item)));
+  card.appendChild(
+   makeButton(tr("remove"),"light",()=>deleteTrack(item))
+  );
+
   list.appendChild(card);
  }
 }
@@ -336,7 +550,10 @@ function toggleLanguage(){
   homeNote:"homeNote",
   addNote:"addNote",
   aboutHeading:"about",
-  aboutText:"aboutText"
+  aboutText:"aboutText",
+  privacyText:"privacy",
+  contactText:"contact",
+  storageInfo:"storage"
  };
 
  for(const [id,key] of Object.entries(ids)){
@@ -344,7 +561,8 @@ function toggleLanguage(){
  }
 
  document.getElementById("search").placeholder=tr("search");
- document.getElementById("mediaUrl").placeholder="https://youtube.com/watch?v=...";
+ document.getElementById("mediaUrl").placeholder=
+  "https://youtube.com/watch?v=...";
  document.getElementById("langButton").textContent=tr("english");
 
  document.querySelectorAll("[data-hi]").forEach(el=>{

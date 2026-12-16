@@ -1,42 +1,25 @@
 
 {
-  "id": "./",
-  "name": "DramaWave - Short Dramas",
-  "short_name": "DramaWave",
-  "description": "Discover and watch amazing short dramas on DramaWave.",
-  "start_url": "./",
+  "name": "BhaktiSagar",
+  "short_name": "BhaktiSagar",
+  "description": "Bhakti, Aarti, Bhajan, Mantra and Chalisa",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
   "orientation": "portrait",
-  "background_color": "#09090d",
-  "theme_color": "#e50914",
-  "categories": [
-    "entertainment",
-    "video",
-    "lifestyle"
-  ],
+  "background_color": "#fffaf2",
+  "theme_color": "#a94312",
+  "lang": "hi",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
-      "src": "./icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "type": "image/png"
     }
   ]
 }

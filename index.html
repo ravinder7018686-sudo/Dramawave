@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#a94312">
-<meta name="description" content="BhaktiSagar - Online and offline bhajans, aarti and devotional videos">
+<meta name="description" content="BhaktiSagar - Bhajans, Aarti, Mantras and devotional videos">
 <link rel="manifest" href="./manifest.json">
 <title>BhaktiSagar</title>
 <style>
@@ -39,6 +39,7 @@ main{max-width:850px;margin:auto;padding:17px 15px 100px}
 .categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .category{background:white;border:1px solid var(--border);border-radius:14px;padding:13px 5px;font-weight:bold;color:var(--text)}
 .category span{display:block;font-size:25px;margin-bottom:5px}
+.category span:last-child{font-size:14px}
 .category.active{border:2px solid var(--gold);background:#fff2dc}
 .card{background:white;border:1px solid var(--border);border-radius:17px;padding:15px;margin-bottom:13px;box-shadow:0 3px 12px #5d30000a}
 .card h3{font-size:16px;margin:0 0 7px}
@@ -46,14 +47,12 @@ main{max-width:850px;margin:auto;padding:17px 15px 100px}
 .btn{border:0;border-radius:10px;padding:11px 13px;background:var(--orange);color:white;font-weight:bold}
 .light{background:#fff0dc;color:var(--orange)}
 .controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-audio{width:100%;margin:8px 0}
 .video{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#17110d}
 input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:14px;margin:7px 0 13px;background:white}
 label{font-size:13px;font-weight:bold}
 .note{background:#fff3e1;color:#79512c;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;margin-top:12px}
 .empty{padding:24px 13px;text-align:center;border:1px dashed var(--border);border-radius:15px;background:white;color:var(--muted);font-size:14px;line-height:1.6}
 .hidden{display:none!important}
-.status{font-size:12px;color:var(--muted);margin-top:8px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:space-around;background:white;border-top:1px solid var(--border);padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
 nav button{background:none;border:0;color:var(--muted);font-size:12px;padding:4px}
 nav strong{display:block;font-size:20px;margin-bottom:3px}
@@ -82,20 +81,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
  <section id="homePage">
   <div class="head"><h2 id="catHeading">भक्ति श्रेणियाँ</h2><span class="muted" id="catHint">अपनी पसंद चुनें</span></div>
   <div class="categories">
-   <button class="category active" data-cat="all" onclick="setCategory('all',this)"><span>🙏</span><span data-hi="सभी" data-en="All">सभी</span></button>
-   <button class="category" data-cat="bhajan" onclick="setCategory('bhajan',this)"><span>🎵</span><span data-hi="भजन" data-en="Bhajans">भजन</span></button>
-   <button class="category" data-cat="aarti" onclick="setCategory('aarti',this)"><span>🪔</span><span data-hi="आरती" data-en="Aarti">आरती</span></button>
-   <button class="category" data-cat="mantra" onclick="setCategory('mantra',this)"><span>📿</span><span data-hi="मंत्र" data-en="Mantras">मंत्र</span></button>
-   <button class="category" data-cat="chalisa" onclick="setCategory('chalisa',this)"><span>📖</span><span data-hi="चालीसा" data-en="Chalisa">चालीसा</span></button>
-   <button class="category" data-cat="video" onclick="setCategory('video',this)"><span>▶️</span><span data-hi="वीडियो" data-en="Videos">वीडियो</span></button>
+   <button class="category active" onclick="setCategory('all',this)"><span>🙏</span><span data-hi="सभी" data-en="All">सभी</span></button>
+   <button class="category" onclick="setCategory('bhajan',this)"><span>🎵</span><span data-hi="भजन" data-en="Bhajans">भजन</span></button>
+   <button class="category" onclick="setCategory('aarti',this)"><span>🪔</span><span data-hi="आरती" data-en="Aarti">आरती</span></button>
+   <button class="category" onclick="setCategory('mantra',this)"><span>📿</span><span data-hi="मंत्र" data-en="Mantras">मंत्र</span></button>
+   <button class="category" onclick="setCategory('chalisa',this)"><span>📖</span><span data-hi="चालीसा" data-en="Chalisa">चालीसा</span></button>
+   <button class="category" onclick="setCategory('video',this)"><span>▶️</span><span data-hi="वीडियो" data-en="Videos">वीडियो</span></button>
   </div>
   <div class="head"><h2 id="mediaHeading">🎧 भजन और वीडियो</h2><span class="muted" id="count"></span></div>
   <div id="mediaList"></div>
-  <div class="note" id="homeNote">भजन जोड़ने के लिए Add दबाएँ। MP3 को Download करके offline भी सुन सकते हैं।</div>
+  <div class="note" id="homeNote">भजन और वीडियो जोड़ने के लिए Add दबाएँ।</div>
  </section>
 
  <section id="addPage" class="hidden">
-  <div class="head"><h2 id="addHeading">➕ नया कंटेंट जोड़ें</h2></div>
+  <div class="head"><h2 id="addHeading">➕ नया वीडियो जोड़ें</h2></div>
   <div class="card">
    <label id="nameLabel">भजन / वीडियो का नाम</label>
    <input id="mediaName" placeholder="जैसे: हनुमान चालीसा">
@@ -106,22 +105,21 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
     <option value="mantra">मंत्र / Mantra</option>
     <option value="chalisa">चालीसा / Chalisa</option>
    </select>
-   <label id="kindLabel">Media प्रकार</label>
-   <select id="mediaKind" onchange="updateHint()">
-    <option value="audio">🎵 Audio MP3</option>
-    <option value="video">▶️ YouTube Video</option>
-   </select>
-   <label id="urlLabel">Direct MP3 / YouTube Link</label>
-   <input id="mediaUrl" placeholder="Direct MP3 URL ending in .mp3">
+   <label id="urlLabel">YouTube Video Link</label>
+   <input id="mediaUrl" type="url" placeholder="https://youtube.com/watch?v=...">
    <button class="btn" style="width:100%" onclick="addMedia()" id="saveButton">सेव करें</button>
-   <div class="note" id="addNote">Audio के लिए direct MP3 link और Video के लिए YouTube link डालें। केवल उन्हीं recordings का उपयोग करें जिन्हें ऐप में इस्तेमाल करने की अनुमति है।</div>
+   <div class="note" id="addNote">YouTube वीडियो का लिंक डालें। केवल वही recordings जोड़ें जिनके उपयोग की अनुमति है।</div>
   </div>
  </section>
 
  <section id="aboutPage" class="hidden">
   <div class="head"><h2 id="aboutHeading">🪷 BhaktiSagar के बारे में</h2></div>
-  <div class="card"><h3>BhaktiSagar 🙏</h3><p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p><p>Version 4.0</p></div>
-  <div class="note" id="storageInfo">डाउनलोड किए गए MP3 इस browser के storage में सेव होते हैं।</div>
+  <div class="card">
+   <h3>BhaktiSagar 🙏</h3>
+   <p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
+   <p>Version 5.0</p>
+  </div>
+  <div class="note" id="storageInfo">आपके जोड़े गए YouTube वीडियो इस browser में सेव होते हैं।</div>
  </section>
  <footer>🪷 BhaktiSagar • भक्ति का सागर 🪷</footer>
 </main>
@@ -133,74 +131,55 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 </nav>
 
 <script>
-const DB_NAME="BhaktiSagarAudioDB";
-const STORE="tracks";
-let db=null,language="hi",category="all",media=[];
-let currentAudioIndex=-1,activeObjectUrl=null;
+let language="hi",category="all",media=[];
 
 const words={
 hi:{
-welcome:"🙏 भक्ति में आपका स्वागत है",subtitle:"भजन, आरती, मंत्र और वीडियो — सब एक जगह।",
-cats:"भक्ति श्रेणियाँ",hint:"अपनी पसंद चुनें",heading:"🎧 भजन और वीडियो",
-search:"🔍 भजन या वीडियो खोजें...",add:"➕ नया कंटेंट जोड़ें",
-name:"भजन / वीडियो का नाम",type:"श्रेणी",kind:"Media प्रकार",url:"Direct MP3 / YouTube Link",
-save:"सेव करें",homeNote:"भजन जोड़ने के लिए Add दबाएँ। MP3 को Download करके offline भी सुन सकते हैं।",
-addNote:"Audio के लिए direct MP3 link और Video के लिए YouTube link डालें। केवल अनुमति प्राप्त recordings का उपयोग करें।",
-about:"🪷 BhaktiSagar के बारे में",aboutText:"भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।",
-empty:"अभी कोई भजन या वीडियो नहीं है। नीचे Add दबाकर अपना लिंक जोड़ें।",
-bad:"कृपया सही HTTPS MP3 या YouTube लिंक डालें।",saved:"कंटेंट सेव हो गया!",
-download:"⬇ Download",downloaded:"✓ Downloaded",remove:"🗑 हटाएँ",
-previous:"⏮ पिछला",next:"अगला ⏭",offline:"Offline उपलब्ध",online:"Online Audio",
-noDB:"इस browser में offline storage उपलब्ध नहीं है।",downloadError:"Download नहीं हो पाया। MP3 server को CORS access देना होगा।",
-playing:"अब चल रहा है",emptyList:"Playlist में Audio नहीं है।",
+welcome:"🙏 भक्ति में आपका स्वागत है",
+subtitle:"भजन, आरती, मंत्र और वीडियो — सब एक जगह।",
+cats:"भक्ति श्रेणियाँ",hint:"अपनी पसंद चुनें",
+heading:"🎧 भजन और वीडियो",
+search:"🔍 भजन या वीडियो खोजें...",
+add:"➕ नया वीडियो जोड़ें",
+name:"भजन / वीडियो का नाम",type:"श्रेणी",
+url:"YouTube Video Link",save:"सेव करें",
+homeNote:"भजन और वीडियो जोड़ने के लिए Add दबाएँ।",
+addNote:"YouTube वीडियो का लिंक डालें। केवल अनुमति प्राप्त recordings का उपयोग करें।",
+about:"🪷 BhaktiSagar के बारे में",
+aboutText:"भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।",
+empty:"अभी कोई भजन या वीडियो नहीं है। नीचे Add दबाकर YouTube लिंक जोड़ें।",
+bad:"कृपया सही YouTube लिंक और नाम डालें।",
+saved:"वीडियो सेव हो गया!",remove:"🗑 हटाएँ",
 english:"English"
 },
 en:{
-welcome:"🙏 Welcome to BhaktiSagar",subtitle:"Bhajans, Aarti, Mantras and Videos — all in one place.",
-cats:"Devotional Categories",hint:"Choose a category",heading:"🎧 Bhajans and Videos",
-search:"🔍 Search bhajans or videos...",add:"➕ Add New Content",
-name:"Bhajan / Video Name",type:"Category",kind:"Media Type",url:"Direct MP3 / YouTube Link",
-save:"Save",homeNote:"Tap Add to add bhajans. Download MP3 tracks to listen offline.",
-addNote:"Use a direct MP3 link for audio and a YouTube link for video. Only use authorized recordings.",
-about:"🪷 About BhaktiSagar",aboutText:"A place for devotion, peace and spiritual music.",
-empty:"No bhajans or videos yet. Tap Add to paste a link.",
-bad:"Please enter a valid HTTPS MP3 or YouTube link.",saved:"Content saved!",
-download:"⬇ Download",downloaded:"✓ Downloaded",remove:"🗑 Remove",
-previous:"⏮ Previous",next:"Next ⏭",offline:"Available offline",online:"Online Audio",
-noDB:"Offline storage is unavailable in this browser.",downloadError:"Download failed. The MP3 server must allow CORS access.",
-playing:"Now playing",emptyList:"No audio in playlist.",english:"हिन्दी"
+welcome:"🙏 Welcome to BhaktiSagar",
+subtitle:"Bhajans, Aarti, Mantras and Videos — all in one place.",
+cats:"Devotional Categories",hint:"Choose a category",
+heading:"🎧 Bhajans and Videos",
+search:"🔍 Search bhajans or videos...",
+add:"➕ Add New Video",
+name:"Bhajan / Video Name",type:"Category",
+url:"YouTube Video Link",save:"Save",
+homeNote:"Tap Add to add devotional videos.",
+addNote:"Paste a YouTube video link. Only use authorized recordings.",
+about:"🪷 About BhaktiSagar",
+aboutText:"A place for devotion, peace and spiritual music.",
+empty:"No videos yet. Tap Add to paste a YouTube link.",
+bad:"Please enter a valid YouTube link and name.",
+saved:"Video saved!",remove:"🗑 Remove",
+english:"हिन्दी"
 }
 };
+
 function tr(k){return words[language][k]||k}
 
-function openDB(){
- return new Promise((resolve,reject)=>{
-  if(!("indexedDB" in window)){reject(new Error("IndexedDB unavailable"));return}
-  const request=indexedDB.open(DB_NAME,1);
-  request.onupgradeneeded=()=>{
-   const d=request.result;
-   if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"id"});
-  };
-  request.onsuccess=()=>{db=request.result;resolve(db)};
-  request.onerror=()=>reject(request.error);
- });
-}
-function dbAction(mode,action,value){
- return new Promise((resolve,reject)=>{
-  if(!db){reject(new Error("Database not ready"));return}
-  const tx=db.transaction(STORE,mode);
-  const store=tx.objectStore(STORE);
-  const req=action==="get"?store.get(value):
-            action==="delete"?store.delete(value):store.put(value);
-  req.onsuccess=()=>resolve(req.result);
-  req.onerror=()=>reject(req.error);
- });
-}
 function getYouTubeId(value){
  try{
   const u=new URL(value);
-  if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;
-  if(u.hostname.endsWith("youtube.com")){
+  if(u.hostname==="youtu.be")
+   return u.pathname.split("/").filter(Boolean)[0]||null;
+  if(u.hostname==="youtube.com"||u.hostname.endsWith(".youtube.com")){
    if(u.searchParams.get("v"))return u.searchParams.get("v");
    const p=u.pathname.split("/").filter(Boolean);
    const i=p.findIndex(x=>["embed","shorts","live"].includes(x));
@@ -209,176 +188,179 @@ function getYouTubeId(value){
  }catch(e){}
  return null;
 }
-function validUrl(value){
- try{const u=new URL(value);return u.protocol==="https:"}catch(e){return false}
-}
+
 function saveList(){
- try{localStorage.setItem("bhaktisagar_items",JSON.stringify(media))}
- catch(e){alert("Browser storage is full.")}
+ try{
+  localStorage.setItem("bhaktisagar_items",JSON.stringify(media));
+ }catch(e){
+  alert("Browser storage is full.");
+ }
 }
+
 function loadList(){
- try{media=JSON.parse(localStorage.getItem("bhaktisagar_items")||"[]");if(!Array.isArray(media))media=[]}
- catch(e){media=[]}
+ try{
+  media=JSON.parse(localStorage.getItem("bhaktisagar_items")||"[]");
+  if(!Array.isArray(media))media=[];
+  // Remove any old MP3 entries from the app list.
+  media=media.filter(x=>x&&x.kind==="video"&&getYouTubeId(x.url));
+  saveList();
+ }catch(e){media=[]}
 }
+
 function showPage(page){
- ["home","add","about"].forEach(p=>document.getElementById(p+"Page").classList.toggle("hidden",p!==page));
- ["home","add","about"].forEach(p=>document.getElementById(p+"Nav").classList.toggle("active",p===page));
+ ["home","add","about"].forEach(p=>
+  document.getElementById(p+"Page").classList.toggle("hidden",p!==page)
+ );
+ ["home","add","about"].forEach(p=>
+  document.getElementById(p+"Nav").classList.toggle("active",p===page)
+ );
 }
+
 function setCategory(c,button){
  category=c;
  document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
- button.classList.add("active");renderMedia();
+ button.classList.add("active");
+ renderMedia();
 }
-function updateHint(){
- const kind=document.getElementById("mediaKind").value;
- document.getElementById("mediaUrl").placeholder=kind==="audio"?"https://site.com/authorized-bhajan.mp3":"https://youtube.com/watch?v=...";
-}
+
 function addMedia(){
  const name=document.getElementById("mediaName").value.trim();
  const type=document.getElementById("mediaType").value;
- const kind=document.getElementById("mediaKind").value;
  const url=document.getElementById("mediaUrl").value.trim();
- if(!name||!validUrl(url)){alert(tr("bad"));return}
- if(kind==="video"&&!getYouTubeId(url)){alert(tr("bad"));return}
- if(kind==="audio"&&!/\.mp3(?:$|[?#])/i.test(url)){alert("Direct MP3 link ending in .mp3 required.");return}
- media.unshift({id:String(Date.now()),name,type,kind,url});
+ const videoId=getYouTubeId(url);
+
+ if(!name||!videoId){
+  alert(tr("bad"));
+  return;
+ }
+
+ media.unshift({
+  id:String(Date.now()),
+  name:name,
+  type:type,
+  kind:"video",
+  url:url
+ });
+
  saveList();
  document.getElementById("mediaName").value="";
  document.getElementById("mediaUrl").value="";
  category="all";
- document.querySelectorAll(".category").forEach((x,i)=>x.classList.toggle("active",i===0));
- renderMedia();showPage("home");alert(tr("saved"));
+
+ document.querySelectorAll(".category").forEach((x,i)=>
+  x.classList.toggle("active",i===0)
+ );
+
+ renderMedia();
+ showPage("home");
+ alert(tr("saved"));
 }
-async function isDownloaded(id){
- try{return !!(await dbAction("readonly","get",id))}catch(e){return false}
-}
-async function downloadTrack(item,button){
- const old=button.textContent;
- button.disabled=true;button.textContent="Downloading…";
- try{
-  if(!db)await openDB();
-  const existing=await dbAction("readonly","get",item.id);
-  if(existing){button.textContent=tr("downloaded");button.disabled=false;return}
-  const response=await fetch(item.url,{mode:"cors"});
-  if(!response.ok)throw new Error("HTTP "+response.status);
-  const blob=await response.blob();
-  if(!blob.size)throw new Error("Empty audio");
-  await dbAction("readwrite","put",{id:item.id,blob,name:item.name,type:blob.type||"audio/mpeg"});
-  button.textContent=tr("downloaded");
-  button.disabled=false;
-  const status=document.getElementById("status-"+item.id);
-  if(status)status.textContent=tr("offline");
- }catch(e){
-  button.textContent=old;button.disabled=false;
-  alert(tr("downloadError")+" ("+e.message+")");
- }
-}
-async function playTrack(item){
- const player=document.getElementById("mainAudioPlayer");
- if(!player)return;
- try{
-  const saved= db ? await dbAction("readonly","get",item.id):null;
-  let src=item.url;
-  if(saved){
-   if(activeObjectUrl)URL.revokeObjectURL(activeObjectUrl);
-   activeObjectUrl=URL.createObjectURL(saved.blob);
-   src=activeObjectUrl;
-  }
-  player.src=src;
-  player.load();
-  await player.play();
-  document.getElementById("nowPlaying").textContent="🎵 "+tr("playing")+": "+item.name+(saved?" • Offline":" • Online");
-  const tracks=media.filter(x=>x.kind==="audio");
-  currentAudioIndex=tracks.findIndex(x=>x.id===item.id);
- }catch(e){alert("Audio नहीं चल पाया। MP3 link जाँचें और Play दोबारा दबाएँ।")}
-}
-async function moveTrack(direction){
- const tracks=media.filter(x=>x.kind==="audio");
- if(!tracks.length){alert(tr("emptyList"));return}
- currentAudioIndex=(currentAudioIndex+direction+tracks.length)%tracks.length;
- await playTrack(tracks[currentAudioIndex]);
-}
-async function deleteTrack(item){
- if(!confirm(tr("remove")+"?"))return;
- try{if(db)await dbAction("readwrite","delete",item.id)}catch(e){}
- media=media.filter(x=>x.id!==item.id);
- saveList();renderMedia();
-}
+
 function makeButton(text,className,callback){
  const b=document.createElement("button");
  b.className="btn "+(className||"");
- b.textContent=text;b.onclick=callback;return b;
+ b.textContent=text;
+ b.onclick=callback;
+ return b;
 }
-async function renderMedia(){
+
+function deleteTrack(item){
+ if(!confirm(tr("remove")+"?"))return;
+ media=media.filter(x=>x.id!==item.id);
+ saveList();
+ renderMedia();
+}
+
+function renderMedia(){
  const list=document.getElementById("mediaList");
  const query=document.getElementById("search").value.toLowerCase().trim();
+
  const filtered=media.filter(item=>{
-  const isVideo=item.kind==="video";
-  const match=category==="all"||(category==="video"&&isVideo)||(category!=="video"&&item.type===category&&!isVideo);
+  const match=category==="all"||
+   (category==="video")||
+   item.type===category;
   return match&&item.name.toLowerCase().includes(query);
  });
+
  document.getElementById("count").textContent=filtered.length;
  list.replaceChildren();
+
  if(!filtered.length){
-  const empty=document.createElement("div");empty.className="empty";empty.textContent=tr("empty");list.appendChild(empty);return;
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent=tr("empty");
+  list.appendChild(empty);
+  return;
  }
- const audioItems=filtered.filter(x=>x.kind==="audio");
- if(audioItems.length){
-  const card=document.createElement("div");card.className="card";
-  const title=document.createElement("h3");title.textContent="🎵 "+tr("online")+" / Offline Playlist";card.appendChild(title);
-  const now=document.createElement("p");now.id="nowPlaying";now.textContent="BhaktiSagar Music Player";card.appendChild(now);
-  const player=document.createElement("audio");player.id="mainAudioPlayer";player.controls=true;player.preload="metadata";player.onended=()=>moveTrack(1);card.appendChild(player);
-  const controls=document.createElement("div");controls.className="controls";
-  controls.appendChild(makeButton(tr("previous"),"light",()=>moveTrack(-1)));
-  controls.appendChild(makeButton(tr("next"),"",()=>moveTrack(1)));
-  card.appendChild(controls);
-  for(const item of audioItems){
-   const row=document.createElement("div");row.className="controls";
-   const play=makeButton("▶ "+item.name,"light",()=>playTrack(item));row.appendChild(play);
-   const dl=makeButton(tr("download"),"",()=>downloadTrack(item,dl));row.appendChild(dl);
-   const remove=makeButton(tr("remove"),"light",()=>deleteTrack(item));row.appendChild(remove);
-   const status=document.createElement("div");status.className="status";status.id="status-"+item.id;status.textContent="Checking download…";
-   row.appendChild(status);card.appendChild(row);
-   isDownloaded(item.id).then(saved=>{
-    if(saved){dl.textContent=tr("downloaded");status.textContent=tr("offline")}
-    else status.textContent=tr("online");
-   });
-  }
-  list.appendChild(card);
- }
- for(const item of filtered.filter(x=>x.kind==="video")){
-  const card=document.createElement("div");card.className="card";
-  const title=document.createElement("h3");title.textContent=item.name;card.appendChild(title);
+
+ for(const item of filtered){
+  const videoId=getYouTubeId(item.url);
+  if(!videoId)continue;
+
+  const card=document.createElement("div");
+  card.className="card";
+
+  const title=document.createElement("h3");
+  title.textContent=item.name;
+  card.appendChild(title);
+
   const frame=document.createElement("iframe");
   frame.className="video";
-  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(getYouTubeId(item.url));
+  frame.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(videoId);
   frame.title=item.name;
   frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  frame.allowFullscreen=true;frame.loading="lazy";card.appendChild(frame);
+  frame.allowFullscreen=true;
+  frame.loading="lazy";
+  card.appendChild(frame);
+
   card.appendChild(makeButton(tr("remove"),"light",()=>deleteTrack(item)));
   list.appendChild(card);
  }
 }
+
 function toggleLanguage(){
  language=language==="hi"?"en":"hi";
  document.documentElement.lang=language;
+
  const ids={
-  welcome:"welcome",subtitle:"subtitle",catHeading:"cats",catHint:"hint",
-  mediaHeading:"heading",addHeading:"add",nameLabel:"name",typeLabel:"type",
-  kindLabel:"kind",urlLabel:"url",saveButton:"save",homeNote:"homeNote",
-  addNote:"addNote",aboutHeading:"about",aboutText:"aboutText"
+  welcome:"welcome",
+  subtitle:"subtitle",
+  catHeading:"cats",
+  catHint:"hint",
+  mediaHeading:"heading",
+  addHeading:"add",
+  nameLabel:"name",
+  typeLabel:"type",
+  urlLabel:"url",
+  saveButton:"save",
+  homeNote:"homeNote",
+  addNote:"addNote",
+  aboutHeading:"about",
+  aboutText:"aboutText"
  };
- for(const [id,key] of Object.entries(ids))document.getElementById(id).textContent=tr(key);
+
+ for(const [id,key] of Object.entries(ids)){
+  document.getElementById(id).textContent=tr(key);
+ }
+
  document.getElementById("search").placeholder=tr("search");
+ document.getElementById("mediaUrl").placeholder="https://youtube.com/watch?v=...";
  document.getElementById("langButton").textContent=tr("english");
- document.querySelectorAll("[data-hi]").forEach(el=>el.textContent=el.dataset[language]);
+
+ document.querySelectorAll("[data-hi]").forEach(el=>{
+  el.textContent=el.dataset[language];
+ });
+
  renderMedia();
 }
+
 loadList();
-openDB().then(()=>renderMedia()).catch(()=>renderMedia());
 renderMedia();
+
 if("serviceWorker" in navigator){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(()=>{});
+ });
 }
 </script>
 </body>

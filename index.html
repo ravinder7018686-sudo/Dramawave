@@ -1,834 +1,387 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#a94312">
-<meta name="description" content="BhaktiSagar - Bhajans, Aarti, Mantras and devotional videos">
-<link rel="manifest" href="./manifest.json">
-<title>BhaktiSagar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>Cineora - Entertainment Without Limits</title>
 
 <style>
-:root{
- --bg:#fffaf2;
- --orange:#a94312;
- --gold:#e7ad45;
- --text:#38251b;
- --muted:#8a7568;
- --border:#f0dfcc;
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090909;color:white;font-family:Arial,sans-serif}
+header{background:#111;position:sticky;top:0;z-index:10;padding:15px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:bold;color:#ff2638}
+.logo span{color:white}
+button{border:0;cursor:pointer}
+.menu-btn{background:#222;color:white;padding:10px 13px;border-radius:7px}
+nav{display:flex;gap:9px;overflow-x:auto;padding:13px;background:#111}
+nav button{background:#222;color:#ddd;padding:10px 15px;border-radius:20px;white-space:nowrap}
+nav button.active{background:#e50924;color:white}
+.search{padding:12px}
+.search input,.admin input,.admin textarea,.admin select{
+width:100%;padding:13px;background:#1b1b1b;border:1px solid #333;
+color:white;border-radius:7px;margin:6px 0;outline:none
 }
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;
-}
-header{
- padding:20px 16px 23px;color:white;
- background:linear-gradient(140deg,#76280c,#d96c1e);
- border-radius:0 0 25px 25px;
-}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{
- width:46px;height:46px;border-radius:50%;
- background:#fff1d5;color:var(--orange);
- display:grid;place-items:center;font-size:28px;
-}
-.brand h1{margin:0;font-size:22px}
-.brand small{opacity:.85}
-button{cursor:pointer;font-size:14px}
-.lang{
- padding:9px 13px;border:1px solid #ffffff80;
- border-radius:20px;color:white;background:#ffffff20;
-}
-.hero{padding-top:22px}
-.hero h2{margin:0 0 7px;font-size:24px}
-.hero p{margin:0;line-height:1.5;opacity:.9;font-size:14px}
-.search{
- width:100%;padding:14px;margin-top:17px;
- border:0;border-radius:13px;font-size:15px;
-}
-main{max-width:850px;margin:auto;padding:17px 15px 100px}
-.head{
- display:flex;align-items:center;justify-content:space-between;
- margin:22px 0 13px;
-}
-.head h2{font-size:19px;margin:0}
-.muted{font-size:12px;color:var(--muted)}
-.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.category{
- background:white;border:1px solid var(--border);
- border-radius:14px;padding:13px 5px;
- font-weight:bold;color:var(--text);
-}
-.category span{display:block;font-size:25px;margin-bottom:5px}
-.category span:last-child{font-size:14px}
-.category.active{border:2px solid var(--gold);background:#fff2dc}
-.card{
- background:white;border:1px solid var(--border);
- border-radius:17px;padding:15px;margin-bottom:13px;
- box-shadow:0 3px 12px #5d30000a;
-}
-.card h3{font-size:16px;margin:0 0 7px}
-.card p{font-size:13px;color:var(--muted);margin:0 0 10px;line-height:1.5}
-.btn{
- border:0;border-radius:10px;padding:11px 13px;
- background:var(--orange);color:white;font-weight:bold;
-}
-.light{background:#fff0dc;color:var(--orange)}
-.video{
- width:100%;aspect-ratio:16/9;border:0;
- border-radius:12px;background:#17110d;
-}
-input,select{
- width:100%;padding:12px;border:1px solid var(--border);
- border-radius:10px;font-size:14px;margin:7px 0 13px;background:white;
-}
-label{font-size:13px;font-weight:bold}
-.note{
- background:#fff3e1;color:#79512c;padding:12px;
- border-radius:12px;font-size:12px;line-height:1.6;margin-top:12px;
-}
-.empty{
- padding:24px 13px;text-align:center;
- border:1px dashed var(--border);border-radius:15px;
- background:white;color:var(--muted);font-size:14px;line-height:1.6;
-}
+.hero{margin:12px;padding:25px 18px;background:linear-gradient(120deg,#50000d,#16090b,#090909);border-radius:12px;min-height:170px;display:flex;flex-direction:column;justify-content:end}
+.hero h1{font-size:27px;margin-bottom:8px}
+.hero p{color:#ddd;font-size:13px}
+.section-title{padding:15px;font-size:19px}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:12px}
+.movie{background:#171717;border-radius:9px;overflow:hidden;cursor:pointer;border:1px solid #292929}
+.movie img{width:100%;height:220px;object-fit:cover;background:#222}
+.movie-info{padding:10px}
+.movie-info h3{font-size:14px;margin-bottom:5px}
+.movie-info p{font-size:11px;color:#aaa}
+.play-label{display:inline-block;color:#ff3547;font-size:11px;margin-top:7px}
+.ad-box{margin:15px auto;text-align:center;max-width:100%;overflow:hidden}
+.ad-label{font-size:10px;color:#777;margin-bottom:5px}
+.page{padding:15px;display:none}
+.page.active{display:block}
+.back{background:#292929;color:white;padding:10px 15px;border-radius:6px;margin-bottom:15px}
+.detail img{width:100%;height:260px;object-fit:cover;border-radius:10px}
+.detail h2{margin:15px 0 8px}
+.detail p{color:#bbb;line-height:1.6;font-size:14px}
+.red-btn{background:#e50924;color:white;padding:13px 20px;border-radius:7px;margin-top:15px;width:100%;font-weight:bold}
+video{width:100%;background:black;margin-top:10px;border-radius:8px}
+.admin{padding:15px}
+.admin h2{margin:15px 0}
+.admin label{display:block;margin-top:10px;color:#ccc;font-size:13px}
+.admin-item{background:#1b1b1b;padding:12px;margin:10px 0;border-radius:8px}
+.admin-item button{padding:8px 12px;margin:6px 5px 0 0;border-radius:5px}
+.delete{background:#a90017;color:white}
+.edit{background:#333;color:white}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
 .hidden{display:none!important}
-
-/* Advertisement design */
-.ad-card{
- background:#fff;border:1px solid var(--border);
- border-radius:14px;padding:12px;margin:18px auto;
- text-align:center;overflow:hidden;
-}
-.ad-label{
- display:block;font-size:10px;color:var(--muted);
- letter-spacing:1px;margin-bottom:9px;
-}
-.native-ad-container{width:100%;min-height:50px;overflow:hidden}
-.ad-slot{
- width:100%;display:flex;justify-content:center;
- align-items:center;overflow-x:auto;overflow-y:hidden;
- min-height:60px;
-}
-.ad-slot.tall{min-height:620px}
-.ad-slot.medium{min-height:320px}
-.ad-slot.small{min-height:70px}
-.ad-slot iframe{max-width:100%}
-.sponsored-link{
- display:inline-block;padding:12px 18px;
- background:#fff0dc;border-radius:10px;
- font-weight:bold;text-decoration:none;
-}
-.ad-disclosure{
- font-size:11px;color:var(--muted);
- margin-top:8px;
-}
-
-/* Bottom navigation */
-nav{
- position:fixed;bottom:0;left:0;right:0;z-index:5;
- display:flex;justify-content:space-around;
- background:white;border-top:1px solid var(--border);
- padding:9px 3px calc(9px + env(safe-area-inset-bottom));
-}
-nav button{
- background:none;border:0;color:var(--muted);
- font-size:12px;padding:4px;flex:1;
-}
-nav strong{display:block;font-size:20px;margin-bottom:3px}
-nav button.active{color:var(--orange);font-weight:bold}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-a{color:var(--orange)}
-.profile-option{
- display:flex;align-items:center;gap:12px;
- width:100%;padding:15px;margin:7px 0;
- background:white;border:1px solid var(--border);
- border-radius:13px;color:var(--text);
- text-align:left;font-weight:bold;
-}
-.profile-option .profile-icon{font-size:22px}
-.profile-option .arrow{margin-left:auto;color:var(--muted)}
-.profile-top{
- display:flex;align-items:center;gap:13px;padding:12px 0 20px;
-}
-.profile-avatar{
- width:58px;height:58px;border-radius:50%;
- background:#fff0dc;display:grid;place-items:center;font-size:30px;
-}
-@media(min-width:650px){
- .categories{grid-template-columns:repeat(6,1fr)}
-}
+#playerPage{padding:12px}
+#playerTitle{margin:15px 0}
+.empty{text-align:center;color:#888;padding:35px}
 </style>
 </head>
 
 <body>
 
 <header>
- <div class="top">
-  <div class="brand">
-   <div class="logo">🪷</div>
-   <div>
-    <h1>BhaktiSagar</h1>
-    <small>भक्ति का सागर</small>
-   </div>
-  </div>
-  <button class="lang" id="langButton" onclick="toggleLanguage()">English</button>
- </div>
-
- <div class="hero">
-  <h2 id="welcome">🙏 भक्ति में आपका स्वागत है</h2>
-  <p id="subtitle">भजन, आरती, मंत्र और वीडियो — सब एक जगह।</p>
- </div>
-
- <input class="search" id="search"
- placeholder="🔍 भजन या वीडियो खोजें..."
- oninput="renderMedia()">
+  <div class="logo">CINE<span>ORA</span></div>
+  <button class="menu-btn" onclick="showPage('adminPage')">Admin</button>
 </header>
 
-<main>
-
-<!-- HOME -->
-<section id="homePage">
- <div class="head">
-  <h2 id="catHeading">भक्ति श्रेणियाँ</h2>
-  <span class="muted" id="catHint">अपनी पसंद चुनें</span>
- </div>
-
- <div class="categories">
-  <button class="category active" data-cat="all" onclick="setCategory('all',this)">
-   <span>🙏</span><span data-hi="सभी" data-en="All">सभी</span>
-  </button>
-  <button class="category" data-cat="bhajan" onclick="setCategory('bhajan',this)">
-   <span>🎵</span><span data-hi="भजन" data-en="Bhajans">भजन</span>
-  </button>
-  <button class="category" data-cat="aarti" onclick="setCategory('aarti',this)">
-   <span>🪔</span><span data-hi="आरती" data-en="Aarti">आरती</span>
-  </button>
-  <button class="category" data-cat="mantra" onclick="setCategory('mantra',this)">
-   <span>📿</span><span data-hi="मंत्र" data-en="Mantras">मंत्र</span>
-  </button>
-  <button class="category" data-cat="chalisa" onclick="setCategory('chalisa',this)">
-   <span>📖</span><span data-hi="चालीसा" data-en="Chalisa">चालीसा</span>
-  </button>
-  <button class="category" data-cat="video" onclick="setCategory('video',this)">
-   <span>▶️</span><span data-hi="वीडियो" data-en="Videos">वीडियो</span>
-  </button>
- </div>
-
- <div class="head">
-  <h2 id="mediaHeading">🎧 भजन और वीडियो</h2>
-  <span class="muted" id="count"></span>
- </div>
-
- <div id="mediaList"></div>
-
- <!-- NATIVE BANNER -->
- <div class="ad-card">
-  <span class="ad-label">ADVERTISEMENT</span>
-  <div class="native-ad-container">
-   <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/54e9623b12ab2cbfd2fb26616d5896a1"></script>
-   <div id="container-54e9623b12ab2cbfd2fb26616d5896a1"></div>
-  </div>
- </div>
-
- <!-- BANNER 160x300 -->
- <div class="ad-card">
-  <span class="ad-label">ADVERTISEMENT</span>
-  <div class="ad-slot medium">
-   <script>
-    atOptions = {
-     'key' : 'f3883f2de5b654945f97e70e91d07d9b',
-     'format' : 'iframe',
-     'height' : 300,
-     'width' : 160,
-     'params' : {}
-    };
-   </script>
-   <script data-cfasync="false" src="https://bauval.org/22/f3883f2de5b654945f97e70e91d07d9b"></script>
-  </div>
- </div>
-
- <!-- BANNER 300x250 -->
- <div class="ad-card">
-  <span class="ad-label">ADVERTISEMENT</span>
-  <div class="ad-slot medium">
-   <script>
-    atOptions = {
-     'key' : '9e76b66355b4e969ce17026fbcd073d7',
-     'format' : 'iframe',
-     'height' : 250,
-     'width' : 300,
-     'params' : {}
-    };
-   </script>
-   <script data-cfasync="false" src="https://bauval.org/22/9e76b66355b4e969ce17026fbcd073d7"></script>
-  </div>
- </div>
-
- <!-- BANNER 160x600 -->
- <div class="ad-card">
-  <span class="ad-label">ADVERTISEMENT</span>
-  <div class="ad-slot tall">
-   <script>
-    atOptions = {
-     'key' : 'f301171f6ac3b841173f4df74e980a00',
-     'format' : 'iframe',
-     'height' : 600,
-     'width' : 160,
-     'params' : {}
-    };
-   </script>
-   <script data-cfasync="false" src="https://bauval.org/22/f301171f6ac3b841173f4df74e980a00"></script>
-  </div>
- </div>
-
- <!-- BANNER 320x50 -->
- <div class="ad-card">
-  <span class="ad-label">ADVERTISEMENT</span>
-  <div class="ad-slot small">
-   <script>
-    atOptions = {
-     'key' : 'e2559b8b3011adf30caeb49050869bce',
-     'format' : 'iframe',
-     'height' : 50,
-     'width' : 320,
-     'params' : {}
-    };
-   </script>
-   <script data-cfasync="false" src="https://bauval.org/22/e2559b8b3011adf30caeb49050869bce"></script>
-  </div>
- </div>
-
- <!-- BANNER 728x90 -->
- <div class="ad-card">
-  <span class="ad-label">ADVERTISEMENT</span>
-  <div class="ad-slot small">
-   <script>
-    atOptions = {
-     'key' : '0ba978c11e2e680045a2bdb1115dba4f',
-     'format' : 'iframe',
-     'height' : 90,
-     'width' : 728,
-     'params' : {}
-    };
-   </script>
-   <script data-cfasync="false" src="https://bauval.org/22/0ba978c11e2e680045a2bdb1115dba4f"></script>
-  </div>
- </div>
-
- <!-- BANNER 468x60 -->
- <div class="ad-card">
-  <span class="ad-label">ADVERTISEMENT</span>
-  <div class="ad-slot small">
-   <script>
-    atOptions = {
-     'key' : '10dd4c07bd8b91f70360bafff35afd52',
-     'format' : 'iframe',
-     'height' : 60,
-     'width' : 468,
-     'params' : {}
-    };
-   </script>
-   <script data-cfasync="false" src="https://bauval.org/22/10dd4c07bd8b91f70360bafff35afd52"></script>
-  </div>
- </div>
-
- <!-- SMARTLINK -->
- <div class="ad-card">
-  <span class="ad-label">SPONSORED LINK</span>
-  <a class="sponsored-link"
-   href="https://araplhn.org/4/d880806ffd59794907ef8f93d6f13543"
-   target="_blank" rel="noopener noreferrer">
-   Visit Sponsored Link
-  </a>
-  <div class="ad-disclosure">Sponsored content</div>
- </div>
-
- <div class="note" id="homeNote">
-  भजन और वीडियो जोड़ने के लिए Add दबाएँ।
- </div>
-</section>
-
-<!-- ADD VIDEO -->
-<section id="addPage" class="hidden">
- <div class="head">
-  <h2 id="addHeading">➕ नया वीडियो जोड़ें</h2>
- </div>
-
- <div class="card">
-  <label id="nameLabel">भजन / वीडियो का नाम</label>
-  <input id="mediaName" placeholder="जैसे: हनुमान चालीसा">
-
-  <label id="typeLabel">श्रेणी</label>
-  <select id="mediaType">
-   <option value="bhajan">भजन / Bhajan</option>
-   <option value="aarti">आरती / Aarti</option>
-   <option value="mantra">मंत्र / Mantra</option>
-   <option value="chalisa">चालीसा / Chalisa</option>
-  </select>
-
-  <label id="urlLabel">YouTube Video Link</label>
-  <input id="mediaUrl" type="url" placeholder="https://youtube.com/watch?v=...">
-
-  <button class="btn" style="width:100%" onclick="addMedia()" id="saveButton">सेव करें</button>
-
-  <div class="note" id="addNote">
-   YouTube वीडियो का लिंक डालें। केवल अनुमति प्राप्त recordings का उपयोग करें।
-  </div>
- </div>
-</section>
-
-<!-- ABOUT -->
-<section id="aboutPage" class="hidden">
- <div class="head">
-  <h2 id="aboutHeading">🪷 BhaktiSagar के बारे में</h2>
- </div>
-
- <div class="card">
-  <h3>BhaktiSagar 🙏</h3>
-  <p id="aboutText">भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।</p>
-  <p><strong>Version 5.5</strong></p>
-  <hr style="border:0;border-top:1px solid #f0dfcc;margin:16px 0">
-  <p><a href="./privacy.html" target="_blank" rel="noopener">🔒 <span id="privacyText">Privacy Policy</span></a></p>
-  <p><a href="mailto:liferkoffical@gmail.com">✉ <span id="contactText">Contact Us</span></a></p>
- </div>
-
- <div class="note" id="storageInfo">
-  आपके जोड़े गए YouTube वीडियो इस browser में सेव होते हैं।
- </div>
-</section>
-
-<!-- PROFILE -->
-<section id="profilePage" class="hidden">
- <div class="head">
-  <h2 id="profileHeading">👤 My Profile</h2>
- </div>
-
- <div class="card">
-  <div class="profile-top">
-   <div class="profile-avatar">🪷</div>
-   <div>
-    <h3 style="margin:0 0 5px">BhaktiSagar</h3>
-    <span class="muted" id="profileSubtitle">भक्ति का सागर</span>
-   </div>
-  </div>
-
-  <button class="profile-option" onclick="shareApp()">
-   <span class="profile-icon">📤</span>
-   <span id="shareText">Share BhaktiSagar App</span>
-   <span class="arrow">›</span>
-  </button>
-
-  <button class="profile-option" onclick="copyAppLink()">
-   <span class="profile-icon">🔗</span>
-   <span id="copyText">Copy App Link</span>
-   <span class="arrow">›</span>
-  </button>
-
-  <a class="profile-option" href="./privacy.html" style="text-decoration:none">
-   <span class="profile-icon">🔒</span>
-   <span id="profilePrivacy">Privacy Policy</span>
-   <span class="arrow">›</span>
-  </a>
-
-  <a class="profile-option" href="mailto:liferkoffical@gmail.com" style="text-decoration:none">
-   <span class="profile-icon">✉️</span>
-   <span id="profileContact">Contact Us</span>
-   <span class="arrow">›</span>
-  </a>
-
-  <div class="note" id="profileNote">
-   इस ऐप को अपने परिवार और दोस्तों के साथ शेयर करें। 🙏
-  </div>
- </div>
-</section>
-
-<footer>🪷 BhaktiSagar • भक्ति का सागर 🪷</footer>
-</main>
-
-<!-- BOTTOM NAVIGATION -->
-<nav>
- <button class="active" id="homeNav" onclick="showPage('home')">
-  <strong>🏠</strong><span data-hi="होम" data-en="Home">होम</span>
- </button>
- <button id="addNav" onclick="showPage('add')">
-  <strong>➕</strong><span data-hi="जोड़ें" data-en="Add">जोड़ें</span>
- </button>
- <button id="aboutNav" onclick="showPage('about')">
-  <strong>🪷</strong><span data-hi="जानकारी" data-en="About">जानकारी</span>
- </button>
- <button id="profileNav" onclick="showPage('profile')">
-  <strong>👤</strong><span data-hi="प्रोफाइल" data-en="Profile">प्रोफाइल</span>
- </button>
+<nav id="categoryNav">
+  <button class="active" onclick="filterMovies('All',this)">All</button>
+  <button onclick="filterMovies('Action',this)">Action</button>
+  <button onclick="filterMovies('Drama',this)">Drama</button>
+  <button onclick="filterMovies('Romance',this)">Romance</button>
+  <button onclick="filterMovies('Thriller',this)">Thriller</button>
+  <button onclick="filterMovies('Comedy',this)">Comedy</button>
+  <button onclick="filterMovies('Other',this)">Other</button>
 </nav>
 
+<div id="homePage">
+  <div class="search">
+    <input id="searchInput" placeholder="Search movies and web series..." oninput="renderMovies()">
+  </div>
+
+  <div class="hero">
+    <h1>Entertainment Without Limits</h1>
+    <p>Discover movies and web series on Cineora.</p>
+  </div>
+
+  <div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <div id="container-54e9623b12ab2cbfd2fb26616d5896a1"></div>
+    <script async="async" data-cfasync="false" src="https://bauval.org/21/54e9623b12ab2cbfd2fb26616d5896a1"></script>
+  </div>
+
+  <h2 class="section-title">Latest Movies & Web Series</h2>
+  <div class="movies" id="movieGrid"></div>
+
+  <div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <script>
+    (function(){
+      var s=document.createElement('script');
+      s.src='https://bauval.org/22/f3883f2de5b654945f97e70e91d07d9b';
+      document.currentScript.parentNode.appendChild(s);
+    })();
+    </script>
+  </div>
+</div>
+
+<div class="page" id="detailPage">
+  <button class="back" onclick="showPage('homePage')">← Back</button>
+  <div class="detail">
+    <img id="detailPoster" src="" alt="Poster">
+    <h2 id="detailTitle"></h2>
+    <p id="detailCategory"></p>
+    <p id="detailDescription"></p>
+    <button class="red-btn" onclick="startMovie()">▶ PLAY NOW</button>
+  </div>
+  <div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+    <script>
+    (function(){
+      var s=document.createElement('script');
+      s.src='https://bauval.org/22/9e76b66355b4e969ce17026fbcd073d7';
+      document.currentScript.parentNode.appendChild(s);
+    })();
+    </script>
+  </div>
+</div>
+
+<div class="page" id="playerPage">
+  <button class="back" onclick="showPage('detailPage')">← Back</button>
+  <h2 id="playerTitle"></h2>
+  <video id="videoPlayer" controls playsinline></video>
+  <p style="color:#aaa;margin-top:12px;font-size:13px">
+    Enjoy watching on Cineora.
+  </p>
+</div>
+
+<div class="page" id="adminPage">
+  <button class="back" onclick="showPage('homePage')">← Home</button>
+  <div id="adminLogin">
+    <h2>Admin Login</h2>
+    <input type="password" id="adminPassword" placeholder="Enter admin password">
+    <button class="red-btn" onclick="loginAdmin()">LOGIN</button>
+    <p style="color:#888;font-size:12px;margin-top:10px">Demo password: 1234</p>
+  </div>
+
+  <div class="admin hidden" id="adminDashboard">
+    <h2>Admin Dashboard</h2>
+    <p style="color:#aaa">Add a movie or full-length web series video.</p>
+
+    <label>Movie / Web Series Title</label>
+    <input id="movieTitle" placeholder="Enter title">
+
+    <label>Category</label>
+    <select id="movieCategory">
+      <option>Action</option>
+      <option>Drama</option>
+      <option>Romance</option>
+      <option>Thriller</option>
+      <option>Comedy</option>
+      <option>Other</option>
+    </select>
+
+    <label>Poster Image URL</label>
+    <input id="moviePoster" placeholder="https://example.com/poster.jpg">
+
+    <label>Full Video URL (MP4)</label>
+    <input id="movieVideo" placeholder="https://example.com/video.mp4">
+
+    <label>Description</label>
+    <textarea id="movieDescription" rows="4" placeholder="Write description"></textarea>
+
+    <button class="red-btn" id="saveButton" onclick="saveMovie()">+ ADD CONTENT</button>
+
+    <h2>Manage Content</h2>
+    <div id="adminMovieList"></div>
+    <button class="red-btn" onclick="logoutAdmin()">LOGOUT</button>
+  </div>
+</div>
+
+<div class="ad-box">
+  <div class="ad-label">ADVERTISEMENT</div>
+  <script>
+  (function(){
+    var s=document.createElement('script');
+    s.src='https://bauval.org/22/f301171f6ac3b841173f4df74e980a00';
+    document.currentScript.parentNode.appendChild(s);
+  })();
+  </script>
+</div>
+
+<footer>
+  <div class="logo">CINEORA</div>
+  <p>Entertainment Without Limits</p>
+  <p style="margin-top:10px">© 2026 Cineora. All rights reserved.</p>
+</footer>
+
 <script>
-let language="hi";
-let category="all";
-let media=[];
+let movies = JSON.parse(localStorage.getItem("cineora_movies") || "[]");
+let selectedMovie = null;
+let editId = null;
+let currentCategory = "All";
 
-const words={
-hi:{
-welcome:"🙏 भक्ति में आपका स्वागत है",
-subtitle:"भजन, आरती, मंत्र और वीडियो — सब एक जगह।",
-cats:"भक्ति श्रेणियाँ",
-hint:"अपनी पसंद चुनें",
-heading:"🎧 भजन और वीडियो",
-search:"🔍 भजन या वीडियो खोजें...",
-add:"➕ नया वीडियो जोड़ें",
-name:"भजन / वीडियो का नाम",
-type:"श्रेणी",
-url:"YouTube Video Link",
-save:"सेव करें",
-homeNote:"भजन और वीडियो जोड़ने के लिए Add दबाएँ।",
-addNote:"YouTube वीडियो का लिंक डालें। केवल अनुमति प्राप्त recordings का उपयोग करें।",
-about:"🪷 BhaktiSagar के बारे में",
-aboutText:"भक्ति, शांति और आध्यात्मिक संगीत का एक मंच।",
-empty:"अभी कोई भजन या वीडियो नहीं है। नीचे Add दबाकर YouTube लिंक जोड़ें।",
-bad:"कृपया सही YouTube लिंक और नाम डालें।",
-saved:"वीडियो सेव हो गया!",
-remove:"🗑 हटाएँ",
-privacy:"Privacy Policy",
-contact:"Contact Us",
-storage:"आपके जोड़े गए YouTube वीडियो इस browser में सेव होते हैं।",
-english:"English",
-profile:"👤 मेरी प्रोफाइल",
-profileSubtitle:"भक्ति का सागर",
-share:"BhaktiSagar App शेयर करें",
-copy:"ऐप लिंक कॉपी करें",
-profileNote:"इस ऐप को अपने परिवार और दोस्तों के साथ शेयर करें। 🙏",
-copied:"ऐप लिंक कॉपी हो गया!",
-copyManual:"इस लिंक को कॉपी करें:",
-shareMessage:"🙏 BhaktiSagar App इस्तेमाल करें। भजन, आरती, मंत्र और चालीसा का आनंद लें।"
-},
-en:{
-welcome:"🙏 Welcome to BhaktiSagar",
-subtitle:"Bhajans, Aarti, Mantras and Videos — all in one place.",
-cats:"Devotional Categories",
-hint:"Choose a category",
-heading:"🎧 Bhajans and Videos",
-search:"🔍 Search bhajans or videos...",
-add:"➕ Add New Video",
-name:"Bhajan / Video Name",
-type:"Category",
-url:"YouTube Video Link",
-save:"Save",
-homeNote:"Tap Add to add devotional videos.",
-addNote:"Paste a YouTube video link. Only use authorized recordings.",
-about:"🪷 About BhaktiSagar",
-aboutText:"A place for devotion, peace and spiritual music.",
-empty:"No videos yet. Tap Add to paste a YouTube link.",
-bad:"Please enter a valid YouTube link and name.",
-saved:"Video saved!",
-remove:"🗑 Remove",
-privacy:"Privacy Policy",
-contact:"Contact Us",
-storage:"Your added YouTube videos are saved in this browser.",
-english:"हिन्दी",
-profile:"👤 My Profile",
-profileSubtitle:"An ocean of devotion",
-share:"Share BhaktiSagar App",
-copy:"Copy App Link",
-profileNote:"Share this app with your family and friends. 🙏",
-copied:"App link copied!",
-copyManual:"Copy this link:",
-shareMessage:"🙏 Try BhaktiSagar App for bhajans, aarti, mantras and chalisa."
-}
-};
-
-function tr(key){
- return words[language][key]||key;
+function saveData(){
+  localStorage.setItem("cineora_movies",JSON.stringify(movies));
 }
 
-function getAppLink(){
- return window.location.href.split("#")[0];
-}
-
-async function shareApp(){
- const shareData={
-  title:"BhaktiSagar",
-  text:tr("shareMessage"),
-  url:getAppLink()
- };
-
- if(navigator.share){
-  try{
-   await navigator.share(shareData);
-  }catch(error){
-   if(error.name!=="AbortError"){
-    copyAppLink();
-   }
+function showPage(pageId){
+  document.querySelectorAll("#homePage,.page").forEach(p=>p.classList.remove("active"));
+  if(pageId==="homePage"){
+    document.getElementById("homePage").style.display="block";
+    document.getElementById("homePage").classList.add("active");
+  }else{
+    document.getElementById("homePage").style.display="none";
+    document.getElementById(pageId).classList.add("active");
   }
- }else{
-  copyAppLink();
- }
+  window.scrollTo(0,0);
 }
 
-async function copyAppLink(){
- const link=getAppLink();
+function renderMovies(){
+  const grid=document.getElementById("movieGrid");
+  const search=document.getElementById("searchInput").value.toLowerCase();
 
- try{
-  await navigator.clipboard.writeText(link);
-  alert(tr("copied"));
- }catch(error){
-  prompt(tr("copyManual"),link);
- }
-}
+  const filtered=movies.filter(m=>{
+    const matchesCategory=currentCategory==="All"||m.category===currentCategory;
+    const matchesSearch=m.title.toLowerCase().includes(search);
+    return matchesCategory&&matchesSearch;
+  });
 
-function getYouTubeId(value){
- try{
-  const u=new URL(value);
-  const host=u.hostname.toLowerCase();
-
-  if(host==="youtu.be"){
-   return u.pathname.split("/").filter(Boolean)[0]||null;
+  if(filtered.length===0){
+    grid.innerHTML='<div class="empty" style="grid-column:1/-1">No content found.</div>';
+    return;
   }
 
-  if([
-   "youtube.com",
-   "www.youtube.com",
-   "m.youtube.com",
-   "youtube-nocookie.com",
-   "www.youtube-nocookie.com"
-  ].includes(host)){
-   if(u.searchParams.get("v"))return u.searchParams.get("v");
+  grid.innerHTML=filtered.map(m=>`
+    <div class="movie" onclick="openMovie('${m.id}')">
+      <img src="${escapeHTML(m.poster)}" alt="Poster" onerror="this.src='https://placehold.co/400x600/171717/ffffff?text=Cineora'">
+      <div class="movie-info">
+        <h3>${escapeHTML(m.title)}</h3>
+        <p>${escapeHTML(m.category)}</p>
+        <span class="play-label">▶ WATCH NOW</span>
+      </div>
+    </div>
+  `).join("");
+}
 
-   const parts=u.pathname.split("/").filter(Boolean);
-   const i=parts.findIndex(x=>
-    ["embed","shorts","live"].includes(x)
-   );
+function escapeHTML(value){
+  return String(value||"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
 
-   if(i>=0)return parts[i+1]||null;
+function filterMovies(category,button){
+  currentCategory=category;
+  document.querySelectorAll("#categoryNav button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  renderMovies();
+}
+
+function openMovie(id){
+  selectedMovie=movies.find(m=>m.id===id);
+  if(!selectedMovie)return;
+
+  document.getElementById("detailPoster").src=selectedMovie.poster;
+  document.getElementById("detailTitle").textContent=selectedMovie.title;
+  document.getElementById("detailCategory").textContent=selectedMovie.category;
+  document.getElementById("detailDescription").textContent=selectedMovie.description;
+  showPage("detailPage");
+}
+
+function startMovie(){
+  if(!selectedMovie)return;
+  document.getElementById("playerTitle").textContent=selectedMovie.title;
+  const player=document.getElementById("videoPlayer");
+  player.src=selectedMovie.video;
+  showPage("playerPage");
+  player.play().catch(()=>{});
+}
+
+function loginAdmin(){
+  if(document.getElementById("adminPassword").value==="1234"){
+    document.getElementById("adminLogin").classList.add("hidden");
+    document.getElementById("adminDashboard").classList.remove("hidden");
+    renderAdmin();
+  }else{
+    alert("Incorrect password");
   }
- }catch(e){}
- return null;
 }
 
-function saveList(){
- try{
-  localStorage.setItem("bhaktisagar_items",JSON.stringify(media));
- }catch(e){
-  alert("Browser storage is full.");
- }
+function logoutAdmin(){
+  document.getElementById("adminDashboard").classList.add("hidden");
+  document.getElementById("adminLogin").classList.remove("hidden");
+  document.getElementById("adminPassword").value="";
+  showPage("homePage");
 }
 
-function loadList(){
- try{
-  const saved=JSON.parse(
-   localStorage.getItem("bhaktisagar_items")||"[]"
-  );
+function saveMovie(){
+  const title=document.getElementById("movieTitle").value.trim();
+  const category=document.getElementById("movieCategory").value;
+  const poster=document.getElementById("moviePoster").value.trim();
+  const video=document.getElementById("movieVideo").value.trim();
+  const description=document.getElementById("movieDescription").value.trim();
 
-  media=Array.isArray(saved)?saved:[];
+  if(!title||!poster||!video){
+    alert("Please enter title, poster URL and video URL.");
+    return;
+  }
 
-  media=media.filter(item=>
-   item &&
-   item.kind==="video" &&
-   typeof item.name==="string" &&
-   getYouTubeId(item.url)
-  );
+  if(!/^https?:\/\//i.test(poster)||!/^https?:\/\//i.test(video)){
+    alert("Please enter valid HTTP or HTTPS URLs.");
+    return;
+  }
 
-  saveList();
- }catch(e){
-  media=[];
- }
+  if(editId){
+    const index=movies.findIndex(m=>m.id===editId);
+    if(index!==-1){
+      movies[index]={...movies[index],title,category,poster,video,description};
+    }
+    editId=null;
+    document.getElementById("saveButton").textContent="+ ADD CONTENT";
+  }else{
+    movies.unshift({
+      id:Date.now().toString(),
+      title,category,poster,video,description
+    });
+  }
+
+  saveData();
+  clearForm();
+  renderMovies();
+  renderAdmin();
+  alert("Content saved successfully!");
 }
 
-function showPage(page){
- ["home","add","about","profile"].forEach(p=>{
-  document.getElementById(p+"Page")
-   .classList.toggle("hidden",p!==page);
-
-  document.getElementById(p+"Nav")
-   .classList.toggle("active",p===page);
- });
-
- document.getElementById("search").style.display=
-  page==="home"?"block":"none";
+function clearForm(){
+  ["movieTitle","moviePoster","movieVideo","movieDescription"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
 }
 
-function setCategory(c,button){
- category=c;
+function renderAdmin(){
+  const list=document.getElementById("adminMovieList");
+  if(movies.length===0){
+    list.innerHTML='<p class="empty">No content added yet.</p>';
+    return;
+  }
 
- document.querySelectorAll(".category").forEach(x=>
-  x.classList.remove("active")
- );
-
- button.classList.add("active");
- renderMedia();
+  list.innerHTML=movies.map(m=>`
+    <div class="admin-item">
+      <b>${escapeHTML(m.title)}</b>
+      <p style="color:#aaa;font-size:12px">${escapeHTML(m.category)}</p>
+      <button class="edit" onclick="editMovie('${m.id}')">EDIT</button>
+      <button class="delete" onclick="deleteMovie('${m.id}')">DELETE</button>
+    </div>
+  `).join("");
 }
 
-function addMedia(){
- const name=document.getElementById("mediaName").value.trim();
- const type=document.getElementById("mediaType").value;
- const url=document.getElementById("mediaUrl").value.trim();
+function editMovie(id){
+  const m=movies.find(x=>x.id===id);
+  if(!m)return;
 
- const videoId=getYouTubeId(url);
-
- if(!name||!videoId){
-  alert(tr("bad"));
-  return;
- }
-
- media.unshift({
-  id:String(Date.now()),
-  name:name,
-  type:type,
-  kind:"video",
-  url:url
- });
-
- saveList();
-
- document.getElementById("mediaName").value="";
- document.getElementById("mediaUrl").value="";
-
- category="all";
-
- document.querySelectorAll(".category").forEach((x,i)=>
-  x.classList.toggle("active",i===0)
- );
-
- renderMedia();
- showPage("home");
- alert(tr("saved"));
+  editId=id;
+  document.getElementById("movieTitle").value=m.title;
+  document.getElementById("movieCategory").value=m.category;
+  document.getElementById("moviePoster").value=m.poster;
+  document.getElementById("movieVideo").value=m.video;
+  document.getElementById("movieDescription").value=m.description;
+  document.getElementById("saveButton").textContent="UPDATE CONTENT";
+  window.scrollTo(0,0);
 }
 
-function makeButton(text,className,callback){
- const b=document.createElement("button");
- b.className="btn "+(className||"");
- b.textContent=text;
- b.onclick=callback;
- return b;
+function deleteMovie(id){
+  if(!confirm("Are you sure you want to delete this content?"))return;
+  movies=movies.filter(m=>m.id!==id);
+  saveData();
+  renderMovies();
+  renderAdmin();
 }
 
-function deleteTrack(item){
- if(!confirm(tr("remove")+"?"))return;
-
- media=media.filter(x=>x.id!==item.id);
- saveList();
- renderMedia();
-}
-
-function renderMedia(){
- const list=document.getElementById("mediaList");
- const query=document.getElementById("search").value.toLowerCase().trim();
-
- const filtered=media.filter(item=>{
-  const match=
-   category==="all"||
-   category==="video"||
-   item.type===category;
-
-  return match&&item.name.toLowerCase().includes(query);
- });
-
- document.getElementById("count").textContent=filtered.length;
- list.replaceChildren();
-
- if(!filtered.length){
-  const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent=tr("empty");
-  list.appendChild(empty);
-  return;
- }
-
- for(const item of filtered){
-  const videoId=getYouTubeId(item.url);
-  if(!videoId)continue;
-
-  const card=document.createElement("div");
-  card.className="card";
-
-  const title=document.createElement("h3");
-  title.textContent=item.name;
-  card.appendChild(title);
-
-  const frame=document.createElement("iframe");
-  frame.className="video";
-  frame.src=
-   "https://www.youtube-nocookie.com/embed/"+
-   encodeURIComponent(videoId);
-
-  frame.title=item.name;
-  frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-  frame.allowFullscreen=true;
-  frame.loading="lazy";
-  card.appendChild(frame);
-
-  card.appendChild(
-   makeButton(tr("remove"),"light",()=>deleteTrack(item))
-  );
-
-  list.appendChild(card);
- }
-}
-
-function toggleLanguage(){
- language=language==="hi"?"en":"hi";
- document.documentElement.lang=language;
-
- const ids={
-  welcome:"welcome",
-  subtitle:"subtitle",
-  catHeading:"cats",
-  catHint:"hint",
-  mediaHeading:"heading",
-  addHeading:"add",
-  nameLabel:"name",
-  typeLabel:"type",
-  urlLabel:"url",
-  saveButton:"save",
-  homeNote:"homeNote",
-  addNote:"addNote",
-  aboutHeading:"about",
-  aboutText:"aboutText",
-  privacyText:"privacy",
-  contactText:"contact",
-  storageInfo:"storage",
-  profileHeading:"profile",
-  profileSubtitle:"profileSubtitle",
-  shareText:"share",
-  copyText:"copy",
-  profilePrivacy:"privacy",
-  profileContact:"contact",
-  profileNote:"profileNote"
- };
-
- for(const [id,key] of Object.entries(ids)){
-  document.getElementById(id).textContent=tr(key);
- }
-
- document.getElementById("search").placeholder=tr("search");
- document.getElementById("mediaUrl").placeholder=
-  "https://youtube.com/watch?v=...";
- document.getElementById("langButton").textContent=tr("english");
-
- document.querySelectorAll("[data-hi]").forEach(el=>{
-  el.textContent=el.dataset[language];
- });
-
- renderMedia();
-}
-
-loadList();
-renderMedia();
-
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js").catch(()=>{});
- });
-}
+renderMovies();
+showPage("homePage");
 </script>
-
-<!-- ADSTERRA SOCIAL BAR -->
-<script data-cfasync="false" src="https://bauval.org/14/824ded3b196c442886850106bbe31ab8"></script>
-
-<!-- ADDITIONAL AD NETWORK SCRIPT -->
-<script data-cfasync="false" src="https://abscloud.org/1/d9c6502a078a1a353fe91de16728e2fe"></script>
 
 </body>
 </html>
